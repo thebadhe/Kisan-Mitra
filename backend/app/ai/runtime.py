@@ -34,20 +34,21 @@ class GroundedAnswers:
         topic = None if baseline.intent == "unknown" else baseline.intent
         query = request.message
         entry = self.knowledge.entries.get(baseline.knowledge_id)
-        if baseline.crop:
-            crop_name = CROP_NAMES[baseline.crop][LANG_INDEX[language]]
-            if not identified(normalize(query), CROP_ALIASES):
-                query = f"{crop_name} {query}"
+        explicit_crop = identified(normalize(query), CROP_ALIASES)
+        # Remembered crops give actual farm follow-ups context without making unrelated text look agricultural.
+        crop = baseline.crop if topic or explicit_crop else None
+        if crop and not explicit_crop:
+            query = f"{CROP_NAMES[crop][LANG_INDEX[language]]} {query}"
         if entry and baseline.context_used:
             terms = " ".join(term.rstrip("*") for term in entry.keywords[language][:3])
             query = f"{query} {terms}"
-        matches = self.index.search(query, language, baseline.crop, topic, limit=3)
+        matches = self.index.search(query, language, crop, topic, limit=3)
         threshold = SEMANTIC_ONLY_RELEVANCE if topic is None else MIN_RELEVANCE
         relevant = [match for match in matches if match.score >= threshold
                     and (entry is None or match.document.entry_id == entry.id)]
         if not relevant:
             return baseline.model_copy(update={"answer": INSUFFICIENT[language], "intent": "unknown",
-                                               "sources": [], "knowledge_id": None,
+                                               "crop": crop, "sources": [], "knowledge_id": None,
                                                "needs_clarification": True,
                                                "response_provider": "insufficient_evidence"})
         first = relevant[0]
@@ -59,8 +60,8 @@ class GroundedAnswers:
         steps = [passages[index][0] for index in selected]
         documents = [passages[index][1] for index in selected]
         sources = {doc.source.url: doc.source for doc in documents if doc.source}
-        if baseline.crop and baseline.context_used:
-            steps.insert(0, localized("context", language, crop=crop_name))
+        if crop and baseline.context_used:
+            steps.insert(0, localized("context", language, crop=CROP_NAMES[crop][LANG_INDEX[language]]))
         if documents[0].topic == "crop_disease":
             steps.append(self.knowledge.get(documents[0].entry_id).escalation[language])
         return baseline.model_copy(update={

@@ -168,8 +168,15 @@ def test_local_ai_requests_clarification_when_retrieval_has_no_evidence(monkeypa
     monkeypatch.setenv("KISAN_MODE", "ai")
     monkeypatch.setenv("KISAN_MODEL_CACHE", str(tmp_path))
     with TestClient(app) as client:
-        monkeypatch.setattr(app.state.local_ai.index, "search", lambda *_args, **_kwargs: [])
+        assert ask(client, "टोमॅटोच्या पानांवर पिवळे डाग आहेत")["crop"] == "tomato"
+
+        def search(query, language, crop, topic, **_kwargs):
+            assert query == "मला एक विनोद सांगा"
+            assert crop is None and topic is None
+            return []
+
+        monkeypatch.setattr(app.state.local_ai.index, "search", search)
         result = ask(client, "मला एक विनोद सांगा")
         assert result["needs_clarification"]
         assert result["response_provider"] == "insufficient_evidence"
-        assert not result["sources"]
+        assert result["crop"] is None and not result["sources"]

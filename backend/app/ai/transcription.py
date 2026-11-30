@@ -9,6 +9,7 @@ SUPPORTED_AUDIO = frozenset({
     "audio/mpeg", "audio/x-m4a", "audio/aac",
 })
 SAMPLE_RATE = 16_000
+MAX_COMPRESSION_RATIO = 2.4
 
 
 @dataclass
@@ -83,7 +84,9 @@ class WhisperTranscriber:
         marathi = language == "mr"
         segments, _ = model.transcribe(audio, language=language, beam_size=3 if marathi else 1, vad_filter=True,
                                        condition_on_previous_text=False, temperature=0.0)
-        parts = list(segments)
+        decoded = list(segments)
+        # Whisper can return a high-confidence loop even after exhausting the decoding attempt.
+        parts = [part for part in decoded if part.compression_ratio <= MAX_COMPRESSION_RATIO]
         transcript = " ".join(part.text.strip() for part in parts).strip()[:600]
         mean_logp = sum(part.avg_logprob for part in parts) / len(parts) if parts else None
         model_name = f"faster-whisper-{self.settings.whisper}"
@@ -92,6 +95,7 @@ class WhisperTranscriber:
                              mean_log_probability=round(mean_logp, 3) if mean_logp is not None else None,
                              duration_seconds=round(len(audio) / SAMPLE_RATE, 2),
                              # Confident Marathi errors were observed, so review every Marathi turn.
-                             needs_clarification=marathi or not transcript or detected != language or probability < 0.65
+                             needs_clarification=marathi or len(parts) != len(decoded) or not transcript
+                             or detected != language or probability < 0.65
                              or (mean_logp is not None and mean_logp < -0.8),
                              speech_provider=model_name)
