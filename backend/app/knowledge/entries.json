@@ -1,0 +1,551 @@
+[
+  {
+    "id": "leaf-spots",
+    "semantic_examples": {
+      "mr": ["टोमॅटोच्या पानांवर पिवळसर ठिपके किंवा डाग आहेत."],
+      "hi": ["टमाटर के पत्तों पर पीले निशान दिखाई दे रहे हैं।"],
+      "en": ["My tomato plants are getting yellow or brown patches on older leaves."]
+    },
+    "crop": [
+      "tomato"
+    ],
+    "intent": "crop_disease",
+    "symptoms": [
+      "yellow_leaves",
+      "leaf_spots"
+    ],
+    "keywords": {
+      "mr": [
+        "पिवळ*",
+        "डाग*",
+        "पाने पिवळ*"
+      ],
+      "hi": [
+        "पीले*",
+        "पीली*",
+        "धब्ब*",
+        "चित्ती*"
+      ],
+      "en": [
+        "yellow*",
+        "leaf spot*",
+        "brown spot*",
+        "black spot*"
+      ],
+      "transliterated": [
+        "pivle",
+        "pivli",
+        "pivale",
+        "peele",
+        "pili",
+        "daag",
+        "dag"
+      ]
+    },
+    "clarification": {
+      "mr": "पिवळे डाग जुन्या पानांवर आहेत की नवीन पानांवर? पानांच्या खाली कीड दिसते का?",
+      "hi": "पीले धब्बे पुराने पत्तों पर हैं या नए पत्तों पर? पत्तों के नीचे कीड़े दिख रहे हैं?",
+      "en": "Are the spots or yellowing on older or newer leaves? Can you see insects underneath?"
+    },
+    "actions": {
+      "mr": "पाने पिवळी पडण्याची अनेक कारणे असू शकतात. मुळांजवळचा ओलावा तपासा आणि पानांच्या खाली कीड किंवा बुरशीसारखी वाढ दिसते का ते पाहा. कारण समजेपर्यंत औषध फवारू नका.",
+      "hi": "पत्ते पीले होने के कई कारण हो सकते हैं। जड़ों के पास मिट्टी की नमी जाँचें और पत्तों के नीचे कीड़े या फफूंद जैसी परत देखें। कारण समझ आने तक छिड़काव न करें।",
+      "en": "Several problems can cause yellowing. Check soil moisture near the roots and look under leaves for insects or mold-like growth. Wait to spray until the cause is confirmed."
+    },
+    "escalation": {
+      "mr": "समस्या पसरत असेल तर फोटो घेऊन जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या.",
+      "hi": "समस्या फैल रही हो तो तस्वीर लेकर नजदीकी कृषि विज्ञान केंद्र से सलाह लें.",
+      "en": "If symptoms spread, take photos and ask your local Krishi Vigyan Kendra for advice."
+    },
+    "source": {
+      "label": "University of Minnesota Extension · Tomato leaf spot diseases",
+      "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases"
+    },
+    "verification": "demo_requires_expert_review"
+  },
+  {
+    "id": "leaf-changes",
+    "semantic_examples": {
+      "mr": ["सोयाबीन किंवा कापसाच्या पानांवर पिवळे डाग आहेत."],
+      "hi": ["सोयाबीन या कपास की पत्तियाँ पीली पड़ रही हैं।"],
+      "en": ["The leaves of my cotton or soybean plants have turned yellow and spotted."]
+    },
+    "crop": [
+      "onion",
+      "soybean",
+      "cotton",
+      "sugarcane"
+    ],
+    "intent": "crop_disease",
+    "symptoms": [
+      "yellow_leaves",
+      "leaf_spots"
+    ],
+    "keywords": {
+      "mr": [
+        "पिवळ*",
+        "डाग*"
+      ],
+      "hi": [
+        "पीले*",
+        "पीली*",
+        "धब्ब*"
+      ],
+      "en": [
+        "yellow*",
+        "leaf spot*",
+        "brown spot*",
+        "black spot*"
+      ],
+      "transliterated": [
+        "pivle",
+        "pivli",
+        "pivale",
+        "peele",
+        "pili",
+        "daag",
+        "dag"
+      ]
+    },
+    "clarification": {
+      "mr": "डाग जुन्या पानांवर आहेत की नवीन पानांवर? पानांच्या खाली कीड दिसते का?",
+      "hi": "धब्बे पुराने पत्तों पर हैं या नए पत्तों पर? पत्तों के नीचे कीड़े दिख रहे हैं?",
+      "en": "Are older or younger leaves affected? Can you see insects underneath?"
+    },
+    "actions": {
+      "mr": "बाधित आणि निरोगी झाडांची तुलना करा. डाग कसे दिसतात, कुठे आहेत आणि वाढत आहेत का हे नोंदवा. मुळांजवळचा ओलावा तपासा.",
+      "hi": "प्रभावित और स्वस्थ पौधों की तुलना करें। धब्बों का रंग, जगह और फैलाव लिखें। जड़ों के पास मिट्टी की नमी जाँचें।",
+      "en": "Compare affected plants with nearby healthy plants. Note the colour, location and spread of spots, and check soil moisture near the roots."
+    },
+    "escalation": {
+      "mr": "समस्या पसरत असेल तर फोटो घेऊन जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या.",
+      "hi": "समस्या फैल रही हो तो तस्वीर लेकर नजदीकी कृषि विज्ञान केंद्र से सलाह लें.",
+      "en": "If symptoms spread, take photos and ask your local Krishi Vigyan Kendra for advice."
+    },
+    "source": null,
+    "verification": "demo_requires_expert_review"
+  },
+  {
+    "id": "wilting",
+    "semantic_examples": {
+      "mr": ["झाडे सकाळपासून कोमेजली आहेत. पाने मलूल होऊन खाली लोंबतात.","कापसाची रोपे कोमेजून पडतात."],
+      "hi": ["सुबह भी फसल मुरझाई रहती है। पौधे लटक रहे हैं।"],
+      "en": ["The plants are wilting and drooping, even early in the morning.","My cotton plants wilt before noon."]
+    },
+    "crop": [
+      "*"
+    ],
+    "intent": "crop_disease",
+    "symptoms": [
+      "wilting"
+    ],
+    "keywords": {
+      "mr": [
+        "कोमेज*",
+        "मरगळ*"
+      ],
+      "hi": [
+        "मुरझा*"
+      ],
+      "en": [
+        "wilt*",
+        "droop*"
+      ],
+      "transliterated": [
+        "komajle",
+        "murjha"
+      ]
+    },
+    "clarification": {
+      "mr": "माती कोरडी आहे की ओली? सकाळीसुद्धा झाड कोमेजलेले दिसते का?",
+      "hi": "मिट्टी सूखी है या गीली? क्या सुबह भी पौधा मुरझाया रहता है?",
+      "en": "Is the soil dry or wet? Is the plant still wilted in the morning?"
+    },
+    "actions": {
+      "mr": "वेगवेगळ्या ठिकाणी मुळांजवळचा ओलावा तपासा. माती आधीच ओली असेल तर आणखी पाणी देण्याआधी निचरा तपासा.",
+      "hi": "अलग-अलग जगहों पर जड़ों के पास नमी जाँचें। मिट्टी पहले से गीली है तो और पानी देने से पहले निकास जाँचें।",
+      "en": "Compare root-zone moisture across affected and healthy areas. If the soil is already wet, check drainage before watering again."
+    },
+    "escalation": {
+      "mr": "समस्या पसरत असेल तर फोटो घेऊन जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या.",
+      "hi": "समस्या फैल रही हो तो तस्वीर लेकर नजदीकी कृषि विज्ञान केंद्र से सलाह लें.",
+      "en": "If symptoms spread, take photos and ask your local Krishi Vigyan Kendra for advice."
+    },
+    "source": null,
+    "verification": "demo_requires_expert_review"
+  },
+  {
+    "id": "pests",
+    "semantic_examples": {
+      "mr": ["पानाखाली अळ्या दिसतात आणि पानांना भोके पडली आहेत."],
+      "hi": ["पत्तियों पर छेद हैं और उनके नीचे छोटे कीड़े दिखते हैं।"],
+      "en": ["I see bugs and holes in the leaves of my soybean plants."]
+    },
+    "crop": [
+      "*"
+    ],
+    "intent": "crop_disease",
+    "symptoms": [
+      "visible_pests",
+      "feeding_damage"
+    ],
+    "keywords": {
+      "mr": [
+        "कीड*",
+        "किड*",
+        "अळी*",
+        "छिद्र*",
+        "मावा*"
+      ],
+      "hi": [
+        "कीट*",
+        "कीड़*",
+        "इल्ली*",
+        "छेद*"
+      ],
+      "en": [
+        "insect*",
+        "pest*",
+        "aphid*",
+        "caterpillar*",
+        "leaf hole*",
+        "holes in leaves"
+      ],
+      "transliterated": [
+        "keed",
+        "kide",
+        "kida",
+        "ali"
+      ]
+    },
+    "clarification": {
+      "mr": "पानाखाली कीड दिसते का? छिद्रे, चिकटपणा किंवा पाने कुरतडलेली दिसतात का?",
+      "hi": "पत्तों के नीचे कीड़े दिखते हैं? छेद, चिपचिपापन या कुतरे हुए पत्ते दिख रहे हैं?",
+      "en": "Do you see insects underneath, holes, sticky leaves or chewed edges?"
+    },
+    "actions": {
+      "mr": "काही निरोगी आणि बाधित झाडांची पाने दोन्ही बाजूंनी पाहा. किडीचा आणि नुकसानीचा फोटो घ्या. फवारणीपूर्वी किडीची ओळख करून घ्या.",
+      "hi": "कुछ स्वस्थ और प्रभावित पौधों के पत्तों की दोनों सतहें देखें। कीड़े और नुकसान की तस्वीर लें। छिड़काव से पहले कीड़े की पहचान कराएँ।",
+      "en": "Inspect both sides of leaves on several healthy and affected plants. Photograph the insect and damage, and confirm its identity before spraying."
+    },
+    "escalation": {
+      "mr": "समस्या पसरत असेल तर फोटो घेऊन जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या.",
+      "hi": "समस्या फैल रही हो तो तस्वीर लेकर नजदीकी कृषि विज्ञान केंद्र से सलाह लें.",
+      "en": "If symptoms spread, take photos and ask your local Krishi Vigyan Kendra for advice."
+    },
+    "source": null,
+    "verification": "demo_requires_expert_review"
+  },
+  {
+    "id": "excess-water",
+    "semantic_examples": {
+      "mr": ["पावसानंतर शेतात पाणी साचते. बांधाजवळ जमीन चिखल झाली आहे.","कांदा व सोयाबीन शेतात पाणी उभे राहिले आहे. निचरा होत नाही."],
+      "hi": ["बारिश के बाद खेत में पानी भर गया। गन्ने और प्याज में जलभराव है।"],
+      "en": ["Water pools in the field after rain. The soil is soggy and drains poorly.","The onion bed is flooded and water is sitting around the roots."]
+    },
+    "crop": [
+      "*"
+    ],
+    "intent": "irrigation",
+    "symptoms": [
+      "waterlogging"
+    ],
+    "keywords": {
+      "mr": [
+        "जास्त पाणी",
+        "पाणी साच*",
+        "ओलसर जमीन"
+      ],
+      "hi": [
+        "ज्यादा पानी",
+        "पानी जमा*",
+        "जलभराव"
+      ],
+      "en": [
+        "too much water",
+        "excess irrigation",
+        "waterlog*",
+        "standing water",
+        "soggy soil"
+      ],
+      "transliterated": [
+        "jasta pani",
+        "pani sachle"
+      ]
+    },
+    "clarification": null,
+    "actions": {
+      "mr": "मुळांजवळ पाणी साचले असेल तर पुढचे पाणी देण्यापूर्वी चर आणि निचरा तपासा. खोलगट भागात किती वेळ पाणी राहते ते पाहा.",
+      "hi": "जड़ों के पास पानी जमा है तो अगली सिंचाई से पहले नालियाँ और निकास जाँचें। देखें कि निचले हिस्सों में पानी कितनी देर रहता है।",
+      "en": "If water is pooling around roots, check drains before irrigating again. Note how long water remains in low areas."
+    },
+    "escalation": {
+      "mr": "समस्या पसरत असेल तर फोटो घेऊन जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या.",
+      "hi": "समस्या फैल रही हो तो तस्वीर लेकर नजदीकी कृषि विज्ञान केंद्र से सलाह लें.",
+      "en": "If symptoms spread, take photos and ask your local Krishi Vigyan Kendra for advice."
+    },
+    "source": null,
+    "verification": "demo_requires_expert_review"
+  },
+  {
+    "id": "dry-soil",
+    "semantic_examples": {
+      "mr": ["मुळांजवळ माती कोरडी पडते. पाणी कमी मिळते आहे."],
+      "hi": ["जड़ों के पास मिट्टी सूख गई है। फसल को कम पानी मिल रहा है।"],
+      "en": ["The soil is dusty and dry around the roots. The crop is not getting enough water."]
+    },
+    "crop": [
+      "*"
+    ],
+    "intent": "irrigation",
+    "symptoms": [
+      "dry_soil"
+    ],
+    "keywords": {
+      "mr": [
+        "कमी पाणी",
+        "कोरडी माती",
+        "पाण्याची कमतरता"
+      ],
+      "hi": [
+        "कम पानी",
+        "सूखी मिट्टी",
+        "पानी की कमी"
+      ],
+      "en": [
+        "dry soil",
+        "too little water",
+        "insufficient irrigation",
+        "underwater*"
+      ],
+      "transliterated": [
+        "kami pani",
+        "koradi mati"
+      ]
+    },
+    "clarification": null,
+    "actions": {
+      "mr": "वरचा थर कोरडा असला तरी मुळांजवळ ओलावा असू शकतो. अनेक ठिकाणी माती तपासा आणि पिकाची वाढ, मातीचा प्रकार आणि अलीकडील पाऊस लक्षात घेऊन पाणी ठरवा.",
+      "hi": "ऊपरी मिट्टी सूखी हो तब भी जड़ों के पास नमी हो सकती है। कई जगह जाँचें। सिंचाई तय करते समय फसल की अवस्था, मिट्टी और हाल की बारिश देखें।",
+      "en": "A dry surface can hide moisture below. Check several root-zone samples and consider crop stage, soil type and recent rain before irrigating."
+    },
+    "escalation": {
+      "mr": "समस्या पसरत असेल तर फोटो घेऊन जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या.",
+      "hi": "समस्या फैल रही हो तो तस्वीर लेकर नजदीकी कृषि विज्ञान केंद्र से सलाह लें.",
+      "en": "If symptoms spread, take photos and ask your local Krishi Vigyan Kendra for advice."
+    },
+    "source": null,
+    "verification": "demo_requires_expert_review"
+  },
+  {
+    "id": "soil-moisture",
+    "semantic_examples": {
+      "mr": ["सिंचनाची पुढची वेळ कशी ठरवायची? पिकाला किती पाणी द्यायचे?"],
+      "hi": ["अगली सिंचाई कब करूँ और नमी कैसे मापूँ?"],
+      "en": ["How can I tell when my crop needs its next watering?"]
+    },
+    "crop": [
+      "*"
+    ],
+    "intent": "irrigation",
+    "symptoms": [],
+    "keywords": {
+      "mr": [
+        "सिंचन",
+        "ओलावा",
+        "पाणी कधी",
+        "पाणी किती",
+        "पाणी द्य*",
+        "पाणी दे*"
+      ],
+      "hi": [
+        "सिंचाई",
+        "नमी",
+        "पानी कब",
+        "पानी कितना",
+        "पानी दे*"
+      ],
+      "en": [
+        "irrigat*",
+        "soil moisture",
+        "water*"
+      ],
+      "transliterated": [
+        "pani",
+        "sinchan"
+      ]
+    },
+    "clarification": null,
+    "actions": {
+      "mr": "मुळांजवळची माती वेगवेगळ्या ठिकाणी तपासा. पाणी देण्याची वेळ आणि प्रमाण पिकाची अवस्था, मातीचा प्रकार आणि पावसावर अवलंबून असते.",
+      "hi": "जड़ों के पास अलग-अलग जगहों पर मिट्टी जाँचें। पानी देने का समय और मात्रा फसल की अवस्था, मिट्टी और बारिश पर निर्भर है।",
+      "en": "Check soil near the roots in several places. Irrigation timing and amount depend on crop stage, soil and recent rainfall."
+    },
+    "escalation": {
+      "mr": "समस्या पसरत असेल तर फोटो घेऊन जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या.",
+      "hi": "समस्या फैल रही हो तो तस्वीर लेकर नजदीकी कृषि विज्ञान केंद्र से सलाह लें.",
+      "en": "If symptoms spread, take photos and ask your local Krishi Vigyan Kendra for advice."
+    },
+    "source": null,
+    "verification": "demo_requires_expert_review"
+  },
+  {
+    "id": "soil-test",
+    "semantic_examples": {
+      "mr": ["जमिनीची तपासणी करण्यासाठी मातीचा नमुना कुठे द्यायचा?"],
+      "hi": ["मिट्टी का नमूना किस प्रयोगशाला में दूँ?"],
+      "en": ["Where can I get the soil in my field sampled and tested?"]
+    },
+    "crop": [
+      "*"
+    ],
+    "intent": "fertilizer",
+    "symptoms": [],
+    "keywords": {
+      "mr": [
+        "माती परीक्षण",
+        "माती चाचणी",
+        "मातीची चाचणी",
+        "मृदा परीक्षण",
+        "माती तपासणी"
+      ],
+      "hi": [
+        "मिट्टी की जांच",
+        "मिट्टी की जाँच",
+        "मृदा परीक्षण",
+        "मिट्टी परीक्षण"
+      ],
+      "en": [
+        "soil test*",
+        "soil health card",
+        "soil sample*"
+      ],
+      "transliterated": [
+        "mati parikshan",
+        "mitti jaanch"
+      ]
+    },
+    "clarification": null,
+    "actions": {
+      "mr": "मातीचा नमुना कसा घ्यायचा ते जवळच्या माती परीक्षण प्रयोगशाळेत विचारा. अहवाल घेऊन पिकासाठी कोणती अन्नद्रव्ये लागतात ते स्थानिक तज्ज्ञांकडून समजून घ्या.",
+      "hi": "मिट्टी का नमूना लेने का तरीका नजदीकी मिट्टी जाँच प्रयोगशाला से पूछें। रिपोर्ट दिखाकर अपनी फसल के लिए जरूरी पोषक तत्व समझें।",
+      "en": "Ask a local soil-testing lab how to collect a representative sample. Take the report to a local crop adviser to interpret nutrient needs."
+    },
+    "escalation": {
+      "mr": "समस्या पसरत असेल तर फोटो घेऊन जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या.",
+      "hi": "समस्या फैल रही हो तो तस्वीर लेकर नजदीकी कृषि विज्ञान केंद्र से सलाह लें.",
+      "en": "If symptoms spread, take photos and ask your local Krishi Vigyan Kendra for advice."
+    },
+    "source": {
+      "label": "Government of India · Soil Health Card FAQ",
+      "url": "https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf"
+    },
+    "verification": "demo_requires_expert_review"
+  },
+  {
+    "id": "fertilizer",
+    "semantic_examples": {
+      "mr": ["पिकासाठी खत कसे निवडू? कोणती अन्नद्रव्ये लागतात?"],
+      "hi": ["फसल के लिए कौन सी खाद चुनूँ और कब दूँ?"],
+      "en": ["How do I choose the right fertilizer and nutrients for my crop?"]
+    },
+    "crop": [
+      "*"
+    ],
+    "intent": "fertilizer",
+    "symptoms": [],
+    "keywords": {
+      "mr": [
+        "खत*",
+        "युरिया",
+        "अन्नद्रव्य*"
+      ],
+      "hi": [
+        "खाद*",
+        "उर्वरक*",
+        "यूरिया"
+      ],
+      "en": [
+        "fertiliz*",
+        "fertilis*",
+        "nutrient*",
+        "urea",
+        "manure"
+      ],
+      "transliterated": [
+        "khat",
+        "khad",
+        "khata"
+      ]
+    },
+    "clarification": null,
+    "actions": {
+      "mr": "खत ठरवण्यापूर्वी माती परीक्षणाचा अहवाल आणि पिकाची वाढ पाहा. पाने पिवळी दिसतात म्हणून लगेच जास्त खत देऊ नका.",
+      "hi": "खाद तय करने से पहले मिट्टी की जाँच और फसल की अवस्था देखें। पत्ते पीले दिखें तो तुरंत ज्यादा खाद न डालें।",
+      "en": "Review a soil test and crop stage before choosing fertilizer. Yellow leaves alone are a poor reason to add extra fertilizer."
+    },
+    "escalation": {
+      "mr": "समस्या पसरत असेल तर फोटो घेऊन जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या.",
+      "hi": "समस्या फैल रही हो तो तस्वीर लेकर नजदीकी कृषि विज्ञान केंद्र से सलाह लें.",
+      "en": "If symptoms spread, take photos and ask your local Krishi Vigyan Kendra for advice."
+    },
+    "source": {
+      "label": "Government of India · Soil Health Card FAQ",
+      "url": "https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf"
+    },
+    "verification": "demo_requires_expert_review"
+  },
+  {
+    "id": "crop-care",
+    "semantic_examples": {
+      "mr": ["लागवडीनंतर पिकाची वाढ आणि तण कसे पाहायचे?"],
+      "hi": ["बुवाई के बाद खेत की नियमित देखभाल कैसे करें?"],
+      "en": ["How do I look after my crop after planting?"]
+    },
+    "crop": [
+      "*"
+    ],
+    "intent": "farming_practices",
+    "symptoms": [],
+    "keywords": {
+      "mr": [
+        "काळजी",
+        "लागवड*",
+        "शेती पद्धत*",
+        "पीक पाहणी"
+      ],
+      "hi": [
+        "देखभाल",
+        "खेती*",
+        "बुवाई",
+        "रोपाई"
+      ],
+      "en": [
+        "crop care",
+        "farming practice*",
+        "growing",
+        "planting",
+        "scout*",
+        "grow"
+      ],
+      "transliterated": [
+        "lagwad",
+        "sheti",
+        "kalji"
+      ]
+    },
+    "clarification": null,
+    "actions": {
+      "mr": "आठवड्यातून एकदा शेतातील वेगवेगळे भाग पाहा. तण, पाणी साचणे आणि पानांतील बदल नोंदवा. स्थानिक हंगामानुसार लागवडीचा सल्ला घ्या.",
+      "hi": "हर सप्ताह खेत के अलग-अलग हिस्से देखें। खरपतवार, पानी जमा होने और पत्तों में बदलाव लिखें। बुवाई के समय के लिए स्थानीय सलाह लें।",
+      "en": "Walk different parts of the field weekly. Note weeds, ponding and leaf changes. Check local advice for planting dates."
+    },
+    "escalation": {
+      "mr": "समस्या पसरत असेल तर फोटो घेऊन जवळच्या कृषी विज्ञान केंद्राचा सल्ला घ्या.",
+      "hi": "समस्या फैल रही हो तो तस्वीर लेकर नजदीकी कृषि विज्ञान केंद्र से सलाह लें.",
+      "en": "If symptoms spread, take photos and ask your local Krishi Vigyan Kendra for advice."
+    },
+    "source": null,
+    "verification": "demo_requires_expert_review"
+  }
+]

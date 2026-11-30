@@ -1,0 +1,20 @@
+services:
+  backend:
+    image: kisan-mitra-backend:local-ai
+    platform: linux/amd64
+    build:
+      target: ai
+    environment:
+      KISAN_MODE: ai
+      KISAN_WHISPER: ${KISAN_WHISPER:-base}
+      KISAN_AI_THREADS: ${KISAN_AI_THREADS:-2}
+      KISAN_AI_TIMEOUT: ${KISAN_AI_TIMEOUT:-240}
+      KISAN_LLAMA_TIMEOUT: ${KISAN_LLAMA_TIMEOUT:-60}
+      KISAN_LLM_CONTEXT: ${KISAN_LLM_CONTEXT:-1536}
+      KISAN_MINILM_FILE: ${KISAN_MINILM_FILE:-model_quint8_avx2.onnx}
+      KISAN_MODELS_OFFLINE: ${KISAN_MODELS_OFFLINE:-0}
+    stop_grace_period: 30s
+    volumes:
+      - model_cache:/model-cache
+volumes:
+  model_cache:
