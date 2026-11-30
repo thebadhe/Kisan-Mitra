@@ -49,6 +49,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .mode-bar strong { margin-inline-end: 9px; color: #1d5035; }
 .mode-bar span { overflow-wrap: anywhere; }
 .answer-provider { font-size: .82rem; color: #4b6655; }
+.tool-details { display: flex; flex-wrap: wrap; gap: 3px 12px; padding: 0; list-style: none; }
 .workspace { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 21px; align-items: start; }
 .panel { background: #fff; border: 1px solid var(--line); border-radius: 19px; box-shadow: 0 2px 8px #1b3e2908; }
 .panel h2 { margin: 0; font-size: 1.2rem; font-weight: 790; }

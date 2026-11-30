@@ -1,6 +1,107 @@
 # Verification
 
-Audited on 30 November 2026. The Windows project uses Python 3.12.16. The backend suite ran 29 tests covering the API, multilingual crop follow-ups, irrelevant retrieval after a farm conversation, weather and market fallbacks, agricultural safety, session reset, model failure and audio validation. The Vite production build passed.
+## Current submission verification · 30 November 2026
+
+Docker Desktop initially reported an I/O error writing BuildKit's `containerd-overlayfs/metadata_v2.db`. The Windows runner also reported a full disk during that earlier build. At the start of this audit, C: had 1.68 GiB free and contained the 22.76 GiB Docker data VHDX. D: had 44.58 GiB free. The Desktop processes were present, but the Docker WSL distribution was stopped and the CLI could not reach the engine.
+
+Terminating the stopped Docker WSL distribution and restarting the installed Desktop processes restored Docker Engine 29.8.1. Both model cache volumes were present afterward. The engine reported 11.91 GB of BuildKit cache, including 2.805 GB of private cache. The recovery used a restart and retained the disk and volumes.
+
+The Default Compose build ran from a clean export of the staged source as `docker compose up -d --build --wait`. Both containers became healthy in 43.79 s and the frontend served Kisan Mitra on port 3000. The export had no `.env`, the backend had zero volume mounts, and the market API key was absent. A separate run of the same image with `--network none` started successfully and answered a typed crop question.
+
+The Local AI backend rebuilt in 113.38 s. The full Compose override with `up -d --build --wait` then used those built layers and became healthy in 10.44 s. It reused the existing `hackthon_model_cache` volume. With `KISAN_MODELS_OFFLINE=1`, `app.ai.prepare all` located both Indic Conformer models, Whisper, the 64 × 384 MiniLM index and the Qwen weights in 0.4 s. The same built frontend served both modes on port 3000. C: had 0.22 GiB free immediately after the Local AI startup check.
+
+The Default container returned dated weather from Open-Meteo, verified PM-KISAN and Agriculture Ministry myScheme links, and returned the official AGMARKNET link when credentials were absent. Tomato follow-ups kept the crop in Marathi, Hindi and English. All three replies produced decodable gTTS MP3s. Chrome and Edge played the Marathi greeting, automatic reply and replay. Stop triggered a pause in both.
+
+Chrome and Edge both returned `no-speech` for the prerecorded Marathi clip through Default-mode Web Speech recognition. The same app instance accepted typed Marathi questions. In a controlled browser test, an injected gTTS HTTP 503 produced the localized text fallback and invoked the instrumented matching English browser voice. The page made zero TTS requests before playback.
+
+In Local AI, the Marathi, Hindi and English two-turn tomato checks each kept the crop and returned cited passages selected by Qwen. The follow-up requests took 18.15 s, 6.51 s and 3.37 s respectively. Marathi was the first retrieval and generation request after startup. All three replies produced decodable gTTS audio. The Delhi weather lookup took 1.11 s and the official scheme lookup took 0.32 s. The mandi request received the AGMARKNET link and an unavailable status with no key configured.
+
+The rebuilt Local AI container transcribed six human FLEURS clips at 13.7% word error rate and five synthetic farming clips at 82.0%. The first human clip took 5.82 s including decoder initialization, and the remaining human clips took 0.67–3.03 s. A 4.54 s Hindi clip synthesized by gTTS returned a coherent tomato sentence with confirmation required. Faster Whisper Base returned a usable transcript for an 11 s English speech recording. These measurements cover prerecorded input. The synthetic farming clips still needed corrections. [FLEURS dataset](https://huggingface.co/datasets/google/fleurs)
+
+In Local AI mode, Chrome and Edge played the Marathi greeting, automatic reply and replay, and paused on Stop. After running the three recognizers and the grounded answer paths, the Local AI backend container used 1.175 GiB and the frontend used 6.305 MiB in the Docker snapshot.
+
+Chrome captured two prerecorded Marathi farming fixtures through MediaRecorder and sent them to the rebuilt backend. Both editable transcripts appeared before the app sent either question. After correction, the first answer asked about the affected leaves and the follow-up retained tomato and used grounded Qwen. The measured times from stopping capture to displaying the replies were 2.33 s and 2.82 s, including automated transcript edits.
+
+### Current submission readiness checklist
+
+| Requirement | Status | Evidence |
+| --- | --- | --- |
+| Docker Desktop health and preserved model storage | PASS | The restarted engine answered `docker info` and `docker buildx du`. Both named model caches remained available. |
+| Default Compose rebuild and port 3000 | PASS | Clean Git source export built and served the Kisan Mitra title and healthy API on port 3000. |
+| Local AI Compose rebuild and port 3000 | PASS | The rebuilt image started with the preserved cache. All pinned models and the MiniLM index were located offline. |
+| Default startup without credentials, `.env` or model downloads | PASS | There was no `.env`, backend volume mount or market key. The image ran crop chat with networking disabled. |
+| Marathi, Hindi and English chat, memory and local AI model labels | PASS | Both modes retained tomato context in all three languages. Local AI returned grounded Qwen passages and exercised real Indic Conformer, Whisper, MiniLM and llama.cpp. |
+| Default-mode Marathi browser STT on the audited browser profiles | FAIL | Chrome and Edge returned `no-speech` for prerecorded Marathi. Typed questions worked. |
+| Local AI prerecorded STT and transcript confirmation | PASS | Indic Conformer returned Marathi and Hindi transcripts with confirmation required. Faster Whisper returned English text. The two Chrome recording turns required transcript edits and retained tomato context. |
+| Default and Local AI gTTS with playback controls | PASS | Decodable Marathi, Hindi and English MP3s in both modes. Chrome and Edge played the Marathi greeting, automatic reply and replay, and paused on Stop. The simulated gTTS failure exercised both fallback branches. |
+| Live weather, official scheme links and no-key mandi fallback | PASS | Both modes returned live weather and verified scheme links. Missing credentials produced the official AGMARKNET link without a price. |
+| Credential-backed mandi price retrieval | NOT TESTED | The audit ran without a data.gov.in key. Validated price records are covered by fixture tests. |
+| Backend, frontend and dependency checks | PASS | 51 backend tests passed. Vite production build, `npm ls`, production `npm audit` and `pip check` passed. Both Docker images also passed `pip check`. |
+| Repository source and exclusions | PASS | The Git index exported 70 source, asset, lock and documentation paths. The excluded-path and credential-signature checks did not report a match. |
+| Application source size | PASS | 3,881 lines across the Python application and frontend JS and JSX files, excluding tests and generated output. |
+| Setup, three-minute demo, physical device instructions and pitch | PASS | [README](../README.md) · [Demo and manual checks](demo-script.md) · [Pitch deck content](pitch-deck-content.md) |
+| Physical microphone and human Marathi pronunciation | NOT TESTED | Audibility, pronunciation and recognition on the presentation hardware require the [manual checks](demo-script.md#physical-microphone-and-marathi-pronunciation). |
+| Performance with 8 GiB of physically installed RAM | NOT TESTED | The host has 16 GiB installed. Docker reported 7.61 GiB of VM memory. |
+| Local agricultural expert review | NOT TESTED | Crop guidance remains demonstration content. |
+| External publication and organizer submission | NOT TESTED | Local verification only. |
+
+## Historical live temperature and general questions · 30 November 2026
+
+Chrome on port 3011 exercised the exact mixed-language queries from the reported issue. Open-Meteo returned fresh data for “Pune che aaj che weather kase aahe” in 1.23 s and “Delhi che temperature” in 1.19 s. Repeating the Delhi query took 0.14 s and showed the cached reading with the original retrieval timestamp. The weather cache lasts up to 10 minutes and distinguishes Delhi in the National Capital Territory from same-name places.
+
+The browser returned a localized greeting for “नमस्ते” and a clickable Marathi reference for “प्रकाशसंश्लेषण म्हणजे काय?” in 0.66 s. The native API also retrieved Hindi and English references for questions about rainbows and lunar phases. A generated welcome message for a farming workshop used the real Qwen2.5-0.5B-Instruct Q4_K_M model through llama.cpp and displayed the general-answer label in 2.89 s. A live cricket-score question reported that the information could not be verified. Market quotes still require a configured data.gov.in key.
+
+All 51 backend tests passed and the Vite production build passed. The browser run used native Local AI behind the application on port 3011.
+
+## Historical native speech provider and backend layout update · 30 November 2026
+
+At the time of this audit, Local AI used the pinned AI4Bharat Indic Conformer CTC exports for Marathi and Hindi and Faster Whisper Base INT8 for English. Default mode used browser recognition and playback. Local AI used gTTS. The API reported the recognition provider per language and required confirmation for every Indic Conformer transcript.
+
+| Marathi fixture group | Earlier Faster Whisper Base, forced Marathi and beam 3 | Indic Conformer |
+| --- | ---: | ---: |
+| Six human FLEURS recordings, word error rate | 113.7% | 13.7% |
+| Five synthetic farming recordings, word error rate | 98.0% | 82.0% |
+
+Indic Conformer character error rates were 3.3% on the human recordings and 62.9% on the synthetic farming recordings. Both providers were scored against the same references. Indic Conformer still missed important words in the short farming fixtures and the Marathi–English clip. No farming prompt or transcript substitutions were used. The fixture set covers a small range of speakers and conditions. [Google FLEURS](https://huggingface.co/datasets/google/fleurs) · [Pinned Indic Conformer exports](https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/tree/9721eb71eea141fae0982cfcdb9dd2e3d4953c4a)
+
+On native Windows, loading the cached Marathi recognizer took 3.56 s in a direct process probe. The first Marathi API request took 7.08 s including model and runtime initialization. The five subsequent human clips took 0.48–2.10 s. A 4.54 s synthesized Hindi farming sentence took 1.10 s on first use and 0.46 s on repeat. An 11 s English JFK recording took 4.38 s on first use and 2.20 s on repeat. The Hindi result is a software-path check with synthesized speech.
+
+The real gTTS endpoint returned decodable MP3s for Marathi, Hindi and English. Three short requests took 0.80 s, 0.37 s and 0.28 s respectively. The revised Python suite passed 44 tests, the Vite production build passed, and both Compose configurations validated. The project `.venv` passed `pip check`. The historical comparison and hardware audits below identify their previous providers explicitly.
+
+Chrome and Edge emitted playback events for the Marathi greeting, automatic answer and replay. Stop paused playback in both browsers. Chrome also recorded two synthetic farming clips through MediaRecorder. The UI held both transcripts for editing, and the microphone tracks ended before submission. After correction, the first reply used the knowledge rules and the follow-up used MiniLM retrieval and Qwen passage selection. The warmed turns took 0.67 s and 1.79 s from stopping capture to the displayed reply, including automated edits. Marathi pronunciation and physical microphone quality still require a human check.
+
+The native live-tool regression returned fresh Open-Meteo results for Pune in 1.23 s and Nashik in 1.16 s. It verified official myScheme links in 0.41 s and returned the AGMARKNET link without a price in 0.01 s because the market key was absent. Ambiguous and missing locations prompted clarification. A warmed Qwen follow-up completed in 1.04 s. [Open-Meteo](https://open-meteo.com/) · [myScheme](https://www.myscheme.gov.in/) · [AGMARKNET data](https://www.data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi)
+
+The native backend used 901.1 MiB RSS and its llama.cpp process used 523.9 MiB RSS after running the speech and grounded-answer paths. At that snapshot Windows reported 15.71 GiB of usable RAM and 1.95 GiB available. The Docker rebuild in that audit hit a storage write error while committing the BuildKit layer. Native verification used port 3011.
+
+## Historical live data and tool audit · 30 November 2026
+
+Both Docker modes served the live-tool build on port 3000. The backend suite passed 40 tests and the Vite production build passed. The new tests cover the tool schemas and allowlist, input validation, cache expiry, ambiguous places, weather failure, missing market credentials, historical price records, unsafe model proposals, prompt-like webpage content and private-network rejection. A mobile-width Chrome test checked the clickable source, date, retrieval time and time zone.
+
+| App request | Genuine result observed | Default | Local AI |
+| --- | --- | ---: | ---: |
+| आज पुण्यात पाऊस पडेल का? | Open-Meteo returned Pune, Maharashtra and three forecast days. At the source's 11:30 IST observation, current temperature was 27.7°C with 37% humidity and 0 mm precipitation. | 1.58 s | 1.46 s |
+| कल नाशिक में बारिश होगी क्या? | Open-Meteo returned Nashik and the 1 December forecast. The response led with the requested date and reported a 0% maximum precipitation probability for that forecast day. | 1.35 s | 1.33 s |
+| आज लासलगाव बाजारात कांद्याचा भाव किती आहे? | The app reported unavailable pricing and included the official AGMARKNET catalog. No market key was configured. A separate unauthenticated request to the data.gov.in resource returned HTTP 400. | 0.02 s | 0.02 s |
+| शेतकऱ्यांसाठी कोणत्या सरकारी योजना उपलब्ध आहेत? | The app checked myScheme. The AI-mode run verified the PM-KISAN scheme page and the Agriculture Ministry listing and returned their links. | 0.92 s | 0.44 s |
+| माझ्या टोमॅटोच्या पानांवर पिवळे डाग पडत आहेत. | The local knowledge pathway asked about leaf age and pests in both modes. In AI mode, the follow-up used the real local Qwen pathway in 14.55 s on first use. | 0.02 s | 0.02 s |
+| Repeat weather request using the session location | Cached forecast, with the original retrieval timestamp preserved. | 0.02 s | 0.02 s |
+
+Times are local HTTP round trips through Nginx. They are samples, not latency guarantees. The weather observations and forecast figures are audit snapshots from 30 November 2026 and should be fetched again for a demo. [Open-Meteo Forecast API](https://open-meteo.com/en/docs) · [Official mandi data catalog](https://www.data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi) · [PM-KISAN](https://www.myscheme.gov.in/schemes/pm-kisan)
+
+A live geocoding request for Bori returned several matches, including villages in Madhya Pradesh and Maharashtra. The app asked the user to choose a location before requesting a forecast.
+
+DDGS discovery returned four allowlisted links in a PM-KISAN search. A separate scheme discovery and verification test fetched the PM-KISAN and myScheme HTML pages. Agricultural searches also exercised the reference-link fallback. The TNAU endpoint timed out and the ICAR apex host failed TLS hostname verification on the audit connection. The app preserves TLS verification and labels unchecked links as unavailable live data.
+
+Qwen's structured selection was valid JSON on all six labeled Marathi, Hindi and English examples and picked the expected category on five. It misclassified the Marathi scheme example as agricultural search. The actual chat routed that example to government sources with its deterministic rule. Authenticated market values remain unverified on this machine. Fixtures tested filtering, report dates, decimals, units, and the old-report label.
+
+Default-mode Docker backend memory measured 38.89 MiB idle and 44.70 MiB after the live and browser checks. The earlier idle baseline was 33.13 MiB, a 5.76 MiB difference across these runs. The AI-mode backend started at 39.46 MiB before loading any models. After the live-data checks and recorded-audio regression it used 875.3 MiB, and the frontend used 4.79 MiB. The earlier warmed AI backend snapshot was 855.0 MiB. The 20.3 MiB difference comes from two separate runs. Browser memory is outside the Docker snapshots.
+
+The recorded Marathi regression also passed in Local AI mode. Both transcripts remained editable before submission. In the warmed repeat, the two turns took 2.92 s and 3.77 s from stopping capture to the displayed reply, including automated transcript correction. The current speech-accuracy and on-device speech playback limitations are described in the earlier audit.
+
+## Earlier speech and submission audit · 30 November 2026
+
+The Windows project uses Python 3.12.16. The earlier backend suite ran 29 tests covering the API, multilingual crop follow-ups, irrelevant retrieval after a farm conversation, weather and market fallbacks, agricultural safety, session reset, model failure and audio validation. The Vite production build passed.
 
 ## Marathi recognition comparison
 
@@ -35,7 +136,7 @@ WER is corpus word error rate after Unicode normalization and punctuation remova
 
 ## Agricultural knowledge review
 
-All ten entries carry `demo_requires_expert_review`. Three entries have source records and seven are explicitly demonstration guidance without a source. The tomato reference is from Minnesota and provides context for symptom observation. It does not establish local crop treatment. The government soil-testing FAQ link was updated to its reachable PDF path. IMD district forecasts and the AGMARKNET catalog are outbound links. The app never obtains or repeats number values as live prices or forecasts.
+All ten entries carry `demo_requires_expert_review`. Three entries have source records and seven are explicitly demonstration guidance without a source. The tomato reference is from Minnesota and provides context for symptom observation. It does not establish local crop treatment. The government soil-testing FAQ link was updated to its reachable PDF path. IMD and AGMARKNET remain official fallback links. The live tools display numeric values only from validated provider records.
 
 The passages contain no diagnostic conclusions, product-specific pesticide dosing or mixing recipes. The rules ask for symptoms and route diagnosis and hazardous treatment requests to an agricultural adviser. An agricultural expert still needs to review the content before field use. [UMN Extension tomato leaf spots](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases) · [Soil Health Card FAQ](https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf) · [IMD](https://mausam.imd.gov.in/responsive/agromet_adv_ser_district_level_wx_forecast.php) · [AGMARKNET](https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi)
 
@@ -76,9 +177,9 @@ The per-process figures include shared mappings. Docker stats uses container-lev
 
 Stop-to-reply includes the automated transcript correction and ends at the HTTP answer. A human review and spoken playback would add time.
 
-## Submission readiness
+## Historical submission checklist for the Whisper and browser TTS version
 
-This checklist follows the supplied hackathon and technical briefs.
+The following results describe the earlier implementation. See the current submission checks at the top of this document.
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
@@ -94,7 +195,7 @@ This checklist follows the supplied hackathon and technical briefs.
 | Required health, language, capability, chat, reset and audio APIs | PASS | 29 automated backend tests plus live port 3000 checks. |
 | CPU-only Local AI and transparent model/provider labels | PASS | Real Whisper, MiniLM and llama.cpp ran in one backend worker. Qwen performed constrained passage selection. |
 | Low-confidence handling and irrelevant-retrieval clarification | PASS | Marathi transcript review blocked submission before confirmation. Five real off-topic queries after a tomato turn returned clarification. |
-| Agricultural safety and honest weather and prices | PASS | Unreviewed demo entries are labeled. No live values or hazardous treatment instructions were produced. |
+| Agricultural safety and honest weather and prices | PASS | Unreviewed demo entries are labeled. Hazardous treatment instructions and invented weather or price figures were absent. |
 | Reliable Marathi voice input without extensive correction on the audited device | FAIL | Default native browsers returned no usable text. Local AI required corrections on both farming fixture turns. |
 | End-to-end spoken Marathi demo on the audited device | FAIL | Chrome and Edge exposed zero Marathi voices. The fixture workflow reached a displayed answer. |
 | Physical microphone and Marathi pronunciation on the actual presentation setup | NOT TESTED | A human device check is still needed. |

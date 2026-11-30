@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { synthesizeSpeech } from '../services/api.js'
 
 const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition
 const synthesis = window.speechSynthesis
@@ -20,26 +21,40 @@ function recognitionError(code) {
   return 'speech'
 }
 
-export default function useSpeech() {
+function releaseAudio(remote) {
+  if (!remote) return
+  remote.controller.abort()
+  if (remote.element) {
+    remote.element.onended = null
+    remote.element.onerror = null
+    remote.element.pause()
+    remote.element.removeAttribute('src')
+    URL.revokeObjectURL(remote.url)
+  }
+}
+
+export default function useSpeech(provider) {
   const [status, setStatus] = useState('idle')
   const [speaking, setSpeaking] = useState(false)
   const [micError, setMicError] = useState('')
   const [audioError, setAudioError] = useState('')
   const active = useRef(null)
   const utterance = useRef(null)
+  const remote = useRef(null)
   const initialSpeech = useRef(false)
   const restriction = !window.isSecureContext ? 'insecure' : !Recognition ? 'unsupported' : ''
 
   const stopAudio = useCallback(() => {
+    const item = remote.current
+    remote.current = null
+    releaseAudio(item)
     utterance.current = null
     synthesis?.cancel()
     setSpeaking(false)
     setAudioError('')
   }, [])
 
-  const speak = useCallback((message, locale, quiet = false) => {
-    if (active.current) return false
-    stopAudio()
+  const speakBrowser = useCallback((message, locale, quiet) => {
     const voice = getVoice(locale)
     if (!voice || !window.SpeechSynthesisUtterance) {
       if (!quiet) setAudioError('voice')
@@ -66,13 +81,43 @@ export default function useSpeech() {
       ended(true)
       return false
     }
-  }, [stopAudio])
+  }, [])
+
+  const speak = useCallback((message, locale, quiet = false) => {
+    if (active.current) return false
+    stopAudio()
+    if (provider !== 'gtts') return speakBrowser(message, locale, quiet)
+
+    const item = { controller: new AbortController() }
+    remote.current = item
+    setSpeaking(true)
+    const finish = () => {
+      if (remote.current !== item) return false
+      stopAudio()
+      return true
+    }
+    const failure = () => {
+      if (!finish()) return
+      if (getVoice(locale)) speakBrowser(message, locale, quiet)
+      else if (!quiet) setAudioError('onlinePlayback')
+    }
+    synthesizeSpeech(message, locale.split('-')[0], item.controller.signal).then(blob => {
+      if (remote.current !== item) return
+      item.element = new Audio()
+      item.url = URL.createObjectURL(blob)
+      item.element.src = item.url
+      item.element.onended = finish
+      item.element.onerror = failure
+      return item.element.play()
+    }).catch(failure)
+    return true
+  }, [provider, speakBrowser, stopAudio])
 
   const tryGreeting = useCallback((message, locale) => {
-    if (initialSpeech.current || !getVoice(locale)) return
+    if (provider !== 'browser-speech-synthesis' || initialSpeech.current || !getVoice(locale)) return
     initialSpeech.current = true
     speak(message, locale, true)
-  }, [speak])
+  }, [provider, speak])
 
   const markInteracted = useCallback(() => { initialSpeech.current = true }, [])
 
@@ -178,6 +223,9 @@ export default function useSpeech() {
         try { capture.recognition.abort() } catch { /* Capture has already ended. */ }
     }
     utterance.current = null
+    const item = remote.current
+    remote.current = null
+    releaseAudio(item)
     synthesis?.cancel()
   }, [])
 

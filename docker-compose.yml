@@ -4,6 +4,11 @@ services:
       context: ./backend
       target: default
     init: true
+    environment:
+      KISAN_LIVE_TOOLS: ${KISAN_LIVE_TOOLS:-1}
+      KISAN_WEB_SEARCH: ${KISAN_WEB_SEARCH:-1}
+      KISAN_TTS_PROVIDER: ${KISAN_TTS_PROVIDER:-gtts}
+      DATA_GOV_IN_API_KEY: ${DATA_GOV_IN_API_KEY:-}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
       interval: 10s

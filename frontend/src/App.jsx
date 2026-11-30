@@ -5,6 +5,7 @@ import TopicPanel from './components/TopicPanel.jsx'
 import useSpeech from './hooks/useSpeech.js'
 import useRecorder from './hooks/useRecorder.js'
 import { content, languages } from './locales/content.js'
+import { liveContent, lookupStatus } from './locales/live.js'
 import { modeContent } from './locales/modes.js'
 import { getCapabilities, newSessionId, resetSession, sendQuestion } from './services/api.js'
 
@@ -28,7 +29,7 @@ export default function App() {
   const [capabilities, setCapabilities] = useState(null)
   const [modeFailed, setModeFailed] = useState(false)
   const [modeAttempt, setModeAttempt] = useState(0)
-  const speech = useSpeech()
+  const speech = useSpeech(capabilities?.providers.speech_synthesis)
   const recorder = useRecorder()
   const { speak, tryGreeting, stopAudio, markInteracted } = speech
   const request = useRef(null)
@@ -36,13 +37,16 @@ export default function App() {
   const currentLanguage = useRef(language)
   const translations = content[language.code]
   const mode = modeContent[language.code]
-  const labels = { ...translations, ...mode, errors: { ...translations.errors, ...mode.errors } }
+  const labels = { ...translations, ...mode, live: liveContent[language.code], errors: { ...translations.errors, ...mode.errors } }
   const ai = capabilities?.mode === 'ai'
+  const speechProvider = capabilities?.speech_recognition_by_language?.[language.code]
+  const providers = capabilities && { ...capabilities.providers,
+    speech_recognition: speechProvider ?? capabilities.providers.speech_recognition }
   const voice = ai ? recorder : speech
   const capturing = ['starting', 'listening'].includes(voice.status)
   const transcribing = voice.status === 'transcribing'
   const busy = capturing || transcribing || Boolean(pending) || !capabilities
-  const timeoutMs = capabilities?.ai_timeout_seconds ? capabilities.ai_timeout_seconds * 1000 : 12000
+  const timeoutMs = capabilities?.ai_timeout_seconds ? capabilities.ai_timeout_seconds * 1000 : 15000
 
   useEffect(() => {
     const controller = new AbortController()
@@ -95,7 +99,10 @@ export default function App() {
     markInteracted()
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), timeoutMs + 5000)
-    const entry = { id: newSessionId(), question, language: language.code }
+    const entry = {
+      id: newSessionId(), question, language: language.code,
+      phase: capabilities?.live_weather ? lookupStatus(question, turns.at(-1)) : null,
+    }
     request.current = controller
     setPending(entry)
     setConfirmation(false)
@@ -119,7 +126,7 @@ export default function App() {
         setPending(null)
       }
     }
-  }, [ai, language, markInteracted, session, speak, stopAudio, timeoutMs])
+  }, [ai, capabilities?.live_weather, language, markInteracted, session, speak, stopAudio, timeoutMs, turns])
 
   function handleMic() {
     markInteracted()
@@ -163,7 +170,7 @@ export default function App() {
 
   const micStatus = voice.status === 'listening' ? labels.listening
     : voice.status === 'starting' ? labels.permission
-    : transcribing ? labels.transcribing : pending ? labels.sending : labels.ready
+    : transcribing ? labels.transcribing : pending ? labels.live[pending.phase] || labels.sending : labels.ready
   const micIssue = ai ? recorder.error : speech.micError
 
   return (
@@ -207,7 +214,7 @@ export default function App() {
           {capabilities ? (
             <div>
               <strong>{labels.modes[capabilities.mode]}</strong>
-              <span>{Object.values(capabilities.providers).map(provider => labels.providers[provider]).join(' · ')}</span>
+              <span>{Object.values(providers).map(provider => labels.providers[provider] ?? provider).join(' · ')}</span>
             </div>
           ) : modeFailed ? (
             <div className="flex flex-wrap items-center gap-2">
@@ -249,7 +256,7 @@ export default function App() {
 
               {micIssue && !voice.restriction && <p className="notice" role="alert"><Info size={18} />{labels.errors[micIssue] || labels.errors.speech}</p>}
               {speech.audioError && <p className="notice" role="status"><Info size={18} />{labels.errors[speech.audioError]}</p>}
-              <Conversation turns={turns} pending={pending} labels={labels} ai={ai}
+              <Conversation turns={turns} pending={pending} labels={labels}
                 canPlay={!busy} speaking={speech.speaking} onPlay={speak} onStop={stopAudio} />
               {error && <p className="notice" role="alert"><Info size={18} />{labels.errors[error] || labels.errors.server}</p>}
               {confirmation && <p id="confirm" className="notice" role="status"><CircleHelp size={18} />{labels.confirm}</p>}

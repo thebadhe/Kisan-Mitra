@@ -1,18 +1,26 @@
 # Pitch deck content
 
-## The problem
+## 1. The problem
 
 Small and marginal farmers often need help interpreting field symptoms while working. Text-heavy interfaces, typing in a regional language and unreliable connectivity can make that help harder to use.
 
-## The prototype
+## 2. The prototype
 
 Kisan Mitra gives farmers a large microphone, three language choices and short, spoken guidance. The app asks a specific follow-up and remembers the crop from the first turn. Show the Marathi tomato conversation live.
 
-## How it works
+## 3. How it works
 
-Default mode brings browser speech and a small agricultural knowledge base together without mandatory model downloads. Optional Local AI mode processes recordings using Faster Whisper, finds relevant guidance with MiniLM and uses a small quantized Qwen model to select passages. Agricultural guidance is conservative and the interface shows its evidence when available.
+Default mode uses browser speech recognition and a small agricultural knowledge base with no mandatory model downloads. Local AI uses Indic Conformer for Marathi and Hindi and Faster Whisper for English. MiniLM retrieves relevant guidance and Qwen2.5-0.5B-Instruct through llama.cpp selects validated passages. Both modes use gTTS online and try a matching browser voice if playback fails.
 
-## Proposed Maharashtra pilot
+## 4. Live data and safeguards
+
+Both modes can check weather by village or district and find official pages for farmer schemes. The app shows the source, date and retrieval time. The optional AGMARKNET integration shows dated mandi reports when data.gov.in credentials are configured. Otherwise it gives the official link. The crop guidance is demonstration content and requires review by local agricultural experts.
+
+## 5. Demo and verification
+
+Show the two-turn Marathi tomato conversation, play the reply and check a live weather query. Report software tests and physical-device trials separately. [Three-minute run of show](demo-script.md) · [Current verification](verification.md)
+
+## 6. Proposed Maharashtra pilot
 
 | Stage | Proposed scope | What to measure |
 | --- | --- | --- |

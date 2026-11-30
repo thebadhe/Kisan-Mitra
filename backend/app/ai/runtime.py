@@ -3,13 +3,17 @@ import logging
 from contextlib import asynccontextmanager
 
 from ..conversation import CROP_NAMES, LANG_INDEX, localized
-from ..intent_engine import CROP_ALIASES, identified, normalize
+from ..intent_engine import CROP_ALIASES, agriculture_related, identified, matches, normalize, requests_current_info
 from ..knowledge_service import LocalKnowledge
+from ..safety import CHEMICALS, unsafe_request
 from ..schemas import ChatRequest, ChatResponse
+from .audio import Transcriber
 from .config import AIError, MINILM, Settings
-from .generation import Generator, QwenGenerator
-from .retrieval import MiniLM, Retriever, VectorIndex
-from .transcription import Transcriber, WhisperTranscriber
+from .embeddings import MiniLM
+from .indic_conformer import INDIC_LANGUAGES, IndicTranscriber
+from .llm import Generator, QwenGenerator
+from .retriever import Retriever, VectorIndex
+from .whisper import WhisperTranscriber
 
 logger = logging.getLogger(__name__)
 MIN_RELEVANCE = 0.49
@@ -19,6 +23,18 @@ INSUFFICIENT = {
     "hi": "इस सवाल के लिए पर्याप्त जानकारी नहीं मिली। फसल का नाम और खेत में दिख रही समस्या बताएँ।",
     "en": "I couldn't find enough guidance for this question. Tell me the crop and what you see in the field.",
 }
+UNVERIFIED_LIVE = {
+    "mr": "या प्रश्नासाठी अद्ययावत माहितीची पडताळणी करता आली नाही. संबंधित अधिकृत स्रोत तपासा.",
+    "hi": "इस सवाल की ताज़ा जानकारी सत्यापित नहीं हो सकी। संबंधित आधिकारिक स्रोत देखें।",
+    "en": "I couldn't verify the latest information for that question. Check the relevant official source.",
+}
+DEFINITIONS = ("what is", "what are", "define", "explain", "म्हणजे काय", "काय असत*", "समजावून", "क्या है", "क्या होते")
+CREATIVE_REQUESTS = ("welcome message", "write a poem", "tell a joke", "विनोद*", "स्वागत संदेश", "स्वागत संदेश लिख*", "चुटकुल*")
+FIELD_DECISIONS = (
+    *CHEMICALS, "dosage*", "how to treat", "how to grow", "how to plant", "disease*", "symptom*", "doses",
+    "which fertilizer", "किती खत", "कोणते खत", "रोग*", "उपचार*", "लागवड कशी",
+    "कितनी खाद", "कौन सी खाद", "फसल बो", "इलाज*",
+)
 
 
 class GroundedAnswers:
@@ -28,13 +44,19 @@ class GroundedAnswers:
         self.knowledge = knowledge
 
     def answer(self, request: ChatRequest, baseline: ChatResponse) -> ChatResponse:
-        if baseline.needs_clarification or baseline.intent in {"weather", "market_prices", "unsafe"}:
+        if baseline.needs_clarification or baseline.intent in {"weather", "market_prices", "unsafe", "general"}:
             return baseline
         language = request.language
         topic = None if baseline.intent == "unknown" else baseline.intent
         query = request.message
         entry = self.knowledge.entries.get(baseline.knowledge_id)
-        explicit_crop = identified(normalize(query), CROP_ALIASES)
+        tokens = normalize(query)
+        explicit_crop = identified(tokens, CROP_ALIASES)
+        if topic is None:
+            field_decision = any(matches(tokens, term) for term in FIELD_DECISIONS)
+            creative = any(matches(tokens, term) for term in CREATIVE_REQUESTS)
+            if not explicit_crop and not field_decision and (creative or not agriculture_related(tokens)):
+                return self.general_answer(request, baseline, tokens)
         # Remembered crops give actual farm follow-ups context without making unrelated text look agricultural.
         crop = baseline.crop if topic or explicit_crop else None
         if crop and not explicit_crop:
@@ -42,11 +64,13 @@ class GroundedAnswers:
         if entry and baseline.context_used:
             terms = " ".join(term.rstrip("*") for term in entry.keywords[language][:3])
             query = f"{query} {terms}"
-        matches = self.index.search(query, language, crop, topic, limit=3)
+        candidates = self.index.search(query, language, crop, topic, limit=3)
         threshold = SEMANTIC_ONLY_RELEVANCE if topic is None else MIN_RELEVANCE
-        relevant = [match for match in matches if match.score >= threshold
+        relevant = [match for match in candidates if match.score >= threshold
                     and (entry is None or match.document.entry_id == entry.id)]
         if not relevant:
+            if topic is None and not field_decision and any(matches(tokens, term) for term in DEFINITIONS):
+                return self.general_answer(request, baseline, tokens)
             return baseline.model_copy(update={"answer": INSUFFICIENT[language], "intent": "unknown",
                                                "crop": crop, "sources": [], "knowledge_id": None,
                                                "needs_clarification": True,
@@ -69,17 +93,39 @@ class GroundedAnswers:
             "response_provider": "qwen_grounded", "knowledge_id": documents[0].entry_id,
         })
 
+    def general_answer(self, request, baseline, tokens):
+        updates = {"intent": "general", "crop": None, "context_used": False, "sources": []}
+        if requests_current_info(tokens):
+            return baseline.model_copy(update=updates | {
+                "answer": UNVERIFIED_LIVE[request.language], "response_provider": "conversation",
+            })
+        answer = self.generator.answer_general(request.message, request.language)
+        if unsafe_request(normalize(answer)):
+            return baseline.model_copy(update=updates | {
+                "answer": INSUFFICIENT[request.language], "response_provider": "insufficient_evidence",
+                "needs_clarification": True,
+            })
+        return baseline.model_copy(update=updates | {"answer": answer, "response_provider": "qwen_general"})
+
 
 class LocalAI:
     def __init__(self, settings: Settings, knowledge: LocalKnowledge):
         self.settings = settings
-        self.transcriber: Transcriber = WhisperTranscriber(settings)
+        whisper = WhisperTranscriber(settings)
+        indic = IndicTranscriber(settings)
+        self.transcribers: dict[str, Transcriber] = dict.fromkeys(INDIC_LANGUAGES, indic) | {"en": whisper}
+        self.speech_providers = dict.fromkeys(INDIC_LANGUAGES, "indic-conformer") | {
+            "en": f"faster-whisper-{settings.whisper}",
+        }
         self.embedder = MiniLM(settings)
         self.index = VectorIndex(knowledge, self.embedder, settings.cache, f"{MINILM[1]}:{settings.minilm_file}")
         self.generator = QwenGenerator(settings)
         self.answers = GroundedAnswers(self.index, self.generator, knowledge)
         self.job = None
         self.slot = asyncio.Lock()
+
+    def transcribe(self, data: bytes, language: str):
+        return self.transcribers[language].transcribe(data, language)
 
     @asynccontextmanager
     async def reserve(self):

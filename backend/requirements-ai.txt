@@ -3,4 +3,6 @@ faster-whisper==1.2.1
 numpy==2.5.5
 onnxruntime==1.32.0
 tokenizers==0.23.3
-huggingface-hub==1.33.0
+# gTTS 2.5.4 needs Click <8.2. Newer Hub releases require Click >=8.4.
+huggingface-hub==1.16.1
+sherpa-onnx==2.0.3

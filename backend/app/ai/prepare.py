@@ -3,15 +3,21 @@ from time import perf_counter
 
 from ..knowledge_service import LocalKnowledge
 from .config import MINILM, QWEN, QWEN_FILE, Settings, model_file, whisper_directory
-from .retrieval import MiniLM, VectorIndex
+from .embeddings import MiniLM
+from .indic_conformer import INDIC_LANGUAGES, indic_files
+from .retriever import VectorIndex
 
 
 def main():
     parser = argparse.ArgumentParser(description="Cache optional CPU models and precompute Kisan Mitra embeddings")
-    parser.add_argument("part", choices=("all", "whisper", "index", "qwen"), default="all", nargs="?")
+    parser.add_argument("part", choices=("all", "indic-mr", "indic-hi", "whisper", "index", "qwen"),
+                        default="all", nargs="?")
     args = parser.parse_args()
     settings = Settings.from_env()
     start = perf_counter()
+    for language in INDIC_LANGUAGES:
+        if args.part in {"all", f"indic-{language}"}:
+            print(f"Indic Conformer ({language}):", indic_files(settings, language)[0], flush=True)
     if args.part in {"all", "whisper"}:
         print("Whisper:", whisper_directory(settings), flush=True)
     if args.part in {"all", "index"}:

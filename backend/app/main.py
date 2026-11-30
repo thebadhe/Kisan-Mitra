@@ -6,14 +6,17 @@ from threading import Event
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from .ai.config import AIError, MAX_AUDIO_BYTES, Settings
-from .ai.transcription import SUPPORTED_AUDIO, Transcription
+from .ai.audio import SUPPORTED_AUDIO, Transcription
 
 from .conversation import ConversationEngine
 from .knowledge_service import LocalKnowledge
+from .tools.providers import LiveData
+from .tools.router import LiveChat
 from .schemas import ChatRequest, ChatResponse, LANGUAGES, Language, SessionRequest
+from .services.tts import GoogleSpeech, SpeechRequest, SynthesisUnavailable
 
 logger = logging.getLogger(__name__)
 
@@ -22,13 +25,19 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     app.state.engine = None
     app.state.local_ai = None
+    app.state.live_chat = None
     mode = os.getenv("KISAN_MODE", "default")
     if mode not in {"default", "ai"}:
         raise ValueError("KISAN_MODE must be default or ai")
     app.state.mode = mode
+    speech_provider = os.getenv("KISAN_TTS_PROVIDER", "gtts")
+    if speech_provider not in {"auto", "browser", "gtts"}:
+        raise ValueError("KISAN_TTS_PROVIDER must be auto, browser or gtts")
+    app.state.tts = None
+    live_enabled = os.getenv("KISAN_LIVE_TOOLS", "1") == "1"
     try:
         knowledge = LocalKnowledge()
-        app.state.engine = ConversationEngine(knowledge)
+        app.state.engine = ConversationEngine(knowledge, offline_live_fallback=not live_enabled)
     except (OSError, ValueError):
         logger.exception("Could not load the local knowledge base")
     else:
@@ -36,9 +45,20 @@ async def lifespan(app: FastAPI):
             from .ai.runtime import LocalAI
 
             app.state.local_ai = LocalAI(Settings.from_env(), knowledge)
+        if live_enabled:
+            app.state.live_chat = LiveChat(LiveData(
+                knowledge, app.state.local_ai, market_key=os.getenv("DATA_GOV_IN_API_KEY", "").strip(),
+                search_enabled=os.getenv("KISAN_WEB_SEARCH", "1") == "1",
+            ))
     try:
+        if speech_provider in {"gtts", "auto"}:
+            app.state.tts = GoogleSpeech()
         yield
     finally:
+        if app.state.tts:
+            await app.state.tts.close()
+        if app.state.live_chat:
+            await app.state.live_chat.data.close()
         if app.state.local_ai:
             await app.state.local_ai.close()
 
@@ -73,24 +93,40 @@ def languages():
 @app.get("/api/capabilities")
 def capabilities(request: Request):
     ai = request.app.state.local_ai
-    model = ai.settings.whisper if ai else "base"
+    live = request.app.state.live_chat
+    tts = request.app.state.tts
     return {
         "mode": request.app.state.mode,
         "providers": {
-            "speech_recognition": f"faster-whisper-{model}" if ai else "browser-web-speech",
+            "speech_recognition": "local-language-specific" if ai else "browser-web-speech",
             "retrieval": "multilingual-minilm" if ai else "keyword",
             "generation": "qwen-grounded" if ai else "knowledge-rules",
-            "speech_synthesis": "browser-speech-synthesis",
+            "speech_synthesis": "gtts" if tts else "browser-speech-synthesis",
         },
         "ai_timeout_seconds": ai.settings.timeout if ai else None,
+        "speech_recognition_by_language": ai.speech_providers if ai else None,
         "local_knowledge": request.app.state.engine is not None,
+        "general_ai_answers": ai is not None,
         "session_context": True,
         "speech_recognition": "audio_upload" if ai else "browser_dependent",
-        "speech_synthesis": "browser_and_language_voice_dependent",
-        "live_weather": False,
-        "live_market_prices": False,
+        "speech_synthesis": "internet_dependent" if tts else "browser_and_language_voice_dependent",
+        "live_weather": bool(live),
+        "live_market_prices": bool(live and live.data.market_key),
+        "web_search": bool(live and live.data.search_enabled),
         "expert_verified_advice": False,
     }
+
+
+@app.post("/api/tts", response_class=Response, responses={200: {"content": {"audio/mpeg": {}}}})
+async def speak(body: SpeechRequest, request: Request):
+    tts = request.app.state.tts
+    if tts is None:
+        raise HTTPException(status_code=409, detail={"code": "tts_disabled"})
+    try:
+        audio = await tts.synthesize(body)
+    except SynthesisUnavailable as exc:
+        raise HTTPException(status_code=503, detail={"code": "tts_unavailable"}) from exc
+    return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
 
 
 def engine_for(request: Request) -> ConversationEngine:
@@ -100,20 +136,33 @@ def engine_for(request: Request) -> ConversationEngine:
     return engine
 
 
+@app.get("/api/tools")
+def tool_catalog(request: Request):
+    live = request.app.state.live_chat
+    return {"enabled": bool(live), "tools": live.registry.describe() if live else []}
+
+
 @app.post("/api/chat", response_model=ChatResponse)
 async def chat(body: ChatRequest, request: Request):
     engine = engine_for(request)
     ai = request.app.state.local_ai
+    live = request.app.state.live_chat
+    if live:
+        external = await live.route(body)
+        if external:
+            return external
     if not ai:
-        return engine.chat(body)
+        reply = engine.chat(body)
+        return await live.after_local(body, reply) if live else reply
 
     async with ai.reserve():
         cancelled = Event()
         try:
-            return await ai.run(engine.chat, body, ai.answers.answer, cancelled.is_set)
+            reply = await ai.run(engine.chat, body, ai.answers.answer, cancelled.is_set)
         except (AIError, asyncio.CancelledError):
             cancelled.set()
             raise
+    return await live.after_local(body, reply, ai) if live else reply
 
 
 @app.post("/api/transcribe", response_model=Transcription, openapi_extra={
@@ -145,10 +194,12 @@ async def transcribe(request: Request, language: Language = "mr"):
             raise AIError("ai_timeout", 504) from exc
         if not data:
             raise AIError("empty_audio", 422)
-        return await ai.run(ai.transcriber.transcribe, bytes(data), language)
+        return await ai.run(ai.transcribe, bytes(data), language)
 
 
 @app.post("/api/session/reset")
-def reset(body: SessionRequest, request: Request):
+async def reset(body: SessionRequest, request: Request):
     engine_for(request).reset(body.session_id)
+    if request.app.state.live_chat:
+        request.app.state.live_chat.reset(body.session_id)
     return {"session_id": body.session_id, "cleared": True}

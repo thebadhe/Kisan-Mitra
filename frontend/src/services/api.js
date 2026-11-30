@@ -28,6 +28,15 @@ export function sendQuestion(sessionId, language, message, signal) {
   return post('/api/chat', { session_id: sessionId, language, message }, signal)
 }
 
+export async function synthesizeSpeech(text, language, signal) {
+  const response = await fetch('/api/tts', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, language }), signal,
+  })
+  if (!response.ok) throw new Error('Speech service unavailable')
+  return response.blob()
+}
+
 export function resetSession(sessionId) {
   return post('/api/session/reset', { session_id: sessionId })
 }

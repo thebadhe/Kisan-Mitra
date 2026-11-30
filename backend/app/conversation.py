@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from threading import Lock
 from time import monotonic
 
-from .intent_engine import CROP_ALIASES, FOLLOW_UP, explicit_forecast, identified, live_intent, matches, normalize
+from .intent_engine import CROP_ALIASES, FOLLOW_UP, explicit_forecast, identified, is_greeting, live_intent, matches, normalize
 from .knowledge_service import Entry, KnowledgeRetriever
 from .safety import SAFE_REPLY, unsafe_request
 from .schemas import ChatRequest, ChatResponse, Intent, Language, Source
@@ -83,10 +83,11 @@ class Session:
 
 
 class ConversationEngine:
-    def __init__(self, knowledge: KnowledgeRetriever, *, ttl_seconds=1800, max_sessions=512):
+    def __init__(self, knowledge: KnowledgeRetriever, *, ttl_seconds=1800, max_sessions=512, offline_live_fallback=True):
         self.knowledge = knowledge
         self.ttl_seconds = ttl_seconds
         self.max_sessions = max_sessions
+        self.offline_live_fallback = offline_live_fallback
         self.sessions: OrderedDict[str, Session] = OrderedDict()
         self.in_flight: dict[str, object] = {}
         self.lock = Lock()
@@ -141,12 +142,19 @@ class ConversationEngine:
 
         if unsafe_request(tokens):
             return reply("unsafe", SAFE_REPLY[language])
+        if is_greeting(tokens):
+            answer = (
+                "नमस्कार! तुम्हाला कोणता प्रश्न विचारायचा आहे?",
+                "नमस्ते! आप क्या पूछना चाहते हैं?",
+                "Hello! What would you like to ask?",
+            )[LANG_INDEX[language]]
+            return reply("general", answer).model_copy(update={"response_provider": "conversation", "crop": None})
 
         crops = identified(tokens, CROP_ALIASES)
         if len(crops) > 1:
             return reply("unknown", localized("choose_crop", language), clarify=True)
 
-        live = live_intent(tokens)
+        live = live_intent(tokens) if self.offline_live_fallback else None
         if live == "weather" and not explicit_forecast(tokens):
             crop = crops[0] if crops else state.crop
             if self.knowledge.retrieve(tokens, language, crop):

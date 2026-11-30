@@ -73,14 +73,14 @@ def main():
         memory("Before models")
         if args.audio:
             start = perf_counter()
-            speech = runtime.transcriber.transcribe(args.audio.read_bytes(), args.audio_language)
-            print(f"Whisper including first model load: {perf_counter() - start:.2f}s; {speech}", flush=True)
+            speech = runtime.transcribe(args.audio.read_bytes(), args.audio_language)
+            print(f"{speech.speech_provider} including first model load: {perf_counter() - start:.2f}s; {speech}", flush=True)
             if not speech.transcript:
-                raise RuntimeError("Whisper returned an empty transcript for the supplied recording")
+                raise RuntimeError("The speech provider returned an empty transcript for the supplied recording")
             start = perf_counter()
-            runtime.transcriber.transcribe(args.audio.read_bytes(), args.audio_language)
-            print(f"Whisper warm: {perf_counter() - start:.2f}s", flush=True)
-            memory("After Whisper")
+            runtime.transcribe(args.audio.read_bytes(), args.audio_language)
+            print(f"{speech.speech_provider} warm: {perf_counter() - start:.2f}s", flush=True)
+            memory("After transcription")
 
         start = perf_counter()
         for query, language, crop, expected in CASES:

@@ -18,7 +18,7 @@ export const content = {
     repeat: 'उत्तर पुन्हा ऐका', stop: 'आवाज थांबवा', sources: 'संदर्भ',
     confirm: 'प्रश्न बरोबर ऐकला का? तपासा, गरज असल्यास दुरुस्त करा आणि पाठवा.',
     prototype: 'प्रात्यक्षिक', footer: 'नमुना मार्गदर्शनाची कृषी तज्ज्ञांकडून पडताळणी बाकी आहे. शेतातील निर्णयासाठी स्थानिक तज्ज्ञांचा सल्ला घ्या.',
-    limits: 'थेट हवामान आणि बाजारभाव उपलब्ध नाहीत.',
+    limits: 'हवामान आणि बाजारभावासाठी स्रोत व दिनांक तपासा.',
     errors: {
       unsupported: 'या ब्राउझरमध्ये आवाज ओळखण्याची सोय नाही. प्रश्न खाली लिहा.',
       insecure: 'मायक्रोफोनसाठी HTTPS किंवा localhost वर अॅप उघडा. प्रश्न खाली लिहू शकता.',
@@ -48,7 +48,7 @@ export const content = {
     repeat: 'जवाब फिर सुनें', stop: 'आवाज़ रोकें', sources: 'संदर्भ',
     confirm: 'सवाल सही सुना गया? जाँचें, ज़रूरत हो तो ठीक करें और भेजें।',
     prototype: 'प्रोटोटाइप', footer: 'इस नमूना मार्गदर्शन की कृषि विशेषज्ञों से पुष्टि बाकी है। खेत से जुड़े फैसलों के लिए स्थानीय कृषि विशेषज्ञ से सलाह लें।',
-    limits: 'लाइव मौसम और मंडी भाव उपलब्ध नहीं हैं।',
+    limits: 'मौसम और मंडी भाव का स्रोत और तारीख जाँचें।',
     errors: {
       unsupported: 'इस ब्राउज़र में बोलकर पूछने की सुविधा नहीं है। नीचे सवाल लिखें।',
       insecure: 'माइक्रोफ़ोन के लिए ऐप HTTPS या localhost पर खोलें। नीचे सवाल लिख सकते हैं।',
@@ -78,7 +78,7 @@ export const content = {
     repeat: 'Repeat answer', stop: 'Stop audio', sources: 'References',
     confirm: 'Did we hear that right? Check the question, edit it if needed, and send it.',
     prototype: 'Prototype', footer: 'This demo guidance awaits expert review. Ask a local agricultural adviser before making decisions in the field.',
-    limits: 'Live weather and market prices are unavailable.',
+    limits: 'Check the source and date for weather and market information.',
     errors: {
       unsupported: 'Voice recognition is unavailable in this browser. Type your question below.',
       insecure: 'Open the app on HTTPS or localhost to use the microphone, or type your question below.',

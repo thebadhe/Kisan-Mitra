@@ -5,7 +5,7 @@ flowchart LR
     a[Farmer] --> b[React on port 3000]
     b -->|Default mode| c[Browser speech recognition]
     b -->|Local AI mode| d[MediaRecorder]
-    d -->|Short audio upload| e[FastAPI and Faster Whisper]
+    d -->|Short audio upload| e[Indic Conformer for Marathi and Hindi, Whisper for English]
     c --> f[Transcript confirmation]
     e --> f
     b -->|Typed question| g[FastAPI chat]
@@ -13,23 +13,32 @@ flowchart LR
     g --> h[Safety and session context]
     h -->|Default| i[Keyword knowledge lookup]
     h -->|Local AI and sufficient retrieval| j[MiniLM cosine search and Qwen passage selection]
+    h -->|Live-scoped query| m[Validated backend tool registry]
+    m --> n[Guarded HTTPX and bounded cache]
+    n --> k
     i --> k[Localized reply]
     j --> k
-    k --> l[Browser speech synthesis]
+    k --> l[gTTS with browser-voice fallback]
 ```
 
 ## Components
 
-- Frontend serves from Nginx using the same origin for application and API. Vite proxies the API in development. Browser speech synthesis selects a voice in the requested language and pauses when a new recording starts.
+- Nginx serves the frontend and API on the same origin. Vite proxies the API in development. Both modes use gTTS with a browser-voice fallback. The client requests audio only during playback. Starting a recording cancels pending playback and stops audio.
 - `ConversationEngine` uses Unicode-normalized keyword matching, crop aliases, known symptoms and pending clarification. Its in-memory store caps sessions and history. `KnowledgeRetriever` allows another implementation of the rule lookup.
-- `Transcriber`, `Embedder`, `Retriever` and `Generator` are provider interfaces. The optional models are initialized on first use. Faster Whisper and ONNX stay resident after use. Qwen runs in a single loopback-only llama.cpp subprocess and stays warm until the API shuts down or a generation timeout forces a restart.
+- `app/ai` holds the speech models, embeddings, retriever and passage selector. Models initialize on first use. The process keeps one Indic decoder resident at a time. Whisper and MiniLM stay resident after use. Qwen runs in a loopback-only llama.cpp subprocess and stays warm until shutdown or a generation timeout.
+- `app/tools` holds the router, registry, shared schemas and HTTP transport. It has separate modules for geocoding, weather, market prices, web search, government schemes and local knowledge search. `app/services/tts.py` prepares Google speech requests with gTTS and sends them over verified HTTPS.
 - A single slot covers uploads and local inference. The slot stays occupied while native work is still running after an HTTP timeout. Qwen requests have their own time limit. Failed generation leaves conversation context available for retry.
 - The corpus expands each entry into one document per language. Embeddings cover brief examples and document text. Guidance is split into sentence passages. The versioned NumPy cache stores normalized vectors and document metadata and rebuilds when the corpus or model changes.
-- The generation route checks cosine relevance, honors explicit crop and topic information, and restricts passages to the appropriate entry when the rule engine identifies one. Qwen receives short correlated passages and generates a JSON array of evidence indexes. The application validates the indexes before rendering the localized passages and references. Clarifications, safety responses and live-data directions come from deterministic logic.
+- The generation route checks cosine relevance, honors explicit crop and topic information, and restricts passages to the appropriate entry when the rule engine identifies one. Qwen receives short local passages and generates evidence indexes. The application validates the indexes before rendering guidance.
+- The live router handles weather, market prices and scheme queries deterministically. It remembers a confirmed place for the session and refuses to resolve an ambiguous name without a selection. Unanswered agriculture questions can reach official search. In AI mode, a warmed Qwen process may propose one structured request for an approved search or local lookup. The backend validates the entire request and uses deterministic routing if the proposal is unsuitable. Weather and market figures are rendered directly from validated fields.
+- The tools declare input and output schemas, timeouts and data sources. The registry caps concurrent requests, coalesces identical work and discards expired entries. Weather uses at most one geocoding call and one forecast call. Agricultural search checks up to three official pages. The reference lookup reads a short encyclopedia excerpt in the selected language for eligible general questions. Its text is displayed with attribution and stays outside the model prompt.
+- Local AI uses the same Qwen checkpoint for short general replies and labels them separately from selected agricultural passages. Requests for unsupported live facts receive a verification message. Field decisions continue through the agricultural evidence and clarification paths.
+- HTTPX uses HTTPS and DNS-pinned public addresses with TLS hostname validation. The backend validates each redirect against the source allowlist, limits response sizes and keeps the market key on the fixed API endpoint. DDGS builds and parses the DuckDuckGo request through the same guarded transport. Page text is used for verification. It never enters a Qwen prompt, and webpage instructions cannot initiate requests or alter tools.
 
 ## Public model and knowledge references
 
 - Faster Whisper Base model conversion, MIT. [Systran model card](https://huggingface.co/Systran/faster-whisper-base)
+- AI4Bharat Indic Conformer INT8 CTC models for Marathi and Hindi, distributed as community ONNX exports. [Pinned model card](https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/tree/9721eb71eea141fae0982cfcdb9dd2e3d4953c4a)
 - Paraphrase Multilingual MiniLM L12 v2 and its public ONNX release, Apache 2.0. [Sentence Transformers model card](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)
 - Official Qwen2.5-0.5B-Instruct GGUF, Apache 2.0. [Qwen Q4_K_M file](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/main/qwen2.5-0.5b-instruct-q4_k_m.gguf)
 - llama.cpp CPU runtime, MIT. [Pinned runtime release](https://github.com/ggml-org/llama.cpp/releases/tag/b12774)

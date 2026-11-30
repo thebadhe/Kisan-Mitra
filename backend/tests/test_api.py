@@ -8,6 +8,11 @@ from backend.app.main import app
 from backend.app.ai.config import AIError
 
 
+@pytest.fixture(autouse=True)
+def keep_original_api_tests_offline(monkeypatch):
+    monkeypatch.setenv("KISAN_LIVE_TOOLS", "0")
+
+
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setenv("KISAN_MODE", "default")
@@ -167,16 +172,42 @@ def test_model_failure_leaves_context_available_for_retry(monkeypatch, tmp_path)
 def test_local_ai_requests_clarification_when_retrieval_has_no_evidence(monkeypatch, tmp_path):
     monkeypatch.setenv("KISAN_MODE", "ai")
     monkeypatch.setenv("KISAN_MODEL_CACHE", str(tmp_path))
+    monkeypatch.setenv("KISAN_LIVE_TOOLS", "0")
     with TestClient(app) as client:
         assert ask(client, "टोमॅटोच्या पानांवर पिवळे डाग आहेत")["crop"] == "tomato"
 
         def search(query, language, crop, topic, **_kwargs):
-            assert query == "मला एक विनोद सांगा"
+            assert query == "Can paddy coexist with floating solar panels?"
             assert crop is None and topic is None
             return []
 
         monkeypatch.setattr(app.state.local_ai.index, "search", search)
-        result = ask(client, "मला एक विनोद सांगा")
+        result = ask(client, "Can paddy coexist with floating solar panels?", "en")
         assert result["needs_clarification"]
         assert result["response_provider"] == "insufficient_evidence"
         assert result["crop"] is None and not result["sources"]
+
+
+def test_local_ai_answers_general_questions_and_routes_live_facts_separately(monkeypatch, tmp_path):
+    monkeypatch.setenv("KISAN_MODE", "ai")
+    monkeypatch.setenv("KISAN_MODEL_CACHE", str(tmp_path))
+    with TestClient(app) as client:
+        def answer(question, language):
+            if language == "en":
+                assert question == "Write a short welcome message for a farming workshop."
+                return "Welcome to our farming workshop. Thank you for joining us."
+            assert language == "mr"
+            assert question == "मला एक विनोद सांगा"
+            return "पुस्तक डॉक्टरांकडे का गेले? त्याला पानाचा त्रास होता."
+
+        monkeypatch.setattr(app.state.local_ai.generator, "answer_general", answer)
+        assert ask(client, "नमस्ते")["response_provider"] == "conversation"
+        general = ask(client, "मला एक विनोद सांगा")
+        assert general["intent"] == "general" and general["response_provider"] == "qwen_general"
+        assert not general["needs_clarification"] and not general["sources"]
+        creative = ask(client, "Write a short welcome message for a farming workshop.", "en")
+        assert creative["intent"] == "general" and creative["response_provider"] == "qwen_general"
+        latest = ask(client, "What is the latest cricket score?", "en")
+        assert latest["response_provider"] == "conversation" and "couldn't verify" in latest["answer"]
+        dosage = ask(client, "How much pesticide should I mix for wheat?", "en")
+        assert dosage["intent"] == "unsafe" and dosage["response_provider"] == "knowledge_rules"
