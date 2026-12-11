@@ -5,9 +5,6 @@
 .models/
 .aws/
 .ssh/
-.env
-.env.*
-!.env.example
 *.pem
 *.key
 *.gguf
@@ -22,3 +19,4 @@ dist/
 
 /backups/
 
+.env
