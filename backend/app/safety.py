@@ -1,4 +1,4 @@
-from .intent_engine import matches
+from .offline.intent_engine import matches
 
 CHEMICALS = (
     "pesticid*", "insecticid*", "fungicid*", "chemical*", "herbicid*", "poison*",

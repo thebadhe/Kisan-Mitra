@@ -9,14 +9,14 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.app.knowledge_service import LocalKnowledge
+from backend.app.offline.knowledge_service import LocalKnowledge
 from backend.app.tools.router import LiveChat
 from backend.app.tools.market_prices import IST
 from backend.app.tools.providers import LiveData
 from backend.app.tools.models import LocateArgs, Locations
 from backend.app.main import app
 from backend.app.tools.public_http import PublicHTTP, public_ip
-from backend.app.schemas import ChatRequest, ChatResponse
+from backend.app.api.models import ChatRequest, ChatResponse
 from backend.app.tools.registry import Tool, ToolFailure, ToolRegistry
 
 

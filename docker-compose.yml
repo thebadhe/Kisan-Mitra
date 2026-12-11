@@ -9,6 +9,11 @@ services:
       KISAN_WEB_SEARCH: ${KISAN_WEB_SEARCH:-1}
       KISAN_TTS_PROVIDER: ${KISAN_TTS_PROVIDER:-gtts}
       DATA_GOV_IN_API_KEY: ${DATA_GOV_IN_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      KISAN_DB_PATH: /app-data/accounts.sqlite3
+      KISAN_SECURE_COOKIE: ${KISAN_SECURE_COOKIE:-0}
+    volumes:
+      - farmer_data:/app-data
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
       interval: 10s
@@ -27,3 +32,6 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+volumes:
+  farmer_data:

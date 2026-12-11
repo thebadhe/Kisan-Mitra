@@ -67,6 +67,10 @@ Local AI assets total approximately 1,108 MiB with both Indic models and Whisper
 
 Use Python 3.12, or a compatible Python 3.11 installation with wheels for the optional model packages, and Node.js 24.
 
+Run the backend from the repository root. For local configuration, copy `.env.example` to `.env` if that file does not already exist. Process environment variables take precedence. Leave provider keys blank for credential-free startup.
+
+At startup the backend applies pending numbered SQL files from `backend/app/migrations` in a transaction and records the applied version in SQLite. Existing account databases are upgraded in place. Native development uses `.kisan-data/accounts.sqlite3` by default. Compose stores the database in the `farmer_data` volume. Check native readiness at `http://127.0.0.1:8000/api/health` or use `http://localhost:3000/api/health` through the frontend.
+
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend\requirements-dev.txt
@@ -135,7 +139,7 @@ Swagger UI is at **http://localhost:3000/api/docs**.
 
 | Method and path | Behavior |
 | --- | --- |
-| `GET /api/health` | API and local knowledge availability |
+| `GET /api/health` | Local knowledge and SQLite readability. Returns HTTP 503 if either is unavailable. |
 | `GET /api/languages` | Marathi, Hindi and English codes and locales |
 | `GET /api/capabilities` | Operating mode, configured providers, timeout and availability settings |
 | `GET /api/tools` | Read-only catalog of enabled tool names, sources, input/output schemas and timeout limits |

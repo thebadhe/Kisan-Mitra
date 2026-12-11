@@ -6,7 +6,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import httpx
 
-from ..intent_engine import normalize
+from ..offline.intent_engine import normalize
 from .models import SearchArgs, SearchHit, SearchResults
 from .public_http import AGRICULTURE_DOMAINS, SCHEME_DOMAINS, safe_url
 from .registry import ToolFailure

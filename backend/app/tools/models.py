@@ -4,7 +4,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
-from ..schemas import Language, Source, ToolName
+from ..api.models import Language, Source, ToolName
 
 Query = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=300)]
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]

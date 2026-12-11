@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="mr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>किसान मित्र — उत्तर आणि संवाद</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97707',
+        'success': '#1B5E20',
+        'warning': '#B56100',
+        'light-primary': '#00450D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E20',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-tertiary': '#6B1D3D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9E2',
+        'light-on-tertiary-container': '#3E001D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#DCE5D6',
+        'light-on-surface-variant': '#41493E',
+        'light-outline': '#717A6D',
+        'light-outline-variant': '#C0C9BB',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#91D78A',
+        'dark-primary': '#91D78A',
+        'dark-on-primary': '#003909',
+        'dark-primary-container': '#1B5E20',
+        'dark-on-primary-container': '#C8FFBF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#6E3900',
+        'dark-on-secondary-container': '#FFEDE3',
+        'dark-tertiary': '#FFB1C8',
+        'dark-on-tertiary': '#5D1133',
+        'dark-tertiary-container': '#7A2949',
+        'dark-on-tertiary-container': '#FFD9E2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#41493E',
+        'dark-on-surface-variant': '#C0C9BB',
+        'dark-outline': '#8A9386',
+        'dark-outline-variant': '#41493E',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#2A6B2C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Rozha One"', 'sans-serif'],
+        'headline': ['"Rozha One"', 'sans-serif'],
+        'title': ['"Hind"', 'sans-serif'],
+        'body': ['"Hind"', 'sans-serif'],
+        'label': ['"Hind"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&amp;family=Rozha+One&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top App Header (Identical Shell) -->
+    <header class="w-full bg-light-surface-container-lowest border-b border-light-outline-variant/40 sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="../kisan-mitra-voice-studio/KisanMitraVoiceStudio.html" class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtmLlRzYw5TSEcDQpuEUYwV4CDMYyPrmzSJyJLxeIIbQGB7eD0xbDQvzfviMJXEP6mbvcqljlryjeeT9QTO1uUdybn3eKALa6gmWFaAh_29jk1YFQ91DVETuKWd6Ts_d1tPTmRQ5_vA5KzdH6NDM6V6AdLAuAkseulbQmL2-4RLPGuiKygtBExQQ_37gLx7pnNyXbWucYuklkdJpzPW8eVA3I1-fNaaEqOxM6x2_1bXuWNXXOK0YRxR8aXhmf-RoE5V89HcOA" alt="किसान मित्र लोगो" class="w-11 h-11 rounded-md object-cover shadow-sm shrink-0 border border-light-outline-variant/40">
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-body text-headline-md text-light-on-surface leading-tight">किसान मित्र</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tracking-wider">KISAN MITRA</span>
+          </div>
+        </a>
+
+        <!-- Status, Language & Profile Controls -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-variant text-light-primary">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">wifi</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">इंटरनेट: ऑनलाइन</span>
+          </div>
+          <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">लोकल AI: तयार</span>
+          </div>
+
+          <nav aria-label="भाषा निवडा" class="inline-flex items-center p-1 rounded-full bg-light-surface-container-low gap-1">
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="setLanguage(&#39;mr&#39;, this)" class="lang-btn inline-flex items-center px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">मराठी</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="setLanguage(&#39;hi&#39;, this)" class="lang-btn inline-flex items-center px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">हिन्दी</span>
+            </button>
+            <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" onclick="setLanguage(&#39;en&#39;, this)" class="lang-btn inline-flex items-center px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">English</span>
+            </button>
+          </nav>
+
+          <a href="../farmer-profile-settings/FarmerProfileSettings.html" aria-label="शेतकरी प्रोफाइल व सेटिंग्ज" class="inline-flex items-center gap-2 pl-1.5 pr-3.5 py-1 rounded-full bg-light-surface-container-low hover:bg-light-surface-variant text-light-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGFGZlod_Wjv5_S8dVWs1nr_S5woTu4Mvqoi0-28I4LT_iEDfbAnNFIGe9xWff9zI7CGj4RRraRoImo1c5DFwQujeibjKhKAbYLtKtQQ5spU4DHt4_0N4Q93ZWqttXPWF90rJQcgs0EWCpE_LK9ItVw51I194DfmnGi0tgijnQI7fFvnWrA3BrOJoveeDu5c1sDHnDFkPCoY4W2fejuy21JRuiaMQRtkNaIA5ISBFkE-euKx_-APt-z40chfusIg" alt="रमेश पाटील" class="w-7 h-7 rounded-full object-cover shrink-0">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">रमेश पाटील</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Active Conversation Workspace -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-gutter-lg pb-gutter-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 7 Columns: Active Question & Structured Answer Thread -->
+        <section class="lg:col-span-7 lg:sticky lg:top-[88px] flex flex-col gap-gutter-md">
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <!-- Conversation Header -->
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-4 border-b border-light-outline-variant/40">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">forum</span>
+                </span>
+                <div>
+                  <h1 id="thread-title" data-design-text-token="headline-md" class="font-body text-headline-md text-light-on-surface">सुरू असलेला संवाद</h1>
+                  <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">विषय: पीक रोग • टोमॅटो</p>
+                </div>
+              </div>
+
+              <a href="../kisan-mitra-voice-studio/KisanMitraVoiceStudio.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">add_comment</span>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">नवीन प्रश्न</span>
+              </a>
+            </header>
+
+            <!-- Multi-Turn Conversation Timeline -->
+            <div id="conversation-timeline" class="flex flex-col gap-3">
+              <!-- Turn 1: Farmer -->
+              <div class="flex items-center gap-3 justify-end">
+                <div class="max-w-xl bg-light-surface-variant rounded-xl px-4 py-3 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-4">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary">रमेश पाटील • आवाजाद्वारे</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">०२:०१ PM</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                    माझ्या टोमॅटोच्या पानांवर पिवळे डाग पडत आहेत. काय करू?
+                  </p>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGFGZlod_Wjv5_S8dVWs1nr_S5woTu4Mvqoi0-28I4LT_iEDfbAnNFIGe9xWff9zI7CGj4RRraRoImo1c5DFwQujeibjKhKAbYLtKtQQ5spU4DHt4_0N4Q93ZWqttXPWF90rJQcgs0EWCpE_LK9ItVw51I194DfmnGi0tgijnQI7fFvnWrA3BrOJoveeDu5c1sDHnDFkPCoY4W2fejuy21JRuiaMQRtkNaIA5ISBFkE-euKx_-APt-z40chfusIg" alt="रमेश पाटील" class="w-9 h-9 rounded-full object-cover shrink-0">
+              </div>
+
+              <!-- Turn 1: Kisan Mitra Clarifying Question -->
+              <div class="flex items-start gap-2.5 max-w-xl">
+                <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">eco</span>
+                </span>
+                <div class="bg-light-surface-container-low rounded-xl px-4 py-3 flex flex-col gap-1">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary">किसान मित्र • स्पष्टीकरण</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                    हे डाग जुन्या खालच्या पानांवर आहेत की नवीन वरच्या पानांवर?
+                  </p>
+                </div>
+              </div>
+
+              <!-- Turn 2: Farmer -->
+              <div class="flex items-center gap-3 justify-end">
+                <div class="max-w-xl bg-light-surface-variant rounded-xl px-4 py-3 flex flex-col gap-1">
+                  <div class="flex items-center justify-between gap-4">
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-primary">रमेश पाटील • आवाजाद्वारे</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">०२:०२ PM</span>
+                  </div>
+                  <p id="asked-question" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                    जुन्या पानांवर आहेत.
+                  </p>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGFGZlod_Wjv5_S8dVWs1nr_S5woTu4Mvqoi0-28I4LT_iEDfbAnNFIGe9xWff9zI7CGj4RRraRoImo1c5DFwQujeibjKhKAbYLtKtQQ5spU4DHt4_0N4Q93ZWqttXPWF90rJQcgs0EWCpE_LK9ItVw51I194DfmnGi0tgijnQI7fFvnWrA3BrOJoveeDu5c1sDHnDFkPCoY4W2fejuy21JRuiaMQRtkNaIA5ISBFkE-euKx_-APt-z40chfusIg" alt="रमेश पाटील" class="w-9 h-9 rounded-full object-cover shrink-0">
+              </div>
+            </div>
+
+            <!-- Kisan Mitra Rich Cautious Answer Card -->
+            <div class="bg-light-surface-container-low rounded-xl p-gutter-md flex flex-col gap-3">
+              <!-- Audio Playback Bar (Play, Pause, Replay, Stop) -->
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-light-outline-variant/40">
+                <div class="flex items-center gap-2">
+                  <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">eco</span>
+                  </span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">किसान मित्र सल्ला</span>
+                    <span id="audio-status-text" data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">आवाज तयार (०:३८)</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="उत्तर ऑडिओ नियंत्रणे">
+                  <button type="button" onclick="controlAudio(&#39;play&#39;)" aria-label="ऐका" class="inline-flex items-center gap-1 min-h-[44px] px-3 py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-container-high">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">play_arrow</span>
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm">ऐका</span>
+                  </button>
+                  <button type="button" onclick="controlAudio(&#39;pause&#39;)" aria-label="थांबवा" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/40" title="थांबवा">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">pause</span>
+                  </button>
+                  <button type="button" onclick="controlAudio(&#39;replay&#39;)" aria-label="पुन्हा ऐका" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant/40" title="पुन्हा ऐका">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">replay</span>
+                  </button>
+                  <button type="button" onclick="controlAudio(&#39;stop&#39;)" aria-label="बंद करा" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-lowest text-light-error border border-light-outline-variant/40" title="बंद करा">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">stop</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Uncertainty & Possible Causes -->
+              <div class="flex flex-col gap-1">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-secondary">संभाव्य कारणे (प्राथमिक अंदाज)</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  जुन्या खालच्या पानांवर पिवळे डाग अन्नद्रव्यांची कमतरता, जास्त ओलावा किंवा बुरशीजन्य रोगामुळे येऊ शकतात. <strong>फक्त वर्णनावरून नेमका रोग निश्चित सांगता येत नाही</strong>; पानांचा स्पष्ट फोटो किंवा प्रत्यक्ष तपासणी अधिक अचूक ठरेल.
+                </p>
+              </div>
+
+              <!-- Safe General Care Steps (No unverified pesticide dosages) -->
+              <div class="bg-light-surface-container-lowest rounded-md p-3.5 flex flex-col gap-2">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-light-primary">सुरक्षित प्राथमिक काळजी</span>
+                <ul class="flex flex-col gap-1.5 list-disc list-inside text-light-on-surface">
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">खूप पिवळी व खराब झालेली खालची पाने काढून शेताबाहेर दूर नष्ट करा.</li>
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">संध्याकाळी पानांवर वरून पाणी देणे टाळा; मुळांजवळ योग्य निचरा ठेवा.</li>
+                  <li data-design-text-token="body-md" class="font-body text-body-md text-pretty">कोणतीही फवारणी करण्यापूर्वी जवळच्या <strong>कृषी विज्ञान केंद्र / कृषी सेवा केंद्राचा</strong> प्रत्यक्ष सल्ला घ्या.</li>
+                </ul>
+              </div>
+
+              <!-- Source Attribution -->
+              <div class="flex items-start gap-2 px-3 py-2 rounded-md bg-light-surface-variant text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">menu_book</span>
+                <p data-design-text-token="label-sm" class="font-body text-label-sm text-pretty">
+                  <strong>स्रोत:</strong> कृषी विद्यापीठ पीक संरक्षण मार्गदर्शिका (ICAR / MPKV सामान्य सूचना)
+                </p>
+              </div>
+
+              <!-- Contextual Follow-up Chips -->
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" onclick="sendFollowUp(&#39;पानांचा स्पष्ट फोटो कसा काढावा?&#39;)" data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-variant transition-colors">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm">पानांचा फोटो कसा काढावा?</span>
+                </button>
+                <button type="button" onclick="sendFollowUp(&#39;टोमॅटोला पाणी देण्याची योग्य वेळ कोणती?&#39;)" data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-variant transition-colors">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm">पाणी देण्याची योग्य वेळ?</span>
+                </button>
+                <button type="button" onclick="sendFollowUp(&#39;जवळच्या कृषी विज्ञान केंद्राशी संपर्क कसा साधावा?&#39;)" data-component-id="chip-suggestion" data-component-type="chip" data-component-variant="suggestion" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-variant transition-colors">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm">जवळचे कृषी विज्ञान केंद्र</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- AI Processing Indicator (shown when generating follow-up answer) -->
+            <div id="ai-processing-banner" class="hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-title-md animate-pulse" aria-hidden="true">psychology</span>
+              <span data-design-text-token="label-lg" class="font-body text-label-lg">किसान मित्र उत्तर तयार करत आहे...</span>
+            </div>
+
+            <!-- Follow-up Voice (Editable Transcript) & Text Input Dock -->
+            <footer class="flex flex-col gap-2 pt-1">
+              <div id="transcript-edit-hint" class="hidden flex items-center justify-between px-1 text-light-primary">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">ओळखलेला आवाज मजकूर — पाठवण्यापूर्वी तपासा व दुरुस्त करा:</span>
+              </div>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button id="mic-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="पुढचा प्रश्न आवाजाने विचारा" onclick="toggleMic()" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform shrink-0">
+                  <span id="mic-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+                </button>
+
+                <input id="crop-image-input" type="file" accept="image/*" class="hidden" onchange="handleImageSelect(this)">
+                <button type="button" aria-label="पिकाचा फोटो जोडा" title="पिकाचा फोटो जोडा" onclick="document.getElementById(&#39;crop-image-input&#39;).click()" class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-light-surface-container-low hover:bg-light-surface-variant text-light-primary border border-light-outline-variant transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
+                </button>
+
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1">
+                  <span class="sr-only">पुढचा प्रश्न लिहा किंवा दुरुस्त करा</span>
+                  <input id="followup-input" type="text" placeholder="पुढचा प्रश्न बोला किंवा लिहा..." class="w-full px-4 py-3 rounded-md bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant border border-light-outline-variant focus:border-light-primary focus:ring-2 focus:ring-light-surface-variant focus:outline-none font-body text-body-md">
+                </label>
+
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="submitFollowUp()" class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container active:scale-95 transition-colors shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">पाठवा</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- Right 5 Columns: Local Farm Context + Related Questions -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+          <!-- Source References & Live Data Fallback Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+              </span>
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-body text-headline-md text-light-on-surface">स्रोत व माहिती मर्यादा</h2>
+                <p data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">विश्वसनीय व पारदर्शक कृषी सल्ला</p>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-2.5">
+              <div class="bg-light-surface-container-low rounded-md p-3.5 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">menu_book</span>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">संदर्भ स्रोत</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">कृषी विद्यापीठ पीक संरक्षण मार्गदर्शिका (ICAR / MPKV सामान्य सूचना)</span>
+                </div>
+              </div>
+
+              <div class="bg-light-secondary-container/60 rounded-md p-3.5 flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-title-md text-light-secondary shrink-0 mt-0.5" aria-hidden="true">cloud_off</span>
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">थेट माहिती अनुपलब्ध</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">थेट हवामान व बाजारभाव सेवा सध्या जोडलेली नाही. अचूक दरासाठी जवळच्या कृषी उत्पन्न बाजार समितीशी संपर्क साधा.</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Recent Chats History Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">history</span>
+                <h2 data-design-text-token="headline-md" class="font-body text-headline-md text-light-on-surface">मागील संवाद</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">३ संवाद</span>
+            </header>
+
+            <div class="flex flex-col gap-2.5">
+              <button type="button" onclick="sendFollowUp(&#39;कांदा पिकासाठी ठिबक सिंचन वेळापत्रक सांगा.&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">कांदा पिकासाठी ठिबक सिंचन वेळापत्रक</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">काल • सिंचन</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <button type="button" onclick="sendFollowUp(&#39;ऊस पिकासाठी खत मात्रा व पहिली भरणी कधी करावी?&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">ऊस खत मात्रा व पहिली भरणी</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">३ दिवसांपूर्वी • खत</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">chevron_right</span>
+              </button>
+
+              <button type="button" onclick="sendFollowUp(&#39;निफाड तालुक्यात या आठवड्याचा पाऊस अंदाज काय?&#39;)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">निफाड हवामान व पाऊस अंदाज</span>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">आठवड्यापूर्वी • हवामान</span>
+                </div>
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </article>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let isListening = false;
+
+    function controlAudio(action) {
+      const status = document.getElementById('audio-status-text');
+      if (!status) return;
+      if (action === 'play') status.textContent = 'सल्ला ऐकत आहे (०:१४ / ०:३८)';
+      else if (action === 'pause') status.textContent = 'थांबवले आहे (०:१४)';
+      else if (action === 'replay') status.textContent = 'पुन्हा सुरू केले (०:०१ / ०:३८)';
+      else if (action === 'stop') status.textContent = 'आवाज तयार (०:३८)';
+    }
+
+    function toggleMic() {
+      isListening = !isListening;
+      const btn = document.getElementById('mic-btn');
+      const icon = document.getElementById('mic-icon');
+      const input = document.getElementById('followup-input');
+      const hint = document.getElementById('transcript-edit-hint');
+      if (isListening) {
+        btn.classList.remove('bg-light-primary');
+        btn.classList.add('bg-light-secondary', 'scale-105');
+        icon.textContent = 'graphic_eq';
+        input.placeholder = 'ऐकत आहे... बोला';
+        if (hint) hint.classList.add('hidden');
+      } else {
+        btn.classList.remove('bg-light-secondary', 'scale-105');
+        btn.classList.add('bg-light-primary');
+        icon.textContent = 'mic';
+        input.placeholder = 'पुढचा प्रश्न बोला किंवा लिहा...';
+        if (!input.value.trim()) {
+          input.value = 'पानांचा स्पष्ट फोटो कसा काढावा?';
+        }
+        if (hint) hint.classList.remove('hidden');
+        input.focus();
+      }
+    }
+
+    function sendFollowUp(text) {
+      const input = document.getElementById('followup-input');
+      input.value = text;
+      submitFollowUp();
+    }
+
+    function submitFollowUp() {
+      const input = document.getElementById('followup-input');
+      const val = input.value.trim();
+      if (!val) return;
+      const hint = document.getElementById('transcript-edit-hint');
+      const banner = document.getElementById('ai-processing-banner');
+      if (hint) hint.classList.add('hidden');
+      document.getElementById('asked-question').textContent = val;
+      input.value = '';
+      if (banner) {
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        setTimeout(() => {
+          banner.classList.add('hidden');
+          banner.classList.remove('flex');
+        }, 1200);
+      }
+    }
+
+    function setLanguage(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary');
+        b.classList.add('bg-light-surface-container-low', 'text-light-on-surface');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.remove('bg-light-surface-container-low', 'text-light-on-surface');
+      btn.classList.add('bg-light-primary', 'text-light-on-primary');
+      btn.setAttribute('aria-pressed', 'true');
+    }
+
+    function handleImageSelect(fileInput) {
+      if (fileInput.files && fileInput.files[0]) {
+        const input = document.getElementById('followup-input');
+        input.value = 'फोटो (' + fileInput.files[0].name + '): या पिकावरील रोग तपासा.';
+        input.focus();
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,9 +1,9 @@
 import re
 from urllib.parse import quote
 
-from ..intent_engine import matches, normalize, requests_current_info
+from ..offline.intent_engine import matches, normalize, requests_current_info
 from ..safety import CHEMICALS
-from ..schemas import Source
+from ..api.models import Source
 from .models import KnowledgeArgs, ReferenceResult
 from .public_http import get_json
 from .web_search import INJECTION, safe_title

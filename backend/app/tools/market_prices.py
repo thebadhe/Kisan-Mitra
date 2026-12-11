@@ -2,7 +2,7 @@ from datetime import datetime, timedelta, timezone
 
 from pydantic import ValidationError
 
-from ..intent_engine import normalize
+from ..offline.intent_engine import normalize
 from .models import MarketArgs, MarketPrices, PriceRecord
 from .public_http import get_json
 from .registry import ToolFailure

@@ -1,22 +1,35 @@
 import asyncio
+from contextlib import asynccontextmanager
 import logging
 import os
-from contextlib import asynccontextmanager
-from threading import Event
+from pathlib import Path
+
+_DEFAULT_MODELS = Path(os.getenv("KISAN_MODEL_CACHE", ".models")).resolve()
+os.environ.setdefault("HF_HOME", str(_DEFAULT_MODELS))
+os.environ.setdefault("HF_HUB_CACHE", str(_DEFAULT_MODELS / "hub"))
+os.environ.setdefault("HUGGINGFACE_HUB_CACHE", str(_DEFAULT_MODELS / "hub"))
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse, Response
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
-from .ai.config import AIError, MAX_AUDIO_BYTES, Settings
-from .ai.audio import SUPPORTED_AUDIO, Transcription
-
+from .api import accounts, ask, chat, health, speech, workspace
+from .config import AIError, AppSettings, Settings
 from .conversation import ConversationEngine
-from .knowledge_service import LocalKnowledge
+from .db import AccountStore
+from .llm.advisor import Advisor
+from .llm.providers import LLMClient
+from .offline.knowledge_service import LocalKnowledge
+from .speech.stt import SpeechToText
+from .speech.tts import TTSService
+from .tools.background_sync import BackgroundFeedSync
+from .tools.finale_tools import FinaleTools
 from .tools.providers import LiveData
+from .tools.public_http import PublicHTTP
 from .tools.router import LiveChat
-from .schemas import ChatRequest, ChatResponse, LANGUAGES, Language, SessionRequest
-from .services.tts import GoogleSpeech, SpeechRequest, SynthesisUnavailable
 
 logger = logging.getLogger(__name__)
 
@@ -26,37 +39,82 @@ async def lifespan(app: FastAPI):
     app.state.engine = None
     app.state.local_ai = None
     app.state.live_chat = None
-    mode = os.getenv("KISAN_MODE", "default")
-    if mode not in {"default", "ai"}:
-        raise ValueError("KISAN_MODE must be default or ai")
-    app.state.mode = mode
-    speech_provider = os.getenv("KISAN_TTS_PROVIDER", "gtts")
-    if speech_provider not in {"auto", "browser", "gtts"}:
-        raise ValueError("KISAN_TTS_PROVIDER must be auto, browser or gtts")
+    app.state.advisor = None
+    app.state.llm_failures = 0
+    app.state.finale_tools = None
+    app.state.live_feed = None
+    app.state.public_http = PublicHTTP()
+    settings = AppSettings()
+    app.state.settings = settings
+    app.state.accounts = AccountStore(settings.db_path)
+    app.state.mode = settings.mode
     app.state.tts = None
-    live_enabled = os.getenv("KISAN_LIVE_TOOLS", "1") == "1"
+    app.state.stt = SpeechToText(
+        Settings.from_env(),
+        sarvam_key=settings.sarvam_key.get_secret_value(),
+        hf_token=settings.hf_token.get_secret_value(),
+        model_cache=settings.model_cache,
+    )
     try:
         knowledge = LocalKnowledge()
-        app.state.engine = ConversationEngine(knowledge, offline_live_fallback=not live_enabled)
+        app.state.engine = ConversationEngine(knowledge, offline_live_fallback=not settings.live_tools)
     except (OSError, ValueError):
         logger.exception("Could not load the local knowledge base")
     else:
-        if mode == "ai":
-            from .ai.runtime import LocalAI
-
-            app.state.local_ai = LocalAI(Settings.from_env(), knowledge)
-        if live_enabled:
+        if settings.live_tools:
             app.state.live_chat = LiveChat(LiveData(
-                knowledge, app.state.local_ai, market_key=os.getenv("DATA_GOV_IN_API_KEY", "").strip(),
-                search_enabled=os.getenv("KISAN_WEB_SEARCH", "1") == "1",
+                knowledge, app.state.local_ai, market_key=settings.market_key.get_secret_value().strip(),
+                search_enabled=settings.web_search,
             ))
+            groq_key = settings.groq_key.get_secret_value().strip()
+            fallback_key = settings.effective_fallback_key
+            if groq_key or fallback_key:
+                app.state.advisor = Advisor(LLMClient(
+                    groq_key, settings.llm_text_model, fallback_key, settings.llm_fallback_model,
+                ))
+            app.state.finale_tools = FinaleTools(
+                app.state.accounts,
+                app.state.public_http,
+                tavily_key=settings.effective_search_key,
+                market_key=settings.market_key.get_secret_value().strip(),
+                mandi_max_age_days=settings.mandi_max_age_days,
+            )
+            app.state.live_feed = BackgroundFeedSync(
+                settings.db_path.parent / "live_feed.json",
+                store=app.state.accounts,
+                tools=app.state.finale_tools,
+            )
+            app.state.finale_tools.live_feed = app.state.live_feed
+    warmup_task = None
+    preload_task = None
     try:
-        if speech_provider in {"gtts", "auto"}:
-            app.state.tts = GoogleSpeech()
+        app.state.tts = TTSService(
+            sarvam_key=settings.sarvam_key.get_secret_value(),
+            hf_token=settings.hf_token.get_secret_value(),
+            model_cache=settings.model_cache,
+            first_sentence_timeout=settings.tts_first_sentence_timeout,
+            device=settings.tts_device,
+        )
+        if os.getenv("KISAN_SKIP_WARMUP") != "1":
+            warmup_task = asyncio.create_task(app.state.stt.warmup())
+            if settings.tts_device != "cpu":
+                asyncio.create_task(app.state.tts.warmup())
+            if app.state.live_feed:
+                app.state.live_feed.start()
         yield
     finally:
+        if warmup_task and not warmup_task.done():
+            warmup_task.cancel()
+        if app.state.live_feed:
+            await app.state.live_feed.stop()
+        await app.state.stt.close()
         if app.state.tts:
             await app.state.tts.close()
+        if app.state.finale_tools:
+            await app.state.finale_tools.close()
+        await app.state.public_http.close()
+        if app.state.advisor:
+            await app.state.advisor.close()
         if app.state.live_chat:
             await app.state.live_chat.data.close()
         if app.state.local_ai:
@@ -65,6 +123,19 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Kisan Mitra", version="0.1.0", docs_url="/api/docs",
               redoc_url=None, openapi_url="/api/openapi.json", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o.strip() for o in AppSettings().allowed_origins.split(",") if o.strip()],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+app.include_router(accounts.router)
+app.include_router(ask.router)
+app.include_router(workspace.router)
+app.include_router(health.router)
+app.include_router(chat.router)
+app.include_router(speech.router)
 
 
 @app.exception_handler(RequestValidationError)
@@ -78,128 +149,17 @@ async def ai_error(_: Request, error: AIError):
     return JSONResponse(status_code=error.status, content={"detail": {"code": error.code}})
 
 
-@app.get("/api/health")
-def health(request: Request):
-    healthy = request.app.state.engine is not None
-    payload = {"status": "ok" if healthy else "degraded", "knowledge_available": healthy}
-    return JSONResponse(payload, status_code=200 if healthy else 503)
+_FRONTEND_DIST = (Path(__file__).resolve().parents[2] / "frontend" / "dist").resolve()
+if (_FRONTEND_DIST / "index.html").is_file():
+    if (_FRONTEND_DIST / "assets").is_dir():
+        app.mount("/assets", StaticFiles(directory=str(_FRONTEND_DIST / "assets")), name="frontend_assets")
 
-
-@app.get("/api/languages")
-def languages():
-    return [{"code": code, **metadata} for code, metadata in LANGUAGES.items()]
-
-
-@app.get("/api/capabilities")
-def capabilities(request: Request):
-    ai = request.app.state.local_ai
-    live = request.app.state.live_chat
-    tts = request.app.state.tts
-    return {
-        "mode": request.app.state.mode,
-        "providers": {
-            "speech_recognition": "local-language-specific" if ai else "browser-web-speech",
-            "retrieval": "multilingual-minilm" if ai else "keyword",
-            "generation": "qwen-grounded" if ai else "knowledge-rules",
-            "speech_synthesis": "gtts" if tts else "browser-speech-synthesis",
-        },
-        "ai_timeout_seconds": ai.settings.timeout if ai else None,
-        "speech_recognition_by_language": ai.speech_providers if ai else None,
-        "local_knowledge": request.app.state.engine is not None,
-        "general_ai_answers": ai is not None,
-        "session_context": True,
-        "speech_recognition": "audio_upload" if ai else "browser_dependent",
-        "speech_synthesis": "internet_dependent" if tts else "browser_and_language_voice_dependent",
-        "live_weather": bool(live),
-        "live_market_prices": bool(live and live.data.market_key),
-        "web_search": bool(live and live.data.search_enabled),
-        "expert_verified_advice": False,
-    }
-
-
-@app.post("/api/tts", response_class=Response, responses={200: {"content": {"audio/mpeg": {}}}})
-async def speak(body: SpeechRequest, request: Request):
-    tts = request.app.state.tts
-    if tts is None:
-        raise HTTPException(status_code=409, detail={"code": "tts_disabled"})
-    try:
-        audio = await tts.synthesize(body)
-    except SynthesisUnavailable as exc:
-        raise HTTPException(status_code=503, detail={"code": "tts_unavailable"}) from exc
-    return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
-
-
-def engine_for(request: Request) -> ConversationEngine:
-    engine = request.app.state.engine
-    if engine is None:
-        raise HTTPException(status_code=503, detail="Local knowledge is unavailable")
-    return engine
-
-
-@app.get("/api/tools")
-def tool_catalog(request: Request):
-    live = request.app.state.live_chat
-    return {"enabled": bool(live), "tools": live.registry.describe() if live else []}
-
-
-@app.post("/api/chat", response_model=ChatResponse)
-async def chat(body: ChatRequest, request: Request):
-    engine = engine_for(request)
-    ai = request.app.state.local_ai
-    live = request.app.state.live_chat
-    if live:
-        external = await live.route(body)
-        if external:
-            return external
-    if not ai:
-        reply = engine.chat(body)
-        return await live.after_local(body, reply) if live else reply
-
-    async with ai.reserve():
-        cancelled = Event()
-        try:
-            reply = await ai.run(engine.chat, body, ai.answers.answer, cancelled.is_set)
-        except (AIError, asyncio.CancelledError):
-            cancelled.set()
-            raise
-    return await live.after_local(body, reply, ai) if live else reply
-
-
-@app.post("/api/transcribe", response_model=Transcription, openapi_extra={
-    "requestBody": {"required": True, "content": {
-        media_type: {"schema": {"type": "string", "format": "binary"}}
-        for media_type in sorted(SUPPORTED_AUDIO)
-    }},
-})
-async def transcribe(request: Request, language: Language = "mr"):
-    engine_for(request)
-    ai = request.app.state.local_ai
-    if not ai:
-        raise AIError("transcription_disabled", 409)
-    media_type = request.headers.get("content-type", "").split(";", 1)[0].lower().strip()
-    if media_type not in SUPPORTED_AUDIO:
-        raise AIError("unsupported_audio", 415)
-    length = request.headers.get("content-length", "")
-    if length.isdigit() and int(length) > MAX_AUDIO_BYTES:
-        raise AIError("audio_too_large", 413)
-    async with ai.reserve():
-        data = bytearray()
-        try:
-            async with asyncio.timeout(min(ai.settings.timeout, 30)):
-                async for chunk in request.stream():
-                    if len(data) + len(chunk) > MAX_AUDIO_BYTES:
-                        raise AIError("audio_too_large", 413)
-                    data.extend(chunk)
-        except TimeoutError as exc:
-            raise AIError("ai_timeout", 504) from exc
-        if not data:
-            raise AIError("empty_audio", 422)
-        return await ai.run(ai.transcribe, bytes(data), language)
-
-
-@app.post("/api/session/reset")
-async def reset(body: SessionRequest, request: Request):
-    engine_for(request).reset(body.session_id)
-    if request.app.state.live_chat:
-        request.app.state.live_chat.reset(body.session_id)
-    return {"session_id": body.session_id, "cleared": True}
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str):
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail={"code": "not_found"})
+        if full_path:
+            candidate = (_FRONTEND_DIST / full_path).resolve()
+            if candidate.is_relative_to(_FRONTEND_DIST) and candidate.is_file():
+                return FileResponse(candidate)
+        return FileResponse(_FRONTEND_DIST / "index.html")

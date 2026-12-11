@@ -1,0 +1,19 @@
+{
+  "name": "Kisan Mitra — Farming Assistant",
+  "short_name": "Kisan Mitra",
+  "description": "Multilingual voice-first farming assistant with Crop Doctor photo diagnosis, live weather spray alerts, and mandi vs. MSP comparison.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FCF9F4",
+  "theme_color": "#FCF9F4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

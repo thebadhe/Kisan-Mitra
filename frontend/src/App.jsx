@@ -1,284 +1,643 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AudioLines, CircleHelp, Cpu, Info, Mic, Send, ShieldCheck, Sprout, Square, Trash2, Volume2 } from 'lucide-react'
-import Conversation from './components/Conversation.jsx'
-import TopicPanel from './components/TopicPanel.jsx'
-import useSpeech from './hooks/useSpeech.js'
-import useRecorder from './hooks/useRecorder.js'
-import { content, languages } from './locales/content.js'
-import { liveContent, lookupStatus } from './locales/live.js'
-import { modeContent } from './locales/modes.js'
-import { getCapabilities, newSessionId, resetSession, sendQuestion } from './services/api.js'
+import ActiveAnswerScreen, { normalizeAnswerForView } from './components/ActiveAnswerScreen.jsx'
+import HomeScreen from './components/HomeScreen.jsx'
+import ProfileSettingsScreen from './components/ProfileSettingsScreen.jsx'
+import SignInScreen from './components/SignInScreen.jsx'
+import SignUpScreen from './components/SignUpScreen.jsx'
+import useLiveVoice from './hooks/useLiveVoice.js'
+import { LIVE_VOICE_COPY, mapApiError } from './locales/liveVoice.js'
+import {
+  askOnce,
+  askStream,
+  clearConversations,
+  getConversation,
+  getDashboard,
+  getMe,
+  listConversations,
+  logoutAccount,
+  updateProfile,
+  updateReminder,
+} from './services/api.js'
 
-function initialLanguage() {
-  try {
-    const saved = localStorage.getItem('kisan-mitra-language')
-    return languages.find(item => item.code === saved) ?? languages[0]
-  } catch {
-    return languages[0]
-  }
+const WELCOME_TTS = {
+  mr: name =>
+    `नमस्कार${name ? ` ${name}` : ' शेतकरी मित्रांनो'}! मी किसान मित्र, तुमचा शेतीचा सोबती. ` +
+    'मी तुम्हाला आजचे हवामान, बाजारातील ताजे भाव, पिकांवरील रोग आणि त्यावरचे उपाय, कोणते पीक घ्यावे, आणि सरकारी योजनांची माहिती देऊ शकतो. ' +
+    'फक्त माइकचे बटण दाबा आणि मराठी, हिंदी किंवा इंग्रजीत तुमचा प्रश्न बोला. ' +
+    'पिकावर रोग दिसत असेल, तर कॅमेऱ्याचे बटण दाबून फोटो पाठवा. ' +
+    'चला, आज मी तुमची काय मदत करू?',
+  hi: name =>
+    `नमस्ते${name ? ` ${name}` : ' किसान भाइयों'}! मैं किसान मित्र हूँ, आपका खेती का साथी। ` +
+    'मैं आपको आज का मौसम, मंडी के ताज़ा भाव, फसल की बीमारी और उसका इलाज, कौन सी फसल लगाएँ, और सरकारी योजनाओं की जानकारी दे सकता हूँ। ' +
+    'बस माइक का बटन दबाइए और हिंदी, मराठी या अंग्रेज़ी में अपना सवाल बोलिए। ' +
+    'फसल पर बीमारी दिखे, तो कैमरे का बटन दबाकर फोटो भेजिए। ' +
+    'बताइए, आज मैं आपकी क्या मदद करूँ?',
+  en: name =>
+    `Namaskar${name ? ` ${name}` : ', farmer friends'}! I am Kisan Mitra, your farming companion. ` +
+    "I can tell you today's weather, the latest mandi prices, crop diseases and their remedies, which crop to grow, and government schemes for farmers. " +
+    'Just tap the mic button and ask your question in English, Hindi, or Marathi. ' +
+    'If you see a disease on your crop, tap the camera button and send a photo. ' +
+    'So, how can I help you today?',
+}
+
+const VALID_UI_LANGS = ['mr', 'hi', 'en']
+const VALID_VOICE_LANGS = ['mr', 'hi', 'en', 'kn', 'ta', 'te', 'ml']
+
+function welcomeText(lang, user) {
+  const name = user && !user.is_guest ? (user.name || '').trim().split(/\s+/)[0] : ''
+  return (WELCOME_TTS[lang] || WELCOME_TTS.en)(name)
+}
+
+function initialLang() {
+  const saved = localStorage.getItem('km_ui_lang')
+  return VALID_UI_LANGS.includes(saved) ? saved : 'en'
+}
+
+function initialVoiceLang() {
+  const savedVoice = localStorage.getItem('km_voice_lang')
+  if (VALID_VOICE_LANGS.includes(savedVoice)) return savedVoice
+  return initialLang()
+}
+
+function initialChatMode() {
+  const saved = localStorage.getItem('km_chat_mode')
+  return saved === 'type' ? 'type' : 'voice'
+}
+
+function initialContinuous() {
+  return localStorage.getItem('km_continuous_listening') !== 'false'
+}
+
+function hashForScreen(sc) {
+  if (sc === 'home' || sc === 'loading') return window.location.pathname + window.location.search
+  return `${window.location.pathname}${window.location.search}#${sc}`
 }
 
 export default function App() {
-  const [language, setLanguage] = useState(initialLanguage)
-  const [draft, setDraft] = useState('')
-  const [turns, setTurns] = useState([])
-  const [pending, setPending] = useState(null)
-  const [error, setError] = useState('')
-  const [confirmation, setConfirmation] = useState(false)
-  const [session, setSession] = useState(newSessionId)
-  const [capabilities, setCapabilities] = useState(null)
-  const [modeFailed, setModeFailed] = useState(false)
-  const [modeAttempt, setModeAttempt] = useState(0)
-  const speech = useSpeech(capabilities?.providers.speech_synthesis)
-  const recorder = useRecorder()
-  const { speak, tryGreeting, stopAudio, markInteracted } = speech
-  const request = useRef(null)
-  const draftInput = useRef(null)
-  const currentLanguage = useRef(language)
-  const translations = content[language.code]
-  const mode = modeContent[language.code]
-  const labels = { ...translations, ...mode, live: liveContent[language.code], errors: { ...translations.errors, ...mode.errors } }
-  const ai = capabilities?.mode === 'ai'
-  const speechProvider = capabilities?.speech_recognition_by_language?.[language.code]
-  const providers = capabilities && { ...capabilities.providers,
-    speech_recognition: speechProvider ?? capabilities.providers.speech_recognition }
-  const voice = ai ? recorder : speech
-  const capturing = ['starting', 'listening'].includes(voice.status)
-  const transcribing = voice.status === 'transcribing'
-  const busy = capturing || transcribing || Boolean(pending) || !capabilities
-  const timeoutMs = capabilities?.ai_timeout_seconds ? capabilities.ai_timeout_seconds * 1000 : 15000
+  const [lang, setLang] = useState(initialLang)
+  const [voiceLang, setVoiceLang] = useState(initialVoiceLang)
+  const [continuousListening, setContinuousListening] = useState(initialContinuous)
+  const [chatMode, setChatMode] = useState(initialChatMode)
+  const [user, setUser] = useState(null)
+  const [screen, setScreen] = useState('loading')
 
-  useEffect(() => {
-    const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 5000)
-    let mounted = true
-    setModeFailed(false)
-    getCapabilities(controller.signal).then(result => {
-      if (!mounted) return
-      if (!['default', 'ai'].includes(result.mode)) throw new Error('Invalid mode')
-      setCapabilities(result)
-    }).catch(() => {
-      if (mounted) setModeFailed(true)
-    }).finally(() => clearTimeout(timer))
-    return () => {
-      mounted = false
-      controller.abort()
-      clearTimeout(timer)
+  const [dashboard, setDashboard] = useState(null)
+  const [dashboardLoading, setDashboardLoading] = useState(false)
+  const [conversations, setConversations] = useState([])
+
+  const [conversationId, setConversationId] = useState(null)
+  const [messages, setMessages] = useState([])
+  const [streamingTool, setStreamingTool] = useState('')
+  const [isStreaming, setIsStreaming] = useState(false)
+  const [errorBanner, setErrorBanner] = useState('')
+  const [pendingPhoto, setPendingPhoto] = useState(null) // { file, url }
+
+  const askAbortRef = useRef(null)
+  const runAskRef = useRef(null)
+  const screenRef = useRef(screen)
+  const userRef = useRef(user)
+  const messagesLenRef = useRef(0)
+  const pendingPhotoRef = useRef(null)
+
+  screenRef.current = screen
+  userRef.current = user
+  messagesLenRef.current = messages.length
+  pendingPhotoRef.current = pendingPhoto
+
+  const clearPendingPhoto = useCallback(() => {
+    setPendingPhoto(prev => {
+      if (prev?.url) URL.revokeObjectURL(prev.url)
+      return null
+    })
+  }, [])
+
+  const setPendingPhotoFile = useCallback(file => {
+    setPendingPhoto(prev => {
+      if (prev?.url) URL.revokeObjectURL(prev.url)
+      return file ? { file, url: URL.createObjectURL(file) } : null
+    })
+  }, [])
+
+  const navigateScreen = useCallback((nextScreen, { replace = false } = {}) => {
+    setScreen(nextScreen)
+    if (nextScreen === 'loading') return
+    const url = hashForScreen(nextScreen)
+    const state = { screen: nextScreen }
+    if (replace) {
+      window.history.replaceState(state, '', url)
+    } else if (window.history.state?.screen !== nextScreen) {
+      window.history.pushState(state, '', url)
     }
-  }, [modeAttempt])
+  }, [])
+
+  const abortInFlightAsk = useCallback(() => {
+    askAbortRef.current?.abort()
+    askAbortRef.current = null
+    setIsStreaming(false)
+    setStreamingTool('')
+  }, [])
+
+  const voice = useLiveVoice({
+    voiceLang,
+    voiceGender: user?.profile?.voice_gender === 'male' ? 'male' : 'female',
+    slowSpeech: Boolean(user?.profile?.slow_speech),
+    continuousListening,
+    onUtterance: text => {
+      const attached = pendingPhotoRef.current?.file || null
+      if (attached) clearPendingPhoto()
+      runAskRef.current?.({ text, image: attached, source: 'voice' })
+    },
+    onAbortAsk: abortInFlightAsk,
+  })
+
+  // Handle browser / Android hardware Back button smoothly
+  useEffect(() => {
+    const onPopState = e => {
+      const target = e.state?.screen || (window.location.hash || '').replace(/^#/, '') || 'home'
+      const authed = Boolean(userRef.current?.name || userRef.current?.is_guest)
+      if (!authed) {
+        setScreen(target === 'signup' ? 'signup' : 'signin')
+        return
+      }
+      if (target === 'profile') {
+        setScreen('profile')
+      } else if (target === 'chat' && messagesLenRef.current > 0) {
+        setScreen('chat')
+      } else {
+        voice.resetToIdle()
+        setScreen('home')
+      }
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [voice])
 
   useEffect(() => {
-    document.documentElement.lang = language.code
+    document.documentElement.lang = lang
+    localStorage.setItem('km_ui_lang', lang)
+  }, [lang])
+
+  useEffect(() => {
+    localStorage.setItem('km_voice_lang', voiceLang)
+  }, [voiceLang])
+
+  useEffect(() => {
+    localStorage.setItem('km_chat_mode', chatMode)
+  }, [chatMode])
+
+  useEffect(() => {
+    localStorage.setItem('km_continuous_listening', String(continuousListening))
+  }, [continuousListening])
+
+  const refreshDashboard = useCallback(async signal => {
+    setDashboardLoading(true)
     try {
-      localStorage.setItem('kisan-mitra-language', language.code)
+      const data = await getDashboard(signal)
+      setDashboard(data)
     } catch {
-      // Language selection still works for this page.
+      // keep existing cached dashboard if refresh fails
+    } finally {
+      setDashboardLoading(false)
     }
-    const greet = () => tryGreeting(labels.greeting, language.locale)
-    greet()
-    window.speechSynthesis?.addEventListener('voiceschanged', greet)
-    return () => window.speechSynthesis?.removeEventListener('voiceschanged', greet)
-  }, [language, labels.greeting, tryGreeting])
+  }, [])
 
-  useEffect(() => () => request.current?.abort(), [])
+  const refreshConversations = useCallback(async signal => {
+    try {
+      const data = await listConversations(signal)
+      if (Array.isArray(data)) setConversations(data)
+    } catch {
+      // ignore
+    }
+  }, [])
 
-  function chooseLanguage(next) {
-    if (next.code === language.code) return
-    speech.abortListening()
-    recorder.cancel()
-    stopAudio()
-    speech.clearMicError()
-    recorder.clearError()
-    currentLanguage.current = next
-    setLanguage(next)
+  // Sync UI language AND Voice language together when top UI pill is clicked
+  const handleLangChange = useCallback(nextLang => {
+    if (!VALID_UI_LANGS.includes(nextLang)) return
+    setLang(nextLang)
+    setVoiceLang(nextLang)
+    const curUser = userRef.current
+    if (curUser?.profile) {
+      const nextProfile = {
+        ...curUser.profile,
+        ui_language: nextLang,
+        voice_language: nextLang,
+      }
+      setUser(prev => (prev ? { ...prev, profile: nextProfile } : prev))
+      updateProfile(nextProfile).catch(() => {})
+    }
+  }, [])
+
+  const handleVoiceLangChange = useCallback(nextVoiceLang => {
+    if (!VALID_VOICE_LANGS.includes(nextVoiceLang)) return
+    setVoiceLang(nextVoiceLang)
+    const curUser = userRef.current
+    if (curUser?.profile) {
+      const nextProfile = { ...curUser.profile, voice_language: nextVoiceLang }
+      setUser(prev => (prev ? { ...prev, profile: nextProfile } : prev))
+      updateProfile(nextProfile).catch(() => {})
+    }
+  }, [])
+
+  useEffect(() => {
+    const ctrl = new AbortController()
+    getMe(ctrl.signal)
+      .then(me => {
+        if (!me?.name && !me?.is_guest) {
+          const initialAuth = window.location.hash === '#signup' ? 'signup' : 'signin'
+          navigateScreen(initialAuth, { replace: true })
+          return
+        }
+        setUser(me)
+        if (me?.profile?.ui_language && VALID_UI_LANGS.includes(me.profile.ui_language)) {
+          setLang(me.profile.ui_language)
+        }
+        if (me?.profile?.voice_language && VALID_VOICE_LANGS.includes(me.profile.voice_language)) {
+          setVoiceLang(me.profile.voice_language)
+        }
+        const initialAuthed = window.location.hash === '#profile' ? 'profile' : 'home'
+        navigateScreen(initialAuthed, { replace: true })
+        refreshDashboard(ctrl.signal)
+        refreshConversations(ctrl.signal)
+      })
+      .catch(() => navigateScreen('signin', { replace: true }))
+    return () => ctrl.abort()
+  }, [navigateScreen, refreshConversations, refreshDashboard])
+
+  function handleAuthSuccess(me) {
+    setUser(me)
+    if (me?.profile?.ui_language && VALID_UI_LANGS.includes(me.profile.ui_language)) {
+      setLang(me.profile.ui_language)
+    }
+    if (me?.profile?.voice_language && VALID_VOICE_LANGS.includes(me.profile.voice_language)) {
+      setVoiceLang(me.profile.voice_language)
+    }
+    navigateScreen('home', { replace: true })
+    refreshDashboard()
+    refreshConversations()
   }
 
-  const ask = useCallback(async (value) => {
-    const question = value.trim()
-    if (!question || request.current) return
-    markInteracted()
-    const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), timeoutMs + 5000)
-    const entry = {
-      id: newSessionId(), question, language: language.code,
-      phase: capabilities?.live_weather ? lookupStatus(question, turns.at(-1)) : null,
+  function handleToggleWelcome() {
+    if (voice.isWelcomePlaying) {
+      voice.stopAudio()
+      return
     }
-    request.current = controller
-    setPending(entry)
-    setConfirmation(false)
-    setError('')
-    setDraft('')
-    stopAudio()
+    voice.speakText(welcomeText(lang, user), lang, {
+      isWelcome: true,
+      autoListenAfter: false,
+    })
+  }
+
+  function playAnswer(answer, startIndex = 0, msgIdOverride = null) {
+    const norm = normalizeAnswerForView(answer)
+    if (!norm || !norm.speech.length) {
+      if (continuousListening && voice.isVoiceSessionActive()) voice.startListening()
+      else voice.setVoiceState('idle')
+      return
+    }
+    voice.speakSegments(norm.speech, norm.language || voiceLang, {
+      messageId: msgIdOverride ?? norm.message_id ?? null,
+      startIndex,
+      autoListenAfter: true,
+    })
+  }
+
+  async function runAsk({ text, displayText, image, detail = false, source = 'prompt' }) {
+    askAbortRef.current?.abort()
+    voice.stopAudio()
+    const ctrl = new AbortController()
+    askAbortRef.current = ctrl
+
+    if (source === 'voice') {
+      setChatMode('voice')
+      voice.activateVoiceSession()
+    } else if (source === 'type') {
+      setChatMode('type')
+      voice.deactivateVoiceSession()
+    } else if (source === 'voice_action') {
+      setChatMode('voice')
+      voice.activateVoiceSession()
+    }
+
+    const localPreviewUrl = image ? URL.createObjectURL(image) : null
+
+    setErrorBanner('')
+    navigateScreen('chat')
+    setMessages(prev => [
+      ...prev,
+      {
+        role: 'user',
+        text: displayText || text,
+        rawQuery: text,
+        viaVoice: source === 'voice',
+        imageUrl: localPreviewUrl,
+      },
+    ])
+    setIsStreaming(true)
+    setStreamingTool(image ? 'analyze_photo' : 'writing')
+    voice.setVoiceState('thinking')
+
+    const autoRead = user?.profile?.auto_read !== false
+    const onAnswerReady = data => {
+      if (data.conversation_id) setConversationId(data.conversation_id)
+      setMessages(prev => {
+        const next = [...prev]
+        if (localPreviewUrl && data.image_url) {
+          for (let i = next.length - 1; i >= 0; i--) {
+            if (next[i]?.role === 'user' && next[i]?.imageUrl === localPreviewUrl) {
+              next[i] = { ...next[i], imageUrl: data.image_url }
+              URL.revokeObjectURL(localPreviewUrl)
+              break
+            }
+          }
+        }
+        next.push({ role: 'assistant', answer: data })
+        return next
+      })
+      refreshConversations()
+      if (Array.isArray(data.tools_used) && data.tools_used.includes('reminder')) {
+        refreshDashboard()
+      }
+      if (autoRead) {
+        playAnswer(data)
+      } else if (continuousListening && voice.isVoiceSessionActive()) {
+        voice.startListening()
+      } else {
+        voice.setVoiceState('idle')
+      }
+    }
+
+    let gotAnswer = false
     try {
-      const response = await sendQuestion(session, language.code, question, controller.signal)
-      if (request.current !== controller) return
-      setTurns(previous => [...previous, { ...entry, ...response }].slice(-10))
-      if (currentLanguage.current.code === language.code) speak(response.answer, language.locale)
-    } catch (failure) {
-      if (request.current === controller) {
-        setDraft(question)
-        setError(failure.code || (ai && controller.signal.aborted ? 'ai_timeout' : 'server'))
+      await askStream(
+        { text, voiceLang, conversationId, detail, image },
+        (event, data) => {
+          if (event === 'status' && data) {
+            setStreamingTool(data.tool || data.label_key || data.stage || 'writing')
+          } else if (event === 'answer' && data) {
+            gotAnswer = true
+            onAnswerReady(data)
+          } else if (event === 'error' && data) {
+            setErrorBanner(mapApiError(data, lang))
+            voice.setVoiceState(
+              continuousListening && voice.isVoiceSessionActive() ? 'paused' : 'idle',
+            )
+          }
+        },
+        ctrl.signal,
+      )
+      if (!gotAnswer && !ctrl.signal.aborted) {
+        const res = await askOnce({ text, voiceLang, conversationId, detail, image }, ctrl.signal)
+        onAnswerReady(res)
+      }
+    } catch (err) {
+      if (!ctrl.signal.aborted) {
+        setErrorBanner(mapApiError(err, lang))
+        voice.setVoiceState(
+          continuousListening && voice.isVoiceSessionActive() ? 'paused' : 'idle',
+        )
       }
     } finally {
-      clearTimeout(timeout)
-      if (request.current === controller) {
-        request.current = null
-        setPending(null)
+      if (askAbortRef.current === ctrl) {
+        setIsStreaming(false)
+        setStreamingTool('')
       }
     }
-  }, [ai, capabilities?.live_weather, language, markInteracted, session, speak, stopAudio, timeoutMs, turns])
+  }
+  runAskRef.current = runAsk
 
-  function handleMic() {
-    markInteracted()
-    setError('')
-    setConfirmation(false)
-    const handleTranscript = (text, lowConfidence) => {
-      if (lowConfidence) {
-        setDraft(text)
-        setConfirmation(true)
-        draftInput.current?.focus()
-      } else {
-        ask(text)
+  function handleTellMeMore(assistantMsgIdx) {
+    let prevUserQuery = ''
+    for (let i = assistantMsgIdx - 1; i >= 0; i--) {
+      if (messages[i]?.role === 'user') {
+        prevUserQuery = messages[i].rawQuery || messages[i].text
+        break
       }
     }
-    if (ai) {
-      stopAudio()
-      recorder.toggle(language.code, timeoutMs, handleTranscript)
-    } else {
-      speech.toggleMic(language.locale, handleTranscript)
+    if (!prevUserQuery) return
+    const lv = LIVE_VOICE_COPY[lang] || LIVE_VOICE_COPY.en
+    runAsk({
+      text: prevUserQuery,
+      displayText: lv.answerCard.tellMeMore,
+      detail: true,
+      source: chatMode === 'type' ? 'type' : 'voice_action',
+    })
+  }
+
+  function handleChatModeChange(nextMode) {
+    if (nextMode === chatMode) return
+    if (nextMode === 'type') {
+      voice.deactivateVoiceSession()
+      voice.pauseListening('')
+    } else if (nextMode === 'voice') {
+      voice.activateVoiceSession()
+    }
+    setChatMode(nextMode)
+  }
+
+  function handleNotRightSayAgain() {
+    abortInFlightAsk()
+    voice.stopAudio()
+    voice.activateVoiceSession()
+    voice.startListening()
+  }
+
+  async function handleToggleReminder(rem) {
+    const nextDone = !rem.done
+    setDashboard(prev =>
+      prev && Array.isArray(prev.reminders)
+        ? {
+            ...prev,
+            reminders: prev.reminders.map(r => (r.id === rem.id ? { ...r, done: nextDone } : r)),
+          }
+        : prev,
+    )
+    await updateReminder(rem.id, { done: nextDone }).catch(() => {})
+  }
+
+  async function handleClearConversations() {
+    await clearConversations().catch(() => {})
+    setConversations([])
+    setConversationId(null)
+    setMessages([])
+  }
+
+  async function openSavedConversation(id) {
+    try {
+      const rows = await getConversation(id)
+      loadConversationObject(rows, id)
+    } catch {
+      // ignore
     }
   }
 
-  function clear() {
-    const current = request.current
-    request.current = null
-    current?.abort()
-    speech.abortListening()
-    recorder.cancel()
-    stopAudio()
-    speech.clearMicError()
-    recorder.clearError()
-    setTurns([])
-    setPending(null)
-    setDraft('')
-    setError('')
-    setConfirmation(false)
-    // A new ID also isolates an aborted request that had already reached the server.
-    setSession(newSessionId())
-    resetSession(session).catch(() => {})
+  function loadConversationObject(convOrRows, id) {
+    if (!convOrRows) return
+    voice.resetToIdle()
+    const rows = Array.isArray(convOrRows) ? convOrRows : convOrRows.messages || []
+    setConversationId(id ?? convOrRows.id ?? null)
+    const mapped = rows.map(m =>
+      m.role === 'user'
+        ? {
+            role: 'user',
+            text: m.text,
+            rawQuery: m.text,
+            viaVoice: false,
+            imageUrl: m.image_url || null,
+          }
+        : { role: 'assistant', answer: m.answer || m },
+    )
+    setMessages(mapped)
+    setErrorBanner('')
+    navigateScreen('chat')
   }
 
-  const micStatus = voice.status === 'listening' ? labels.listening
-    : voice.status === 'starting' ? labels.permission
-    : transcribing ? labels.transcribing : pending ? labels.live[pending.phase] || labels.sending : labels.ready
-  const micIssue = ai ? recorder.error : speech.micError
+  function startNewQuestion() {
+    abortInFlightAsk()
+    voice.resetToIdle()
+    clearPendingPhoto()
+    setConversationId(null)
+    setMessages([])
+    setErrorBanner('')
+    navigateScreen('home')
+  }
+
+  async function handleLogout() {
+    abortInFlightAsk()
+    voice.resetToIdle({ deactivateSession: true })
+    clearPendingPhoto()
+    await logoutAccount().catch(() => {})
+    setUser(null)
+    setDashboard(null)
+    setConversations([])
+    setConversationId(null)
+    setMessages([])
+    navigateScreen('signin', { replace: true })
+  }
+
+  if (screen === 'loading') {
+    return (
+      <div className="min-h-screen grid place-items-center bg-light-surface text-light-on-surface font-body text-body-lg">
+        {lang === 'en' ? 'Kisan Mitra...' : 'किसान मित्र...'}
+      </div>
+    )
+  }
+
+  if (screen === 'signin') {
+    return (
+      <SignInScreen
+        lang={lang}
+        onLangChange={handleLangChange}
+        onSuccess={handleAuthSuccess}
+        onGoSignUp={() => navigateScreen('signup')}
+      />
+    )
+  }
+
+  if (screen === 'signup') {
+    return (
+      <SignUpScreen
+        lang={lang}
+        voiceLang={voiceLang}
+        onLangChange={handleLangChange}
+        onSuccess={handleAuthSuccess}
+        onGoSignIn={() => navigateScreen('signin')}
+      />
+    )
+  }
+
+  if (screen === 'profile') {
+    return (
+      <ProfileSettingsScreen
+        lang={lang}
+        onLangChange={handleLangChange}
+        voiceLang={voiceLang}
+        onVoiceLangChange={handleVoiceLangChange}
+        continuousListening={continuousListening}
+        onContinuousListeningChange={setContinuousListening}
+        user={user}
+        onUserUpdate={setUser}
+        onProfileSaved={() => refreshDashboard()}
+        onClearConversations={handleClearConversations}
+        onBack={() => navigateScreen(messages.length ? 'chat' : 'home')}
+        onGoSignUp={() => navigateScreen('signup')}
+        onLogout={handleLogout}
+      />
+    )
+  }
+
+  if (screen === 'chat') {
+    return (
+      <ActiveAnswerScreen
+        lang={lang}
+        onLangChange={handleLangChange}
+        voiceLang={voiceLang}
+        onVoiceLangChange={handleVoiceLangChange}
+        continuousListening={continuousListening}
+        user={user}
+        dashboard={dashboard}
+        dashboardLoading={dashboardLoading}
+        conversations={conversations}
+        onToggleReminder={handleToggleReminder}
+        messages={messages}
+        streamingTool={streamingTool}
+        isStreaming={isStreaming}
+        errorBanner={errorBanner}
+        onNewQuestion={startNewQuestion}
+        onSendFollowUp={runAsk}
+        onTellMeMore={handleTellMeMore}
+        onSelectConversation={loadConversationObject}
+        onOpenProfile={() => navigateScreen('profile')}
+        onPlayAnswer={playAnswer}
+        onPauseAudio={voice.pauseAudio}
+        onStopAudio={voice.stopAudio}
+        activeSpeechKey={voice.activeSpeechKey}
+        activeMessageId={voice.activeMessageId}
+        isAudioPaused={voice.isAudioPaused}
+        voiceState={voice.voiceState}
+        voiceErrorCode={voice.voiceErrorCode}
+        elapsedSeconds={voice.elapsedSeconds}
+        level={voice.level}
+        debugStats={voice.debugStats}
+        isDebug={voice.isDebug}
+        onPrimaryVoiceTap={voice.handlePrimaryTap}
+        onNotRightSayAgain={handleNotRightSayAgain}
+        chatMode={chatMode}
+        onChatModeChange={handleChatModeChange}
+        pendingPhoto={pendingPhoto}
+        onPhotoSelect={setPendingPhotoFile}
+        onPhotoClear={clearPendingPhoto}
+      />
+    )
+  }
 
   return (
-    <>
-      <header className="site-header">
-        <div className="shell header-inner">
-          <div className="brand">
-            <span className="brand-icon"><Sprout aria-hidden="true" size={25} /></span>
-            <span><strong>{labels.brand}</strong><small>{labels.brandSub}</small></span>
-          </div>
-          <div className="language-switch" role="group" aria-label={labels.language}>
-            {languages.map(option => (
-              <button key={option.code} type="button" lang={option.code}
-                aria-pressed={option.code === language.code} onClick={() => chooseLanguage(option)}>
-                {option.name}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      <main className="shell">
-        <section className="welcome">
-          <h1>{labels.welcome}</h1>
-          <p>{labels.tagline}</p>
-          <div className="flex flex-wrap gap-2">
-            <button className="welcome-button" type="button" disabled={busy}
-              onClick={() => { markInteracted(); speak(labels.greeting, language.locale) }}>
-              <Volume2 size={18} aria-hidden="true" /> {labels.listen}
-            </button>
-            {speech.speaking && (
-              <button className="welcome-button" type="button" onClick={stopAudio}>
-                <Square size={14} aria-hidden="true" /> {labels.stop}
-              </button>
-            )}
-          </div>
-        </section>
-
-        <div className="mode-bar" role="status">
-          <Cpu size={19} aria-hidden="true" />
-          {capabilities ? (
-            <div>
-              <strong>{labels.modes[capabilities.mode]}</strong>
-              <span>{Object.values(providers).map(provider => labels.providers[provider] ?? provider).join(' · ')}</span>
-            </div>
-          ) : modeFailed ? (
-            <div className="flex flex-wrap items-center gap-2">
-              <span>{labels.modeError}</span>
-              <button className="audio-button" type="button" onClick={() => setModeAttempt(index => index + 1)}>{labels.retry}</button>
-            </div>
-          ) : <span>{labels.modeLoading}</span>}
-        </div>
-
-        <div className="workspace">
-          <section className="panel assistant" aria-labelledby="assistant">
-            <header className="assistant-header">
-              <div className="assistant-heading">
-                <span className="voice-icon"><AudioLines size={22} aria-hidden="true" /></span>
-                <h2 id="assistant">{labels.assistant}</h2>
-              </div>
-              <button className="clear-button" type="button" onClick={clear}
-                disabled={!(turns.length || pending || draft || capturing || transcribing || error || micIssue || speech.speaking)}>
-                <Trash2 size={17} aria-hidden="true" /> {labels.clear}
-              </button>
-            </header>
-
-            <div className="assistant-body">
-              <div className="mic-area">
-                <p className="muted">{labels.intro}</p>
-                <div className={`mic-ring ${capturing ? 'recording' : ''}`}>
-                  <button className="mic-button" type="button" onClick={handleMic}
-                    disabled={Boolean(voice.restriction || pending || transcribing || !capabilities)} aria-pressed={capturing}
-                    aria-label={capturing ? labels.stopMic : labels.mic}>
-                    {capturing ? <Square size={31} /> : <Mic size={41} strokeWidth={1.8} />}
-                  </button>
-                </div>
-                <p className="mic-status" role="status">
-                  {capturing && <span className="wave" aria-hidden="true"><i /><i /><i /><i /><i /></span>}
-                  {!capabilities ? (modeFailed ? labels.modeError : labels.modeLoading)
-                    : voice.restriction ? labels.errors[voice.restriction] : micStatus}
-                </p>
-              </div>
-
-              {micIssue && !voice.restriction && <p className="notice" role="alert"><Info size={18} />{labels.errors[micIssue] || labels.errors.speech}</p>}
-              {speech.audioError && <p className="notice" role="status"><Info size={18} />{labels.errors[speech.audioError]}</p>}
-              <Conversation turns={turns} pending={pending} labels={labels}
-                canPlay={!busy} speaking={speech.speaking} onPlay={speak} onStop={stopAudio} />
-              {error && <p className="notice" role="alert"><Info size={18} />{labels.errors[error] || labels.errors.server}</p>}
-              {confirmation && <p id="confirm" className="notice" role="status"><CircleHelp size={18} />{labels.confirm}</p>}
-              <form className="ask-form" onSubmit={event => { event.preventDefault(); if (!busy) ask(draft) }}>
-                <input ref={draftInput} name="question" aria-label={labels.input}
-                  aria-describedby={confirmation ? 'confirm' : undefined}
-                  maxLength={600} placeholder={labels.type} value={draft} readOnly={Boolean(pending)}
-                  onChange={event => setDraft(event.target.value)} />
-                <button type="submit" disabled={busy || !draft.trim()} className="send-button">
-                  <Send size={18} aria-hidden="true" /> <span>{labels.send}</span>
-                </button>
-              </form>
-            </div>
-          </section>
-          <TopicPanel labels={labels} disabled={busy} onAsk={ask} />
-        </div>
-
-        <footer className="site-footer">
-          <ShieldCheck size={20} aria-hidden="true" />
-          <div><strong>{labels.prototype}</strong> <span>{labels.footer} {labels.limits}</span></div>
-        </footer>
-      </main>
-    </>
+    <HomeScreen
+      lang={lang}
+      onLangChange={handleLangChange}
+      voiceLang={voiceLang}
+      onVoiceLangChange={handleVoiceLangChange}
+      continuousListening={continuousListening}
+      onContinuousListeningChange={setContinuousListening}
+      user={user}
+      dashboard={dashboard}
+      dashboardLoading={dashboardLoading}
+      conversations={conversations}
+      onClearConversations={handleClearConversations}
+      onToggleReminder={handleToggleReminder}
+      onOpenProfile={() => navigateScreen('profile')}
+      onOpenConversation={openSavedConversation}
+      onAsk={runAsk}
+      voiceState={voice.voiceState}
+      voiceErrorCode={voice.voiceErrorCode}
+      recordingSeconds={voice.elapsedSeconds}
+      level={voice.level}
+      onPrimaryVoiceTap={voice.handlePrimaryTap}
+      onCancelVoice={() => voice.resetToIdle({ deactivateSession: true })}
+      onPlayWelcome={handleToggleWelcome}
+      isWelcomePlaying={voice.isWelcomePlaying}
+      pendingPhoto={pendingPhoto}
+      onPhotoSelect={setPendingPhotoFile}
+      onPhotoClear={clearPendingPhoto}
+    />
   )
 }

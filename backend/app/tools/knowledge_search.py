@@ -1,5 +1,5 @@
-from ..ai.config import AIError
-from ..intent_engine import CROP_ALIASES, identified, normalize
+from ..config import AIError
+from ..offline.intent_engine import CROP_ALIASES, identified, normalize
 from .models import KnowledgeArgs, KnowledgeResults
 
 

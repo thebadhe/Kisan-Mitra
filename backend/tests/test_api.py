@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.app.main import app
-from backend.app.ai.config import AIError
+from backend.app.config import AIError
 
 
 @pytest.fixture(autouse=True)
@@ -27,7 +27,9 @@ def ask(client, message, language="mr", session="farmer"):
 
 
 def test_health_capabilities_and_languages(client):
-    assert client.get("/api/health").json() == {"status": "ok", "knowledge_available": True}
+    assert client.get("/api/health").json() == {
+        "status": "ok", "knowledge_available": True, "database_available": True,
+    }
     assert [item["locale"] for item in client.get("/api/languages").json()] == ["mr-IN", "hi-IN", "en-IN"]
     capabilities = client.get("/api/capabilities").json()
     assert capabilities["mode"] == "default"

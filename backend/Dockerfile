@@ -4,7 +4,10 @@ WORKDIR /srv
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
     && groupadd --gid 10001 app \
-    && useradd --uid 10001 --gid app --create-home app
+    && useradd --uid 10001 --gid app --create-home app \
+    && mkdir /app-data \
+    && chown app:app /app-data
+ENV KISAN_DB_PATH=/app-data/accounts.sqlite3
 EXPOSE 8000
 CMD ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
 

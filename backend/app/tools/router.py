@@ -7,9 +7,9 @@ from time import monotonic
 
 from pydantic import ValidationError
 
-from ..ai.config import AIError
+from ..config import AIError
 from ..conversation import CROP_NAMES, LANG_INDEX, WEATHER as IMD
-from ..intent_engine import (CROP_ALIASES, FOLLOW_UP, WEATHER_MEASUREMENTS, agriculture_related, external_intent,
+from ..offline.intent_engine import (CROP_ALIASES, FOLLOW_UP, WEATHER_MEASUREMENTS, agriculture_related, external_intent,
                              identified, is_greeting, live_intent, matches, normalize, weather_measurement)
 from .geocoding import GEOCODING_SOURCE
 from .government_schemes import SCHEME_LINKS
@@ -19,7 +19,7 @@ from .web_search import AGRICULTURE_LINKS
 from .models import Place, SearchArgs, ToolRequest
 from .reference import reference_topic
 from ..safety import unsafe_request
-from ..schemas import ChatResponse, ExternalData, Source
+from ..api.models import ChatResponse, ExternalData, Source
 from .registry import ToolFailure
 
 METEO = Source(label="Open-Meteo · Forecast", url=WEATHER_SOURCE)
@@ -196,7 +196,7 @@ class LiveChat:
                             sources=list(sources), external_data=meta, needs_clarification=clarify,
                             response_provider="external_tools", is_demo=not available)
 
-    async def route(self, body):
+    async def route(self, body, *, default_location=""):
         tokens = normalize(body.message)
         if is_greeting(tokens) or unsafe_request(tokens):
             return None
@@ -240,10 +240,10 @@ class LiveChat:
                 ctx.pending = None
                 return await self._search_reply(body, "search_government_schemes")
             if (intent or ctx.pending) == "weather":
-                return await self._weather(body, ctx, tokens, bool(intent))
+                return await self._weather(body, ctx, tokens, bool(intent), default_location)
             return await self._market(body, ctx, tokens, bool(intent))
 
-    async def _weather(self, body, ctx, tokens, new_question):
+    async def _weather(self, body, ctx, tokens, new_question, default_location=""):
         lang = body.language
         if new_question:
             ctx.tomorrow = any(word in tokens for word in ("उद्या", "udya", "tomorrow")) or (
@@ -261,6 +261,8 @@ class LiveChat:
                 name = None
             else:
                 name = place_name(body.message, tokens, bare=not new_question)
+                if not name and new_question and not ctx.place:
+                    name = default_location
             if name:
                 ctx.place = None
                 result = await self.registry.call({"name": "geocode_location", "arguments": {"location": name}})

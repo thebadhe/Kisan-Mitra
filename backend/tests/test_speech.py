@@ -7,13 +7,13 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from backend.app.ai.config import Settings
-from backend.app.ai.indic_conformer import IndicTranscriber
+from backend.app.config import Settings
+from backend.app.speech.indic_conformer import IndicTranscriber
 from backend.app.ai.runtime import LocalAI
-from backend.app.ai.whisper import WhisperTranscriber
-from backend.app.knowledge_service import LocalKnowledge
+from backend.app.speech.whisper import WhisperTranscriber
+from backend.app.offline.knowledge_service import LocalKnowledge
 from backend.app.main import app
-from backend.app.services.tts import GoogleSpeech, SpeechRequest, SynthesisUnavailable
+from backend.app.speech.tts import GoogleSpeech, SpeechRequest, SynthesisUnavailable
 
 
 def test_local_asr_dispatch_and_capabilities(monkeypatch):

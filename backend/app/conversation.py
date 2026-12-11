@@ -4,10 +4,10 @@ from dataclasses import dataclass, field
 from threading import Lock
 from time import monotonic
 
-from .intent_engine import CROP_ALIASES, FOLLOW_UP, explicit_forecast, identified, is_greeting, live_intent, matches, normalize
-from .knowledge_service import Entry, KnowledgeRetriever
+from .offline.intent_engine import CROP_ALIASES, FOLLOW_UP, explicit_forecast, identified, is_greeting, live_intent, matches, normalize
+from .offline.knowledge_service import Entry, KnowledgeRetriever
 from .safety import SAFE_REPLY, unsafe_request
-from .schemas import ChatRequest, ChatResponse, Intent, Language, Source
+from .api.models import ChatRequest, ChatResponse, Intent, Language, Source
 
 WEATHER = Source(label="IMD · District forecasts", url="https://mausam.imd.gov.in/responsive/agromet_adv_ser_district_level_wx_forecast.php")
 MARKETS = Source(label="AGMARKNET · Daily mandi prices", url="https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi")
@@ -20,12 +20,18 @@ CROP_NAMES = {
     "soybean": ("सोयाबीन", "सोयाबीन", "soybean"),
     "cotton": ("कापूस", "कपास", "cotton"),
     "sugarcane": ("ऊस", "गन्ना", "sugarcane"),
+    "wheat": ("गहू", "गेहूं", "wheat"),
+    "rice": ("भात", "धान", "rice"),
+    "maize": ("मका", "मक्का", "maize"),
+    "chickpea": ("हरभरा", "चना", "chickpea"),
+    "mustard": ("मोहरी", "सरसों", "mustard"),
+    "potato": ("बटाटा", "आलू", "potato"),
 }
 MESSAGES = {
     "crop": (
-        "कोणत्या पिकाबद्दल विचारत आहात? टोमॅटो, कांदा, सोयाबीन, कापूस किंवा ऊस?",
-        "आप किस फसल की बात कर रहे हैं? टमाटर, प्याज, सोयाबीन, कपास या गन्ना?",
-        "Which crop is it? Tomato, onion, soybean, cotton or sugarcane?",
+        "कोणत्या पिकाबद्दल विचारत आहात? उदा. गहू, भात, टोमॅटो, कांदा, सोयाबीन, हरभरा, कापूस किंवा ऊस?",
+        "आप किस फसल की बात कर रहे हैं? जैसे गेहूं, धान, टमाटर, प्याज, सोयाबीन, चना, कपास या गन्ना?",
+        "Which crop is it? For example wheat, rice, tomato, onion, soybean, chickpea, cotton or sugarcane?",
     ),
     "symptom": (
         "{crop} पिकात काय दिसत आहे? पाने पिवळी पडत आहेत, डाग आहेत, की झाड कोमेजत आहे?",
@@ -144,9 +150,9 @@ class ConversationEngine:
             return reply("unsafe", SAFE_REPLY[language])
         if is_greeting(tokens):
             answer = (
-                "नमस्कार! तुम्हाला कोणता प्रश्न विचारायचा आहे?",
+                "नमस्कार! आपण कोणता प्रश्न विचारू इच्छिता?",
                 "नमस्ते! आप क्या पूछना चाहते हैं?",
-                "Hello! What would you like to ask?",
+                "Namaskar! How may I assist you today?",
             )[LANG_INDEX[language]]
             return reply("general", answer).model_copy(update={"response_provider": "conversation", "crop": None})
 
