@@ -3,17 +3,115 @@ import { synthesizeSpeech, transcribeAudio } from '../services/api.js'
 
 export const VAD_CONFIG = {
   RMS_INTERVAL_MS: 50,
-  CALIBRATION_MS: 500,
-  MIN_LEVEL: 0.015,
-  FLOOR_MULTIPLIER: 3,
+  CALIBRATION_MS: 400,
+  MIN_LEVEL: 0.012,
+  MAX_START_THRESHOLD: 0.045,
+  MAX_END_THRESHOLD: 0.042,
+  PEAK_DROP_RATIO: 0.35,
+  FLOOR_MULTIPLIER: 2.5,
   SPEECH_START_MS: 150,
   SPEECH_END_SILENCE_MS: 1200,
+  SILENCE_BOUNCE_TOLERANCE_FRAMES: 2,
   MIN_UTTERANCE_MS: 600,
   MAX_UTTERANCE_MS: 25000,
   IDLE_PAUSE_MS: 20000,
   POST_SPEAK_COOLDOWN_MS: 700,
   MAX_CONSECUTIVE_STT_ERRORS: 2,
   MIN_TRANSCRIPT_CHARS: 2,
+}
+
+export function createVadState(startedAt) {
+  return {
+    startedAt,
+    floorSum: 0,
+    floorCount: 0,
+    floor: 0,
+    speechAboveAt: 0,
+    speechStartedAt: 0,
+    silenceBelowAt: 0,
+    loudBounceFrames: 0,
+    peakRms: 0,
+    hadSpeechSignal: false,
+  }
+}
+
+export function stepVad(vad, currentState, rms, now, cfg = VAD_CONFIG) {
+  if (rms >= cfg.MIN_LEVEL * 0.7) {
+    vad.hadSpeechSignal = true
+  }
+  const elapsed = now - vad.startedAt
+  const computeStartThreshold = () =>
+    Math.min(cfg.MAX_START_THRESHOLD, Math.max(vad.floor * cfg.FLOOR_MULTIPLIER, cfg.MIN_LEVEL))
+
+  if (currentState === 'listening' && elapsed <= cfg.CALIBRATION_MS) {
+    // Only sample quiet ambient frames so immediate speech after tapping never locks out threshold.
+    if (rms < cfg.MAX_START_THRESHOLD) {
+      vad.floorSum += rms
+      vad.floorCount += 1
+      vad.floor = vad.floorSum / vad.floorCount
+      return { action: 'calibrating', threshold: computeStartThreshold(), utteranceMs: 0 }
+    }
+  }
+
+  const startThreshold = computeStartThreshold()
+
+  if (currentState === 'listening') {
+    if (rms > startThreshold) {
+      if (!vad.speechAboveAt) vad.speechAboveAt = now
+      if (now - vad.speechAboveAt >= cfg.SPEECH_START_MS) {
+        vad.speechStartedAt = vad.speechAboveAt
+        vad.silenceBelowAt = 0
+        vad.loudBounceFrames = 0
+        vad.peakRms = Math.min(0.16, rms)
+        vad.hadSpeechSignal = true
+        return { action: 'start_hearing', threshold: startThreshold, utteranceMs: now - vad.speechStartedAt }
+      }
+    } else {
+      vad.speechAboveAt = 0
+      vad.floor = vad.floor ? vad.floor * 0.92 + rms * 0.08 : rms
+      if (elapsed >= cfg.IDLE_PAUSE_MS) {
+        return { action: 'idle_timeout', threshold: startThreshold, utteranceMs: 0 }
+      }
+    }
+    return { action: 'none', threshold: startThreshold, utteranceMs: 0 }
+  }
+
+  // currentState === 'hearing'
+  const utteranceMs = now - vad.speechStartedAt
+  const endThreshold = Math.max(
+    startThreshold * 0.85,
+    cfg.MIN_LEVEL,
+    Math.min(cfg.MAX_END_THRESHOLD, vad.peakRms * cfg.PEAK_DROP_RATIO),
+  )
+
+  if (rms <= endThreshold) {
+    vad.loudBounceFrames = 0
+    if (!vad.silenceBelowAt) vad.silenceBelowAt = now
+  } else {
+    const clamped = Math.min(0.16, rms)
+    vad.peakRms = vad.peakRms ? vad.peakRms * 0.85 + clamped * 0.15 : clamped
+    vad.loudBounceFrames += 1
+    if (vad.loudBounceFrames >= cfg.SILENCE_BOUNCE_TOLERANCE_FRAMES) {
+      vad.silenceBelowAt = 0
+    }
+  }
+
+  const endedBySilence = Boolean(vad.silenceBelowAt && now - vad.silenceBelowAt >= cfg.SPEECH_END_SILENCE_MS)
+  const hitMax = utteranceMs >= cfg.MAX_UTTERANCE_MS
+
+  if (endedBySilence || hitMax) {
+    if (!hitMax && utteranceMs < cfg.MIN_UTTERANCE_MS) {
+      vad.speechAboveAt = 0
+      vad.speechStartedAt = 0
+      vad.silenceBelowAt = 0
+      vad.loudBounceFrames = 0
+      vad.peakRms = 0
+      return { action: 'ignore_short', threshold: endThreshold, utteranceMs }
+    }
+    return { action: 'stop_and_transcribe', threshold: endThreshold, utteranceMs }
+  }
+
+  return { action: 'none', threshold: endThreshold, utteranceMs }
 }
 
 const MIME_TYPES = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4', 'audio/webm']
@@ -136,9 +234,11 @@ export default function useLiveVoice({
 
   const streamRef = useRef(null)
   const audioCtxRef = useRef(null)
+  const sourceNodeRef = useRef(null)
   const analyserRef = useRef(null)
   const recorderRef = useRef(null)
   const chunksRef = useRef([])
+  const vadStateRef = useRef(null)
   const vadTimerRef = useRef(null)
   const secTimerRef = useRef(null)
   const cooldownTimerRef = useRef(null)
@@ -229,6 +329,14 @@ export default function useLiveVoice({
       streamRef.current.getTracks().forEach(t => t.stop())
       streamRef.current = null
     }
+    if (sourceNodeRef.current) {
+      try {
+        sourceNodeRef.current.disconnect()
+      } catch {
+        // ignore
+      }
+      sourceNodeRef.current = null
+    }
     if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
       audioCtxRef.current.close().catch(() => {})
       audioCtxRef.current = null
@@ -276,10 +384,71 @@ export default function useLiveVoice({
       analyser.fftSize = 1024
       source.connect(analyser)
       audioCtxRef.current = ctx
+      sourceNodeRef.current = source
       analyserRef.current = analyser
     }
     return stream
   }, [])
+
+  const stopAndTranscribe = useCallback(
+    ({ fromManualStop = false, utteranceMs = 0 } = {}) => {
+      const activeRec = recorderRef.current
+      if (!activeRec || activeRec.state !== 'recording') return
+      clearTimers()
+      updateState('transcribing')
+      activeRec.onstop = async () => {
+        const blob = new Blob(chunksRef.current, { type: activeRec.mimeType || 'audio/webm' })
+        chunksRef.current = []
+        if (!blob.size) {
+          if (fromManualStop || utteranceMs >= 1200) {
+            setVoiceErrorCode('empty_audio')
+            updateState('error')
+          } else if (continuousRef.current) {
+            startListening()
+          } else {
+            updateState('idle')
+          }
+          return
+        }
+        const ctrl = new AbortController()
+        sttAbortRef.current = ctrl
+        try {
+          const res = await transcribeAudio(blob, voiceLangRef.current, ctrl.signal)
+          if (sttAbortRef.current !== ctrl) return
+          sttAbortRef.current = null
+          const text = (res?.text || '').trim()
+          if (isNoiseOrFillerTranscript(text)) {
+            if (fromManualStop || utteranceMs >= 1500) {
+              setVoiceErrorCode('empty_audio')
+              updateState('error')
+            } else if (continuousRef.current) {
+              startListening()
+            } else {
+              updateState('idle')
+            }
+            return
+          }
+          consecutiveSttErrsRef.current = 0
+          updateState('thinking')
+          onUtteranceRef.current?.(text)
+        } catch (err) {
+          if (ctrl.signal.aborted) return
+          sttAbortRef.current = null
+          consecutiveSttErrsRef.current += 1
+          if (err?.status === 429) {
+            pauseListening('rate_limit')
+          } else {
+            setVoiceErrorCode('stt_failed')
+            updateState('error')
+          }
+        }
+      }
+      activeRec.stop()
+    },
+    // startListening is assigned right below and accessed asynchronously inside onstop
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [clearTimers, pauseListening, updateState],
+  )
 
   const startListening = useCallback(async () => {
     clearTimers()
@@ -306,7 +475,7 @@ export default function useLiveVoice({
         if (e.data?.size) chunksRef.current.push(e.data)
       }
       recorderRef.current = rec
-      rec.start()
+      rec.start(250)
       return rec
     }
 
@@ -331,18 +500,10 @@ export default function useLiveVoice({
       setElapsedSeconds(s => s + 1)
     }, 1000)
 
-    // Push-to-talk mode: wait for manual tap to stop & transcribe.
-    if (!continuousRef.current) return
-
     const analyser = analyserRef.current
     const buf = analyser ? new Float32Array(analyser.fftSize) : null
-    const startedAt = performance.now()
-    let floorSum = 0
-    let floorCount = 0
-    let floor = 0
-    let speechAboveAt = 0
-    let speechStartedAt = 0
-    let silenceBelowAt = 0
+    const vad = createVadState(performance.now())
+    vadStateRef.current = vad
 
     vadTimerRef.current = setInterval(() => {
       if (!['listening', 'hearing'].includes(stateRef.current)) return
@@ -358,155 +519,52 @@ export default function useLiveVoice({
       const normLevel = Math.min(1, rms / 0.12)
       setLevel(normLevel)
 
-      const elapsed = now - startedAt
-      if (elapsed <= VAD_CONFIG.CALIBRATION_MS) {
-        floorSum += rms
-        floorCount += 1
-        floor = floorCount ? floorSum / floorCount : 0
-        if (isDebugRef.current) {
-          setDebugStats({
-            rms: Number(rms.toFixed(4)),
-            floor: Number(floor.toFixed(4)),
-            threshold: Number(Math.max(floor * VAD_CONFIG.FLOOR_MULTIPLIER, VAD_CONFIG.MIN_LEVEL).toFixed(4)),
-          })
+      // Push-to-talk mode: animate level bars and enforce max duration cutoff, wait for tap to submit.
+      if (!continuousRef.current) {
+        if (rms >= VAD_CONFIG.MIN_LEVEL * 0.7) vad.hadSpeechSignal = true
+        if (now - vad.startedAt >= VAD_CONFIG.MAX_UTTERANCE_MS) {
+          stopAndTranscribe({ fromManualStop: true, utteranceMs: now - vad.startedAt })
         }
         return
       }
 
-      const threshold = Math.max(floor * VAD_CONFIG.FLOOR_MULTIPLIER, VAD_CONFIG.MIN_LEVEL)
+      const { action, threshold, utteranceMs } = stepVad(vad, stateRef.current, rms, now, VAD_CONFIG)
+
       if (isDebugRef.current) {
         setDebugStats({
           rms: Number(rms.toFixed(4)),
-          floor: Number(floor.toFixed(4)),
+          floor: Number(vad.floor.toFixed(4)),
           threshold: Number(threshold.toFixed(4)),
         })
       }
 
-      if (stateRef.current === 'listening') {
-        if (rms > threshold) {
-          if (!speechAboveAt) speechAboveAt = now
-          if (now - speechAboveAt >= VAD_CONFIG.SPEECH_START_MS) {
-            speechStartedAt = speechAboveAt
-            silenceBelowAt = 0
-            updateState('hearing')
-          }
-        } else {
-          speechAboveAt = 0
-          if (elapsed >= VAD_CONFIG.IDLE_PAUSE_MS) {
-            pauseListening('idle_timeout')
-          }
-        }
+      if (action === 'start_hearing') {
+        updateState('hearing')
         return
       }
-
-      // stateRef.current === 'hearing'
-      const utteranceMs = now - speechStartedAt
-      if (rms <= threshold) {
-        if (!silenceBelowAt) silenceBelowAt = now
-      } else {
-        silenceBelowAt = 0
+      if (action === 'idle_timeout') {
+        pauseListening('idle_timeout')
+        return
       }
-
-      const endedBySilence = silenceBelowAt && now - silenceBelowAt >= VAD_CONFIG.SPEECH_END_SILENCE_MS
-      const hitMax = utteranceMs >= VAD_CONFIG.MAX_UTTERANCE_MS
-
-      if (endedBySilence || hitMax) {
+      if (action === 'ignore_short') {
         const activeRec = recorderRef.current
         if (!activeRec || activeRec.state !== 'recording') return
-
-        // Ignore short coughs / clicks (< 600ms) without calling /api/stt.
-        if (!hitMax && utteranceMs < VAD_CONFIG.MIN_UTTERANCE_MS) {
-          activeRec.onstop = () => {
-            if (stateRef.current === 'listening') startRecorder()
-          }
-          speechAboveAt = 0
-          speechStartedAt = 0
-          silenceBelowAt = 0
-          updateState('listening')
-          activeRec.stop()
-          return
+        activeRec.onstop = () => {
+          if (stateRef.current === 'listening') startRecorder()
         }
-
-        clearTimers()
-        updateState('transcribing')
-        activeRec.onstop = async () => {
-          const blob = new Blob(chunksRef.current, { type: activeRec.mimeType || 'audio/webm' })
-          chunksRef.current = []
-          if (!blob.size) {
-            if (continuousRef.current) startListening()
-            else updateState('idle')
-            return
-          }
-          const ctrl = new AbortController()
-          sttAbortRef.current = ctrl
-          try {
-            const res = await transcribeAudio(blob, voiceLangRef.current, ctrl.signal)
-            if (sttAbortRef.current !== ctrl) return
-            sttAbortRef.current = null
-            const text = (res?.text || '').trim()
-            if (isNoiseOrFillerTranscript(text)) {
-              if (continuousRef.current) startListening()
-              else updateState('idle')
-              return
-            }
-            consecutiveSttErrsRef.current = 0
-            updateState('thinking')
-            onUtteranceRef.current?.(text)
-          } catch (err) {
-            if (ctrl.signal.aborted) return
-            sttAbortRef.current = null
-            consecutiveSttErrsRef.current += 1
-            if (err?.status === 429) {
-              pauseListening('rate_limit')
-            } else if (consecutiveSttErrsRef.current >= VAD_CONFIG.MAX_CONSECUTIVE_STT_ERRORS) {
-              pauseListening('stt_paused')
-            } else {
-              setVoiceErrorCode('stt_failed')
-              if (continuousRef.current) startListening()
-              else updateState('error')
-            }
-          }
-        }
+        updateState('listening')
         activeRec.stop()
-      }
-    }, VAD_CONFIG.RMS_INTERVAL_MS)
-  }, [clearTimers, ensureMicStream, pauseListening, stopAudio, stopStream, updateState])
-
-  const finishPushToTalk = useCallback(() => {
-    const activeRec = recorderRef.current
-    if (!activeRec || activeRec.state !== 'recording') return
-    clearTimers()
-    updateState('transcribing')
-    activeRec.onstop = async () => {
-      const blob = new Blob(chunksRef.current, { type: activeRec.mimeType || 'audio/webm' })
-      chunksRef.current = []
-      if (!blob.size) {
-        updateState('idle')
         return
       }
-      const ctrl = new AbortController()
-      sttAbortRef.current = ctrl
-      try {
-        const res = await transcribeAudio(blob, voiceLangRef.current, ctrl.signal)
-        if (sttAbortRef.current !== ctrl) return
-        sttAbortRef.current = null
-        const text = (res?.text || '').trim()
-        if (isNoiseOrFillerTranscript(text)) {
-          updateState('idle')
-          return
-        }
-        consecutiveSttErrsRef.current = 0
-        updateState('thinking')
-        onUtteranceRef.current?.(text)
-      } catch (err) {
-        if (ctrl.signal.aborted) return
-        sttAbortRef.current = null
-        setVoiceErrorCode(err?.status === 429 ? 'rate_limit' : 'stt_failed')
-        updateState('error')
+      if (action === 'stop_and_transcribe') {
+        stopAndTranscribe({ fromManualStop: false, utteranceMs })
       }
-    }
-    activeRec.stop()
-  }, [clearTimers, updateState])
+    }, VAD_CONFIG.RMS_INTERVAL_MS)
+  }, [clearTimers, ensureMicStream, pauseListening, stopAndTranscribe, stopAudio, stopStream, updateState])
+
+  const finishPushToTalk = useCallback(() => {
+    stopAndTranscribe({ fromManualStop: true })
+  }, [stopAndTranscribe])
 
   const pauseAudio = useCallback(() => {
     if (usingBrowserTtsRef.current && typeof window !== 'undefined' && 'speechSynthesis' in window) {
@@ -651,7 +709,7 @@ export default function useLiveVoice({
       return
     }
     if (st === 'listening' || st === 'hearing') {
-      if (!continuousRef.current) {
+      if (!continuousRef.current || st === 'hearing' || vadStateRef.current?.hadSpeechSignal) {
         finishPushToTalk()
       } else {
         pauseListening('')

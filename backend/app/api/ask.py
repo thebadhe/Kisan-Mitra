@@ -12,10 +12,12 @@ from starlette.concurrency import run_in_threadpool
 
 from ..auth.accounts import require_user
 from ..auth.models import Profile
+from ..llm.advisor import is_official_domain
 from ..llm.normalize import build_speech, clean_answer_fields, clean_for_speech
 from ..llm.providers import LLMProviderError
 from ..llm.schemas import Answer, AnswerMode, AnswerOut, Language, Source, SpeechSegment, VisionObservation
 from ..llm.vision import analyze_photo, detect_image_type
+from ..schemes import offline_scheme_summary, resolve_scheme_card
 from ..tools.finale_tools import tool_schemas
 from ..tools.msp_reference import build_mandi_insight, resolve_crop_key
 from .models import ChatRequest
@@ -50,6 +52,7 @@ def _build_answer_out(
     observation: VisionObservation | None = None,
     image_url: str | None = None,
     mandi_insight: dict | None = None,
+    scheme_card: dict | None = None,
 ) -> AnswerOut:
     cleaned = clean_answer_fields(ans)
     speech_dicts = build_speech(cleaned)
@@ -65,6 +68,7 @@ def _build_answer_out(
         observation=observation,
         image_url=image_url,
         mandi_insight=mandi_insight,
+        scheme_card=scheme_card,
         conversation_id=conv_id,
         message_id=msg_id,
     )
@@ -209,6 +213,31 @@ def _offline_feed_answer(
                 srcs,
                 insight,
             )
+
+    # 3. Offline curated Government Scheme & Form-Filling lookup
+    scheme_hit = offline_scheme_summary(question, lang, prof)
+    if scheme_hit:
+        domain, official = is_official_domain(scheme_hit["url"])
+        src = Source(
+            ref="S1",
+            title=scheme_hit["title"],
+            url=scheme_hit["url"],
+            domain=domain,
+            date=scheme_hit["date"],
+            official=official,
+        )
+        ans = clean_answer_fields(
+            Answer(
+                kind="advice",
+                headline=scheme_hit["headline"],
+                explanation=scheme_hit["explanation"],
+                steps=scheme_hit["steps"],
+                context_note=scheme_hit["context_note"],
+                language=lang,
+            )
+        )
+        return ans, [src], None
+
     return None
 
 
@@ -360,7 +389,7 @@ async def _run_with_fallback(
 ) -> tuple[Answer, list[Source], list[str], list[str], VisionObservation | None, dict | None]:
     if not advisor or not tools:
         ans, srcs, errs, used, offline_insight = await _offline_answer(request, user["id"], conv_id, question, voice_lang, profile=profile)
-        return ans, srcs, errs, used, None, offline_insight
+        return ans, srcs, errs, used, None, offline_insight, resolve_scheme_card(question, None, ans.language, user, profile)
 
     obs_model: VisionObservation | None = None
     observation = None
@@ -387,7 +416,7 @@ async def _run_with_fallback(
         if not has_real_plant_signal:
             if obs_model is not None and obs_model.photo_quality_issues:
                 obs_model = obs_model.model_copy(update={"visible_symptoms": []})
-            return _build_unusable_photo_answer(obs_model, voice_lang), [], [], ["analyze_photo"], obs_model, None
+            return _build_unusable_photo_answer(obs_model, voice_lang), [], [], ["analyze_photo"], obs_model, None, None
         observation = obs_model.model_dump()
 
     meta: dict = {}
@@ -408,12 +437,13 @@ async def _run_with_fallback(
         if obs_model is not None and "analyze_photo" not in used:
             used = ["analyze_photo", *used]
         request.app.state.llm_failures = 0
-        return ans, sources, tool_errors, used, obs_model, meta.get("mandi_insight")
+        scheme_card = resolve_scheme_card(question, meta.get("scheme_id"), ans.language, user, profile)
+        return ans, sources, tool_errors, used, obs_model, meta.get("mandi_insight"), scheme_card
     except (LLMProviderError, TimeoutError, httpx.HTTPError) as exc:
         logger.warning("Advisor failed (%s: %s); falling back to offline engine", type(exc).__name__, exc)
         request.app.state.llm_failures = getattr(request.app.state, "llm_failures", 0) + 1
         ans, srcs, errs, used, offline_insight = await _offline_answer(request, user["id"], conv_id, question, voice_lang, profile=profile)
-        return ans, srcs, errs, used, obs_model, offline_insight
+        return ans, srcs, errs, used, obs_model, offline_insight, resolve_scheme_card(question, None, ans.language, user, profile)
 
 
 @router.post("/ask", response_model=AnswerOut)
@@ -433,14 +463,14 @@ async def ask(
     conv_id = await run_in_threadpool(store.ensure_conversation, user["id"], conversation_id, question)
     history = await run_in_threadpool(store.recent_history, conv_id, 6)
 
-    ans, sources, tool_errors, used, obs_model, mandi_insight = await _run_with_fallback(
+    ans, sources, tool_errors, used, obs_model, mandi_insight, scheme_card = await _run_with_fallback(
         request, user, conv_id, question, voice_lang, mode, profile, history, raw_image, image_mime, advisor, tools,
     )
 
     await run_in_threadpool(store.add_message, conv_id, "user", question, voice_lang, image_path)
     out = _build_answer_out(
         ans, sources, tool_errors, used, mode, conv_id, 0,
-        observation=obs_model, image_url=image_url, mandi_insight=mandi_insight,
+        observation=obs_model, image_url=image_url, mandi_insight=mandi_insight, scheme_card=scheme_card,
     )
     msg_id = await run_in_threadpool(
         store.add_message, conv_id, "assistant", _plain_history_text(ans), ans.language, None, out.model_dump_json()
@@ -477,14 +507,14 @@ async def ask_stream(
 
     async def worker():
         try:
-            ans, sources, tool_errors, used, obs_model, mandi_insight = await _run_with_fallback(
+            ans, sources, tool_errors, used, obs_model, mandi_insight, scheme_card = await _run_with_fallback(
                 request, user, conv_id, question, voice_lang, mode, profile, history,
                 raw_image, image_mime, advisor, tools, on_tool=on_tool,
             )
             await run_in_threadpool(store.add_message, conv_id, "user", question, voice_lang, image_path)
             out = _build_answer_out(
                 ans, sources, tool_errors, used, mode, conv_id, 0,
-                observation=obs_model, image_url=image_url, mandi_insight=mandi_insight,
+                observation=obs_model, image_url=image_url, mandi_insight=mandi_insight, scheme_card=scheme_card,
             )
             msg_id = await run_in_threadpool(
                 store.add_message, conv_id, "assistant", _plain_history_text(ans), ans.language, None, out.model_dump_json()

@@ -106,6 +106,7 @@ class AnswerOut(BaseModel):
     observation: VisionObservation | None = None
     image_url: str | None = None
     mandi_insight: dict | None = None
+    scheme_card: dict | None = None
     conversation_id: int
     message_id: int
 

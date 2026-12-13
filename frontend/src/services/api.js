@@ -162,6 +162,10 @@ export function getDashboard(signal) {
   return api('/api/dashboard', { signal })
 }
 
+export function getSchemes(lang, signal) {
+  return api(`/api/schemes?lang=${encodeURIComponent(lang || 'en')}`, { signal })
+}
+
 export function listConversations(signal) {
   return api('/api/conversations', { signal })
 }

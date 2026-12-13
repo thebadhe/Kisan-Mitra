@@ -91,6 +91,21 @@ def register_tool_output(
         )
     elif name == "get_weather" and isinstance(data, dict):
         data["ref"] = add_source("Open-Meteo", url="https://open-meteo.com", date=as_of)
+    elif name == "get_scheme_info" and isinstance(data, dict):
+        if isinstance(data.get("schemes"), list):
+            for item in data["schemes"][:3]:
+                if isinstance(item, dict) and item.get("official_url"):
+                    item["ref"] = add_source(
+                        f"{item.get('scheme') or 'Government scheme'} - official portal",
+                        url=item.get("official_url"),
+                        date=as_of,
+                    )
+        else:
+            data["ref"] = add_source(
+                f"{data.get('scheme') or 'Government scheme'} - official portal",
+                url=data.get("official_url") or None,
+                date=as_of,
+            )
     elif name == "get_mandi_prices" and isinstance(data, list):
         first = data[0] if isinstance(data[0], dict) else {}
         if first.get("url"):
@@ -366,6 +381,14 @@ class Advisor:
                                     if m_parsed.get("mandi_insight") and "mandi_insight" not in out_meta:
                                         out_meta["mandi_insight"] = m_parsed["mandi_insight"]
                                 except ValueError:
+                                    pass
+                            elif name == "get_scheme_info" and out_meta is not None:
+                                try:
+                                    s_parsed = json.loads(tagged_out)
+                                    sid = (s_parsed.get("data") or {}).get("id")
+                                    if sid and sid != "all" and "scheme_id" not in out_meta:
+                                        out_meta["scheme_id"] = sid
+                                except (ValueError, AttributeError):
                                     pass
                             messages.append({"role": "tool", "tool_call_id": call.id, "content": tagged_out})
                     if msg and msg.tool_calls:

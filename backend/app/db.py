@@ -141,7 +141,7 @@ class AccountStore:
             return None
         with self.connect() as db:
             return db.execute(
-                "SELECT farmers.id, name, profile, history_generation, is_guest FROM logins JOIN farmers ON farmer = farmers.id "
+                "SELECT farmers.id, name, mobile, profile, history_generation, is_guest FROM logins JOIN farmers ON farmer = farmers.id "
                 "WHERE token_hash = ? AND expires_at > ?", (token_hash(token), int(time())),
             ).fetchone()
 

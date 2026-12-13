@@ -26,6 +26,7 @@ import {
 } from 'lucide-react'
 import { ScreenLanguageSwitch } from './BrandHeader.jsx'
 import WeatherSummaryCard from './WeatherSummaryCard.jsx'
+import SchemesCard from './SchemesCard.jsx'
 import { LIVE_VOICE_COPY, PHOTO_DEFAULT_QUESTION, formatLocalDate, mapApiError } from '../locales/liveVoice.js'
 import { resizePlantPhoto } from '../utils/imageResize.js'
 
@@ -93,11 +94,9 @@ const COPY = {
     topicsSub: 'प्रश्न विचारण्यासाठी विषय निवडा.',
     topics: [
       { title: 'पीक रोग', sub: 'लक्षणे व उपाय', prompt: 'पिकावरील रोग व किडीबद्दल उपाय सांगा.', Icon: Leaf },
-      { title: 'हवामान', sub: 'पाऊस व तापमान', prompt: 'पुढील ३ दिवसांचा पावसाचा अंदाज काय आहे?', Icon: CloudSun },
       { title: 'बाजारभाव', sub: 'आजचे मंडी दर', prompt: 'आजचे प्रमुख पिकांचे मंडी भाव सांगा.', Icon: TrendingUp },
       { title: 'सिंचन', sub: 'पाणी व्यवस्थापन', prompt: 'ठिबक सिंचनाने पाणी देण्याची योग्य वेळ कोणती?', Icon: Droplets },
       { title: 'खत', sub: 'मात्रा व वेळ', prompt: 'रब्बी पिकांसाठी सेंद्रिय आणि रासायनिक खत व्यवस्थापन सांगा.', Icon: FlaskConical },
-      { title: 'शेती पद्धती', sub: 'आधुनिक तंत्रज्ञान', prompt: 'बहुपीक शेती पद्धतीचे फायदे सांगा.', Icon: Tractor },
     ],
     historyTitle: 'मागील संवाद',
     historyEmpty: 'अजून कोणताही संवाद नाही. वर प्रश्न विचारा!',
@@ -155,11 +154,9 @@ const COPY = {
     topicsSub: 'सवाल पूछने के लिए विषय चुनें।',
     topics: [
       { title: 'फसल रोग', sub: 'लक्षण और उपाय', prompt: 'फसल के रोग और कीट का उपाय बताएं।', Icon: Leaf },
-      { title: 'मौसम', sub: 'बारिश और तापमान', prompt: 'अगले 3 दिनों का बारिश का अनुमान क्या है?', Icon: CloudSun },
       { title: 'मंडी भाव', sub: 'आज के ताजा भाव', prompt: 'आज के प्रमुख फसलों के मंडी भाव बताएं।', Icon: TrendingUp },
       { title: 'सिंचाई', sub: 'पानी प्रबंधन', prompt: 'ड्रिप सिंचाई से पानी देने का सही समय क्या है?', Icon: Droplets },
       { title: 'खाद', sub: 'मात्रा और समय', prompt: 'रबी फसलों के लिए जैविक और रासायनिक खाद प्रबंधन बताएं।', Icon: FlaskConical },
-      { title: 'खेती तकनीक', sub: 'आधुनिक तरीके', prompt: 'मिश्रित खेती के फायदे बताएं।', Icon: Tractor },
     ],
     historyTitle: 'पिछली बातचीत',
     historyEmpty: 'अभी कोई बातचीत नहीं है। ऊपर सवाल पूछें!',
@@ -217,11 +214,9 @@ const COPY = {
     topicsSub: 'Pick a topic to start asking.',
     topics: [
       { title: 'Crop Disease', sub: 'Symptoms & care', prompt: 'Tell me how to treat crop pests and leaf spots.', Icon: Leaf },
-      { title: 'Weather', sub: 'Rain & temp', prompt: 'What is the rainfall forecast for the next 3 days?', Icon: CloudSun },
       { title: 'Market Prices', sub: 'Today’s mandi rates', prompt: 'Tell me today’s mandi prices for major crops in my area.', Icon: TrendingUp },
       { title: 'Irrigation', sub: 'Water schedule', prompt: 'What is the best time for drip irrigation?', Icon: Droplets },
       { title: 'Fertilizer', sub: 'Dose & timing', prompt: 'Tell me organic and balanced fertilizer practices for winter crops.', Icon: FlaskConical },
-      { title: 'Farming Methods', sub: 'Modern practices', prompt: 'What are the benefits of intercropping?', Icon: Tractor },
     ],
     historyTitle: 'Recent Chats',
     historyEmpty: 'No chats yet. Ask a question above!',
@@ -252,6 +247,10 @@ export default function HomeScreen({
   onCancelVoice,
   onPlayWelcome,
   isWelcomePlaying = false,
+  onSpeakSegments,
+  onStopAudio,
+  activeSpeechKey = null,
+  activeMessageId = null,
   pendingPhoto = null,
   onPhotoSelect,
   onPhotoClear,
@@ -351,7 +350,7 @@ export default function HomeScreen({
   const displayName = user?.is_guest ? t.guest : user?.name || t.guest
 
   return (
-    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
+    <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface overflow-x-clip">
       <header className="w-full bg-light-surface-container-lowest border-b border-light-outline-variant/40 sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-3 sm:px-gutter-md md:px-page-margin py-2 sm:py-3 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -408,8 +407,8 @@ export default function HomeScreen({
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-gutter-md md:px-page-margin py-3 sm:py-gutter-lg">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-gutter-lg items-start">
-          {/* Left 7 Columns */}
-          <section className="lg:col-span-7 flex flex-col gap-4 sm:gap-gutter-lg">
+          {/* Left 7 Columns — sticky on desktop so scrolling right-side schemes/chats never leaves a blank void */}
+          <section className="lg:col-span-7 flex flex-col gap-4 sm:gap-gutter-lg lg:sticky lg:top-[min(84px,calc(100vh-900px))]">
             {/* Warm Welcome Card — compact single row on mobile so Mic CTA sits 100% above the fold */}
             <article className="bg-light-surface-container-lowest rounded-xl shadow-sm border border-light-outline-variant/30 overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
               <div className="md:col-span-7 p-4 sm:p-gutter-lg flex flex-col justify-between gap-3 sm:gap-gutter-md">
@@ -478,7 +477,7 @@ export default function HomeScreen({
                       name="voice_language"
                       value={voiceLang}
                       onChange={e => onVoiceLangChange(e.target.value)}
-                      className="min-h-10 pl-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-label-sm text-light-on-surface"
+                      className="min-h-10 max-w-[155px] sm:max-w-none pl-2.5 sm:pl-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-label-sm text-light-on-surface truncate"
                     >
                       {VOICE_LANGS.map(v => (
                         <option key={v.code} value={v.code}>
@@ -759,6 +758,18 @@ export default function HomeScreen({
               loading={dashboardLoading}
               onOpenProfile={onOpenProfile}
               onToggleReminder={onToggleReminder}
+            />
+
+            {/* Government Schemes for You */}
+            <SchemesCard
+              lang={lang}
+              profileKey={`${user?.profile?.state || ''}|${user?.profile?.irrigation_type || ''}|${user?.profile?.crops || ''}|${user?.profile?.land_acres ?? ''}`}
+              onAsk={onAsk}
+              onSpeakSegments={onSpeakSegments}
+              onStopAudio={onStopAudio}
+              activeSpeechKey={activeSpeechKey}
+              activeMessageId={activeMessageId}
+              voiceState={voiceState}
             />
 
             {/* Farming Topics */}

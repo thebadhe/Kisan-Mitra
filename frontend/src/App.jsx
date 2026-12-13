@@ -301,7 +301,7 @@ export default function App() {
     })
   }
 
-  async function runAsk({ text, displayText, image, detail = false, source = 'prompt' }) {
+  async function runAsk({ text, displayText, image, detail = false, source = 'prompt', forceSpeak = false }) {
     askAbortRef.current?.abort()
     voice.stopAudio()
     const ctrl = new AbortController()
@@ -336,7 +336,7 @@ export default function App() {
     setStreamingTool(image ? 'analyze_photo' : 'writing')
     voice.setVoiceState('thinking')
 
-    const autoRead = user?.profile?.auto_read !== false
+    const autoRead = forceSpeak || user?.profile?.auto_read !== false
     const onAnswerReady = data => {
       if (data.conversation_id) setConversationId(data.conversation_id)
       setMessages(prev => {
@@ -588,6 +588,7 @@ export default function App() {
         onSelectConversation={loadConversationObject}
         onOpenProfile={() => navigateScreen('profile')}
         onPlayAnswer={playAnswer}
+        onSpeakSegments={voice.speakSegments}
         onPauseAudio={voice.pauseAudio}
         onStopAudio={voice.stopAudio}
         activeSpeechKey={voice.activeSpeechKey}
@@ -635,6 +636,10 @@ export default function App() {
       onCancelVoice={() => voice.resetToIdle({ deactivateSession: true })}
       onPlayWelcome={handleToggleWelcome}
       isWelcomePlaying={voice.isWelcomePlaying}
+      onSpeakSegments={voice.speakSegments}
+      onStopAudio={voice.stopAudio}
+      activeSpeechKey={voice.activeSpeechKey}
+      activeMessageId={voice.activeMessageId}
       pendingPhoto={pendingPhoto}
       onPhotoSelect={setPendingPhotoFile}
       onPhotoClear={clearPendingPhoto}

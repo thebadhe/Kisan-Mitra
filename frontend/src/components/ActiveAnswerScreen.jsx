@@ -32,6 +32,7 @@ import { ScreenLanguageSwitch } from './BrandHeader.jsx'
 import { VOICE_LANGS } from './HomeScreen.jsx'
 import CropDoctorCard, { buildAdvisoryShareText } from './CropDoctorCard.jsx'
 import MandiMspCard from './MandiMspCard.jsx'
+import { FormHelper, SchemeActionBanner } from './SchemesCard.jsx'
 import WeatherSummaryCard from './WeatherSummaryCard.jsx'
 import {
   LIVE_VOICE_COPY,
@@ -245,6 +246,7 @@ function AdviceCard({
   onStopAudio,
   onFollowUp,
   onTellMeMore,
+  onOpenSchemeForm,
 }) {
   const answer = normalizeAnswerForView(rawAnswer)
   const cardRef = useRef(null)
@@ -401,6 +403,15 @@ function AdviceCard({
       {/* 0b. Agmarknet Mandi vs Official MSP Comparison Card */}
       {answer.mandi_insight && (
         <MandiMspCard insight={answer.mandi_insight} lang={uiLang} />
+      )}
+
+      {/* 0c. Verified Government Scheme Action Banner (matches spoken scheme facts) */}
+      {answer.scheme_card && (
+        <SchemeActionBanner
+          scheme={answer.scheme_card}
+          lang={uiLang}
+          onOpenForm={sc => onOpenSchemeForm?.(sc, true)}
+        />
       )}
 
       {/* 1. Headline */}
@@ -591,6 +602,7 @@ export default function ActiveAnswerScreen({
   onSelectConversation,
   onOpenProfile,
   onPlayAnswer,
+  onSpeakSegments,
   onPauseAudio,
   onStopAudio,
   activeSpeechKey,
@@ -617,6 +629,8 @@ export default function ActiveAnswerScreen({
   const [localPhotoFile, setLocalPhotoFile] = useState(null)
   const [localPhotoUrl, setLocalPhotoUrl] = useState('')
   const [photoError, setPhotoError] = useState('')
+  const [activeSchemeModal, setActiveSchemeModal] = useState(null) // { scheme, autoSpeak }
+  const autoOpenedMsgIdsRef = useRef(new Set())
   const photoFile = pendingPhoto ? pendingPhoto.file : localPhotoFile
   const photoUrl = pendingPhoto ? pendingPhoto.url : localPhotoUrl
   const fileInputRef = useRef(null)
@@ -636,6 +650,17 @@ export default function ActiveAnswerScreen({
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }, [messages.length, streamingTool])
+
+  // Auto-open pre-filled FormHelper when user asks by voice/text to "open <scheme>" or "fill <scheme> form"
+  useEffect(() => {
+    const last = messages[messages.length - 1]
+    const sc = last?.role === 'assistant' ? last?.answer?.scheme_card : null
+    if (!sc?.auto_open_form) return
+    const msgKey = last?.answer?.message_id || `idx-${messages.length - 1}`
+    if (autoOpenedMsgIdsRef.current.has(msgKey)) return
+    autoOpenedMsgIdsRef.current.add(msgKey)
+    setActiveSchemeModal({ scheme: sc, autoSpeak: false })
+  }, [messages])
 
   useEffect(() => {
     return () => {
@@ -908,6 +933,9 @@ export default function ActiveAnswerScreen({
                         })
                       }
                       onTellMeMore={() => onTellMeMore(idx)}
+                      onOpenSchemeForm={(sc, shouldSpeak = true) =>
+                        setActiveSchemeModal({ scheme: sc, autoSpeak: shouldSpeak })
+                      }
                     />
                   ),
                 )}
@@ -1192,6 +1220,21 @@ export default function ActiveAnswerScreen({
           </aside>
         </div>
       </main>
+
+      {activeSchemeModal?.scheme && (
+        <FormHelper
+          scheme={activeSchemeModal.scheme}
+          lang={lang}
+          onClose={() => setActiveSchemeModal(null)}
+          onAsk={onSendFollowUp}
+          autoSpeakOnOpen={Boolean(activeSchemeModal.autoSpeak)}
+          onSpeakSegments={onSpeakSegments}
+          onStopAudio={onStopAudio}
+          activeSpeechKey={activeSpeechKey}
+          activeMessageId={activeMessageId}
+          voiceState={voiceState}
+        />
+      )}
     </div>
   )
 }

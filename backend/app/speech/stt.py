@@ -143,7 +143,10 @@ class SpeechToText:
         if lang in CONFORMER_LANGS:
             chain = ("conformer-600m", "sarvam", "whisper")
         else:
-            chain = ("whisper", "sarvam")
+            whisper_cached = (
+                self.model_cache / "hub" / f"models--Systran--faster-whisper-{self.settings.whisper}"
+            ).is_dir()
+            chain = ("whisper", "sarvam") if (whisper_cached or not self.http) else ("sarvam", "whisper")
 
         last_err = None
         for engine in chain:

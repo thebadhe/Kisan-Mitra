@@ -14,6 +14,7 @@ from ..auth.models import Profile
 from ..india_states import STATE_CAPITALS
 from ..llm.normalize import build_speech, clean_text
 from ..llm.schemas import Answer, Source
+from ..schemes import build_prefill, localized_schemes
 
 router = APIRouter(prefix="/api")
 INDIA_TZ = timezone(timedelta(hours=5, minutes=30))
@@ -143,6 +144,14 @@ def update_reminder(reminder_id: int, body: ReminderPatch, request: Request):
     if not row:
         raise HTTPException(404, detail={"code": "not_found", "message_key": "not_found", "message": "Reminder not found."})
     return row
+
+
+@router.get("/schemes")
+def list_schemes(request: Request, lang: str = "en"):
+    user = require_user(request)
+    profile = Profile.model_validate_json(user["profile"]).model_dump()
+    lang = lang if lang in ("mr", "hi", "en") else "en"
+    return localized_schemes(lang, profile, build_prefill(user, profile))
 
 
 @router.get("/dashboard")

@@ -39,10 +39,29 @@ CURRENCY_WORDS = {
 }
 
 
+PERCENT_WORDS = {
+    "mr": " टक्के",
+    "hi": " प्रतिशत",
+    "en": " percent",
+    "kn": " ಶೇಕಡಾ",
+    "ta": " சதவீதம்",
+    "te": " శాతం",
+    "ml": " ശതമാനം",
+}
+RS_PREFIX_RE = re.compile(r"\bRs\.?\s*(?=\d)", flags=re.IGNORECASE)
+PCT_RE = re.compile(r"(?<=\d)\s*%")
+
+
 def replace_symbols_for_lang(text: str, language: str = "en") -> str:
     if "₹" in text:
         word = CURRENCY_WORDS.get(language, " rupees ")
         text = text.replace("₹", word)
+    if "Rs" in text or "rs" in text:
+        cword = CURRENCY_WORDS.get(language, " rupees ").strip()
+        text = RS_PREFIX_RE.sub(f"{cword} ", text)
+    if "%" in text:
+        pword = PERCENT_WORDS.get(language, " percent")
+        text = PCT_RE.sub(pword, text)
     return SPACE_RE.sub(" ", text).strip()
 
 

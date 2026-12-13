@@ -21,6 +21,7 @@ from .models import LocateArgs, WeatherArgs
 from .public_http import PublicHTTP, public_ip
 from .registry import ToolFailure
 from .weather import WEATHER_SOURCE, forecast
+from ..schemes import scheme_tool_payload
 
 logger = logging.getLogger(__name__)
 INDIA_TZ = timezone(timedelta(hours=5, minutes=30))
@@ -72,6 +73,14 @@ class ReminderArgs(BaseModel):
     due_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
 
 
+class SchemeInfoArgs(BaseModel):
+    scheme: str = Field(
+        min_length=2,
+        max_length=80,
+        description="Scheme name in English, e.g. 'PM-KISAN', 'PMFBY crop insurance', 'drip subsidy PMKSY', 'PM-KUSUM solar pump', 'Kisan Credit Card', 'Soil Health Card', or 'all' when the farmer asks generally which government schemes are available for them.",
+    )
+
+
 TOOL_SPECS = [
     (
         "web_search",
@@ -101,6 +110,12 @@ TOOL_SPECS = [
         "reminder",
         "Save a farming reminder for a future date (YYYY-MM-DD).",
         ReminderArgs,
+        0,
+    ),
+    (
+        "get_scheme_info",
+        "Get verified details of government farmer schemes (benefit, eligibility, documents, how to apply, and every form field with how to fill it). ALWAYS use this first for PM-KISAN, PMFBY, PMKSY drip/sprinkler subsidy, PM-KUSUM, Kisan Credit Card, Soil Health Card, 'open <scheme>', form-filling help, or pass scheme='all' when the farmer asks what government schemes exist for them.",
+        SchemeInfoArgs,
         0,
     ),
 ]
@@ -175,6 +190,11 @@ class FinaleTools:
 
         if name == "get_weather":
             return await self._run_weather_cached(args, profile=profile, ttl=ttl, t0=t0, bypass_feed=bypass_feed)
+        if name == "get_scheme_info":
+            payload = scheme_tool_payload(args.scheme, profile)
+            if not payload:
+                return _wrap(None, "Kisan Mitra scheme registry", error=f"Scheme not in verified list: {args.scheme}")
+            return _wrap(payload, payload["official_url"], as_of_date=payload["verified_as_of"])
         if name == "get_mandi_prices" and not (args.state or "").strip():
             args = args.model_copy(update={"state": (profile or {}).get("state") or None})
 

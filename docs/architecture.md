@@ -1,51 +1,26 @@
 # Architecture
 
+> Full diagrams (all 8 verified Mermaid charts + end-to-end walkthroughs) live in [docs/finale/02-architecture-and-flow.md](finale/02-architecture-and-flow.md).
+
 ```mermaid
 flowchart LR
-    a[Farmer] --> b[React on port 3000]
-    b -->|Default mode| c[Browser speech recognition]
-    b -->|Local AI mode| d[MediaRecorder]
-    d -->|Short audio upload| e[Indic Conformer for Marathi and Hindi, Whisper for English]
-    c --> f[Transcript confirmation]
-    e --> f
-    b -->|Typed question| g[FastAPI chat]
-    f --> g
-    g --> h[Safety and session context]
-    h -->|Default| i[Keyword knowledge lookup]
-    h -->|Local AI and sufficient retrieval| j[MiniLM cosine search and Qwen passage selection]
-    h -->|Live-scoped query| m[Validated backend tool registry]
-    m --> n[Guarded HTTPX and bounded cache]
-    n --> k
-    i --> k[Localized reply]
-    j --> k
-    k --> l[gTTS with browser-voice fallback]
+    U[Farmer Browser / PWA] -->|Audio blob| STT["POST /api/stt: Conformer 600M -> Sarvam -> Whisper"]
+    U -->|Resized photo + text| ASK["POST /api/ask or /api/ask/stream"]
+    ASK -->|Image| VIS["analyze_photo (qwen3.8-27b / Gemini) -> VisionObservation JSON"]
+    VIS -->|Real plant only| ADV["Advisor.run (gpt-oss-120b -> Gemini fallback)"]
+    VIS -->|Non-plant / unclear| REJ["NON_PLANT_PHOTO_COPY (clarify)"]
+    ASK -->|Text only| ADV
+    ADV <-->|max 2 rounds, 10s/tool| TOOLS["FinaleTools: web_search, get_weather, get_mandi_prices, reminder"]
+    TOOLS <--> CACHE["live_feed.json & SQLite tool_cache"]
+    ADV -->|Failure / no keys| OFF["_offline_answer: live_feed.json + ConversationEngine (11 rules)"]
+    ADV --> NORM["clean_answer_fields + build_speech"]
+    NORM --> U
+    U -->|SpeechSegment text| TTS["POST /api/tts: disk cache -> Sarvam -> gTTS -> browser voice"]
 ```
 
-## Components
+## Key Architectural Decisions
 
-- Nginx serves the frontend and API on the same origin. Vite proxies the API in development. Both modes use gTTS with a browser-voice fallback. The client requests audio only during playback. Starting a recording cancels pending playback and stops audio.
-- `ConversationEngine` uses Unicode-normalized keyword matching, crop aliases, known symptoms and pending clarification. Its in-memory store caps sessions and history. `KnowledgeRetriever` allows another implementation of the rule lookup.
-- `app/main.py` manages startup and mounts the routers in `app/api`. The API package contains public request and response models and the account, chat, speech and health endpoints.
-- `app/auth` holds credential validation, hashing and cookie sessions. `app/db.py` opens SQLite and initializes its existing tables from `app/migrations/001_accounts.sql`.
-- `app/offline` holds the keyword matcher, knowledge reader and bundled passages. `app/ai` coordinates CPU inference, embeddings and retrieval. `app/config.py` holds the local model settings and pins.
-- `app/speech` holds audio decoding, Indic Conformer, Faster Whisper and gTTS. Models initialize on first use. The process keeps one Indic decoder resident at a time. Whisper and MiniLM stay resident after use.
-- `app/llm` contains the local Qwen generator and optional online advisor, its prompt and output schemas. Qwen runs in a loopback-only llama.cpp subprocess and stays warm until shutdown or a generation timeout.
-- `app/tools` holds the router, registry, shared schemas and HTTP transport. It has separate modules for geocoding, weather, market prices, web search, government schemes and local knowledge search.
-- `app/scripts` contains the model preparation and evaluation commands. Both commands also accept their original `app.ai` module paths.
-- A single slot covers uploads and local inference. The slot stays occupied while native work is still running after an HTTP timeout. Qwen requests have their own time limit. Failed generation leaves conversation context available for retry.
-- The corpus expands each entry into one document per language. Embeddings cover brief examples and document text. Guidance is split into sentence passages. The versioned NumPy cache stores normalized vectors and document metadata and rebuilds when the corpus or model changes.
-- The generation route checks cosine relevance, honors explicit crop and topic information, and restricts passages to the appropriate entry when the rule engine identifies one. Qwen receives short local passages and generates evidence indexes. The application validates the indexes before rendering guidance.
-- The live router handles weather, market prices and scheme queries deterministically. It remembers a confirmed place for the session and refuses to resolve an ambiguous name without a selection. Unanswered agriculture questions can reach official search. In AI mode, a warmed Qwen process may propose one structured request for an approved search or local lookup. The backend validates the entire request and uses deterministic routing if the proposal is unsuitable. Weather and market figures are rendered directly from validated fields.
-- The tools declare input and output schemas, timeouts and data sources. The registry caps concurrent requests, coalesces identical work and discards expired entries. Weather uses at most one geocoding call and one forecast call. Agricultural search checks up to three official pages. The reference lookup reads a short encyclopedia excerpt in the selected language for eligible general questions. Its text is displayed with attribution and stays outside the model prompt.
-- Local AI uses the same Qwen checkpoint for short general replies and labels them separately from selected agricultural passages. Requests for unsupported live facts receive a verification message. Field decisions continue through the agricultural evidence and clarification paths.
-- HTTPX uses HTTPS and DNS-pinned public addresses with TLS hostname validation. The backend validates each redirect against the source allowlist, limits response sizes and keeps the market key on the fixed API endpoint. DDGS builds and parses the DuckDuckGo request through the same guarded transport. Page text is used for verification. It never enters a Qwen prompt, and webpage instructions cannot initiate requests or alter tools.
-
-## Public model and knowledge references
-
-- Faster Whisper Base model conversion, MIT. [Systran model card](https://huggingface.co/Systran/faster-whisper-base)
-- AI4Bharat Indic Conformer INT8 CTC models for Marathi and Hindi, distributed as community ONNX exports. [Pinned model card](https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/tree/9721eb71eea141fae0982cfcdb9dd2e3d4953c4a)
-- Paraphrase Multilingual MiniLM L12 v2 and its public ONNX release, Apache 2.0. [Sentence Transformers model card](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)
-- Official Qwen2.5-0.5B-Instruct GGUF, Apache 2.0. [Qwen Q4_K_M file](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/blob/main/qwen2.5-0.5b-instruct-q4_k_m.gguf)
-- llama.cpp CPU runtime, MIT. [Pinned runtime release](https://github.com/ggml-org/llama.cpp/releases/tag/b12774)
-- Tomato symptom reference from an agricultural extension service in the US. Local applicability of the demo advice still requires expert review. [University of Minnesota Extension](https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/tomato-leaf-spot-diseases)
-- Official soil-testing, forecast and mandi references. [Soil Health Card FAQ](https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf) · [IMD district forecasts](https://mausam.imd.gov.in/responsive/agromet_adv_ser_district_level_wx_forecast.php) · [AGMARKNET daily mandi data](https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi)
+- **Isolated Vision Boundary:** `analyze_photo` outputs only structured `VisionObservation` JSON `[code: backend/app/llm/vision.py:23-32]`; non-plant images are stopped at `has_real_plant_signal` `[code: backend/app/api/ask.py:382-391]`, and `gpt-oss-120b` writes every final reply under one unified safety prompt `[code: backend/app/llm/advisor.py:299-410]` `[code: backend/app/llm/prompts.py:15-45]`.
+- **Screen-Audio Synchronization:** `clean_answer_fields` and `build_speech` strip URLs/markdown/emojis, convert `₹` to spoken words, and construct ordered `SpeechSegment` keys (`headline`, `explanation`, `step-0..N`, `context`, `question`) highlighted by `ActiveAnswerScreen.jsx` `[code: backend/app/llm/normalize.py:19-83]` `[code: frontend/src/components/ActiveAnswerScreen.jsx:408-475]`.
+- **Resilient Tooling & Security:** `read_page` and `PublicHTTP` enforce DNS `public_ip` checks to block SSRF `[code: backend/app/tools/public_http.py:38-85]` `[test: test_ssrf_read_page_blocks_private_and_local]`; `register_tool_output` / `resolve_sources` prevent invented citations `[code: backend/app/llm/advisor.py:36-129]` `[test: test_b_sources_registry_and_official]`; `msp_reference.py` pins official PIB CCEA MSPs for 15 crops `[code: backend/app/tools/msp_reference.py:4-139]`.
+- **SQLite WAL Persistence:** `AccountStore` manages 8 tables across `001_accounts.sql` and `002_finale.sql` (accounts, sessions, login lockouts, conversations, messages, reminders, tool cache, and legacy `turns`) `[code: backend/app/db.py:18-78]` `[code: backend/app/migrations/001_accounts.sql]` `[code: backend/app/migrations/002_finale.sql]`.

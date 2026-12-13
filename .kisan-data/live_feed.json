@@ -1,39 +1,39 @@
 {
   "version": 1,
-  "hourly_synced_at": "2026-12-11T15:22:50+05:30",
-  "hourly_epoch": 1796982770,
-  "daily_synced_at": "2026-12-11T12:51:09+05:30",
-  "daily_epoch": 1796973669,
+  "hourly_synced_at": "2026-12-13T12:01:29+05:30",
+  "hourly_epoch": 1797143489,
+  "daily_synced_at": "2026-12-12T17:48:20+05:30",
+  "daily_epoch": 1797077900,
   "weather": {
     "ludhiana": {
       "place": "Ludhiana",
-      "fetched_at": 1796982619,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143318,
+      "as_of_date": "2026-12-13",
       "data": {
         "place": "Ludhiana, Punjab",
         "current": {
-          "time": "2026-12-11T15:15:00",
-          "temperature_2m": 18.8,
-          "relative_humidity_2m": 79.0,
-          "precipitation": 0.15
+          "time": "2026-12-13T11:45:00",
+          "temperature_2m": 15.6,
+          "relative_humidity_2m": 78.0,
+          "precipitation": 0.0
         },
         "days": [
           {
-            "date": "2026-12-11",
-            "maximum": 19.8,
-            "minimum": 13.8,
-            "rain_probability": 86.0
-          },
-          {
-            "date": "2026-12-12",
-            "maximum": 18.5,
-            "minimum": 12.0,
-            "rain_probability": 12.0
-          },
-          {
             "date": "2026-12-13",
-            "maximum": 18.6,
+            "maximum": 18.0,
             "minimum": 9.8,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-14",
+            "maximum": 18.1,
+            "minimum": 8.3,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-15",
+            "maximum": 18.0,
+            "minimum": 7.4,
             "rain_probability": 0.0
           }
         ]
@@ -41,33 +41,33 @@
     },
     "pune, maharashtra": {
       "place": "Pune, Maharashtra",
-      "fetched_at": 1796982621,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143322,
+      "as_of_date": "2026-12-13",
       "data": {
         "place": "Pune, Maharashtra",
         "current": {
-          "time": "2026-12-11T15:15:00",
-          "temperature_2m": 32.6,
-          "relative_humidity_2m": 21.0,
+          "time": "2026-12-13T11:45:00",
+          "temperature_2m": 29.8,
+          "relative_humidity_2m": 30.0,
           "precipitation": 0.0
         },
         "days": [
           {
-            "date": "2026-12-11",
-            "maximum": 32.5,
-            "minimum": 18.3,
-            "rain_probability": 0.0
-          },
-          {
-            "date": "2026-12-12",
-            "maximum": 33.1,
-            "minimum": 18.3,
-            "rain_probability": 0.0
-          },
-          {
             "date": "2026-12-13",
-            "maximum": 32.8,
-            "minimum": 18.2,
+            "maximum": 32.4,
+            "minimum": 18.1,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-14",
+            "maximum": 31.2,
+            "minimum": 16.6,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-15",
+            "maximum": 31.5,
+            "minimum": 17.5,
             "rain_probability": 0.0
           }
         ]
@@ -75,33 +75,33 @@
     },
     "nashik, maharashtra": {
       "place": "Nashik, Maharashtra",
-      "fetched_at": 1796982623,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143323,
+      "as_of_date": "2026-12-13",
       "data": {
         "place": "Nashik, Maharashtra",
         "current": {
-          "time": "2026-12-11T15:15:00",
-          "temperature_2m": 32.0,
-          "relative_humidity_2m": 29.0,
+          "time": "2026-12-13T11:45:00",
+          "temperature_2m": 27.1,
+          "relative_humidity_2m": 39.0,
           "precipitation": 0.0
         },
         "days": [
           {
-            "date": "2026-12-11",
-            "maximum": 32.0,
-            "minimum": 18.0,
-            "rain_probability": 0.0
-          },
-          {
-            "date": "2026-12-12",
-            "maximum": 32.0,
-            "minimum": 17.1,
-            "rain_probability": 0.0
-          },
-          {
             "date": "2026-12-13",
-            "maximum": 29.5,
-            "minimum": 17.2,
+            "maximum": 29.0,
+            "minimum": 16.9,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-14",
+            "maximum": 28.0,
+            "minimum": 15.2,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-15",
+            "maximum": 29.0,
+            "minimum": 15.5,
             "rain_probability": 0.0
           }
         ]
@@ -109,33 +109,33 @@
     },
     "nagpur, maharashtra": {
       "place": "Nagpur, Maharashtra",
-      "fetched_at": 1796982624,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143326,
+      "as_of_date": "2026-12-13",
       "data": {
         "place": "Nagpur, Maharashtra",
         "current": {
-          "time": "2026-12-11T15:15:00",
-          "temperature_2m": 31.7,
-          "relative_humidity_2m": 35.0,
+          "time": "2026-12-13T11:45:00",
+          "temperature_2m": 28.0,
+          "relative_humidity_2m": 44.0,
           "precipitation": 0.0
         },
         "days": [
           {
-            "date": "2026-12-11",
-            "maximum": 31.8,
-            "minimum": 21.2,
-            "rain_probability": 0.0
-          },
-          {
-            "date": "2026-12-12",
-            "maximum": 31.6,
-            "minimum": 21.4,
-            "rain_probability": 0.0
-          },
-          {
             "date": "2026-12-13",
-            "maximum": 30.9,
+            "maximum": 30.1,
             "minimum": 21.3,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-14",
+            "maximum": 27.7,
+            "minimum": 18.7,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-15",
+            "maximum": 27.2,
+            "minimum": 16.5,
             "rain_probability": 0.0
           }
         ]
@@ -143,33 +143,33 @@
     },
     "ludhiana, punjab": {
       "place": "Ludhiana, Punjab",
-      "fetched_at": 1796982626,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143327,
+      "as_of_date": "2026-12-13",
       "data": {
         "place": "Ludhiana, Punjab",
         "current": {
-          "time": "2026-12-11T15:15:00",
-          "temperature_2m": 18.8,
-          "relative_humidity_2m": 79.0,
-          "precipitation": 0.15
+          "time": "2026-12-13T11:45:00",
+          "temperature_2m": 15.6,
+          "relative_humidity_2m": 78.0,
+          "precipitation": 0.0
         },
         "days": [
           {
-            "date": "2026-12-11",
-            "maximum": 19.8,
-            "minimum": 13.8,
-            "rain_probability": 86.0
-          },
-          {
-            "date": "2026-12-12",
-            "maximum": 18.5,
-            "minimum": 12.0,
-            "rain_probability": 12.0
-          },
-          {
             "date": "2026-12-13",
-            "maximum": 18.6,
+            "maximum": 18.0,
             "minimum": 9.8,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-14",
+            "maximum": 18.1,
+            "minimum": 8.3,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-15",
+            "maximum": 18.0,
+            "minimum": 7.4,
             "rain_probability": 0.0
           }
         ]
@@ -177,101 +177,101 @@
     },
     "lucknow, uttar pradesh": {
       "place": "Lucknow, Uttar Pradesh",
-      "fetched_at": 1796982628,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143329,
+      "as_of_date": "2026-12-13",
       "data": {
         "place": "Lucknow, Uttar Pradesh",
         "current": {
-          "time": "2026-12-11T15:15:00",
-          "temperature_2m": 26.2,
-          "relative_humidity_2m": 46.0,
+          "time": "2026-12-13T11:45:00",
+          "temperature_2m": 20.4,
+          "relative_humidity_2m": 58.0,
           "precipitation": 0.0
         },
         "days": [
           {
-            "date": "2026-12-11",
-            "maximum": 26.4,
-            "minimum": 14.7,
+            "date": "2026-12-13",
+            "maximum": 22.3,
+            "minimum": 13.0,
+            "rain_probability": 27.0
+          },
+          {
+            "date": "2026-12-14",
+            "maximum": 21.0,
+            "minimum": 10.7,
             "rain_probability": 0.0
           },
           {
-            "date": "2026-12-12",
-            "maximum": 21.8,
-            "minimum": 15.9,
-            "rain_probability": 37.0
-          },
-          {
-            "date": "2026-12-13",
-            "maximum": 22.7,
-            "minimum": 13.3,
-            "rain_probability": 12.0
+            "date": "2026-12-15",
+            "maximum": 21.0,
+            "minimum": 9.8,
+            "rain_probability": 0.0
           }
         ]
       }
     },
     "bhopal, madhya pradesh": {
       "place": "Bhopal, Madhya Pradesh",
-      "fetched_at": 1796982630,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143331,
+      "as_of_date": "2026-12-13",
       "data": {
         "place": "Bhopal, Madhya Pradesh",
         "current": {
-          "time": "2026-12-11T15:15:00",
-          "temperature_2m": 28.9,
-          "relative_humidity_2m": 40.0,
+          "time": "2026-12-13T11:45:00",
+          "temperature_2m": 23.1,
+          "relative_humidity_2m": 37.0,
           "precipitation": 0.0
         },
         "days": [
           {
-            "date": "2026-12-11",
-            "maximum": 29.1,
-            "minimum": 17.9,
-            "rain_probability": 0.0
-          },
-          {
-            "date": "2026-12-12",
-            "maximum": 27.1,
-            "minimum": 16.4,
-            "rain_probability": 0.0
-          },
-          {
             "date": "2026-12-13",
-            "maximum": 24.6,
-            "minimum": 15.7,
-            "rain_probability": 2.0
+            "maximum": 24.1,
+            "minimum": 15.5,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-14",
+            "maximum": 23.3,
+            "minimum": 13.0,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-15",
+            "maximum": 23.6,
+            "minimum": 12.0,
+            "rain_probability": 0.0
           }
         ]
       }
     },
     "jaipur, rajasthan": {
       "place": "Jaipur, Rajasthan",
-      "fetched_at": 1796982631,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143332,
+      "as_of_date": "2026-12-13",
       "data": {
         "place": "Jaipur, Rajasthan",
         "current": {
-          "time": "2026-12-11T15:15:00",
-          "temperature_2m": 26.9,
-          "relative_humidity_2m": 40.0,
+          "time": "2026-12-13T11:45:00",
+          "temperature_2m": 20.3,
+          "relative_humidity_2m": 45.0,
           "precipitation": 0.0
         },
         "days": [
           {
-            "date": "2026-12-11",
-            "maximum": 26.9,
-            "minimum": 16.4,
-            "rain_probability": 4.0
-          },
-          {
-            "date": "2026-12-12",
-            "maximum": 23.2,
-            "minimum": 15.0,
-            "rain_probability": 28.0
-          },
-          {
             "date": "2026-12-13",
-            "maximum": 22.0,
-            "minimum": 12.4,
+            "maximum": 21.3,
+            "minimum": 12.1,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-14",
+            "maximum": 21.0,
+            "minimum": 10.1,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-15",
+            "maximum": 21.6,
+            "minimum": 10.4,
             "rain_probability": 0.0
           }
         ]
@@ -279,67 +279,67 @@
     },
     "bengaluru, karnataka": {
       "place": "Bengaluru, Karnataka",
-      "fetched_at": 1796982633,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143334,
+      "as_of_date": "2026-12-13",
       "data": {
         "place": "Bengaluru, Karnataka",
         "current": {
-          "time": "2026-12-11T15:15:00",
-          "temperature_2m": 29.0,
-          "relative_humidity_2m": 21.0,
+          "time": "2026-12-13T11:45:00",
+          "temperature_2m": 28.3,
+          "relative_humidity_2m": 33.0,
           "precipitation": 0.0
         },
         "days": [
           {
-            "date": "2026-12-11",
-            "maximum": 29.3,
+            "date": "2026-12-13",
+            "maximum": 30.6,
             "minimum": 16.1,
             "rain_probability": 0.0
           },
           {
-            "date": "2026-12-12",
-            "maximum": 29.7,
-            "minimum": 15.9,
+            "date": "2026-12-14",
+            "maximum": 31.9,
+            "minimum": 18.2,
             "rain_probability": 0.0
           },
           {
-            "date": "2026-12-13",
-            "maximum": 30.9,
-            "minimum": 15.8,
-            "rain_probability": 0.0
+            "date": "2026-12-15",
+            "maximum": 30.6,
+            "minimum": 19.3,
+            "rain_probability": 2.0
           }
         ]
       }
     },
     "sonde sarapale, pune, maharashtra": {
       "place": "Sonde Sarapale, Pune, Maharashtra",
-      "fetched_at": 1796922027,
-      "as_of_date": "2026-12-10",
+      "fetched_at": 1797139786,
+      "as_of_date": "2026-12-13",
       "data": {
         "place": "Pune, Maharashtra",
         "current": {
-          "time": "2026-12-10T22:15:00",
-          "temperature_2m": 24.7,
-          "relative_humidity_2m": 45.0,
+          "time": "2026-12-13T10:45:00",
+          "temperature_2m": 27.6,
+          "relative_humidity_2m": 36.0,
           "precipitation": 0.0
         },
         "days": [
           {
-            "date": "2026-12-10",
-            "maximum": 33.1,
-            "minimum": 18.0,
+            "date": "2026-12-13",
+            "maximum": 32.4,
+            "minimum": 18.1,
             "rain_probability": 0.0
           },
           {
-            "date": "2026-12-11",
-            "maximum": 32.9,
-            "minimum": 18.4,
+            "date": "2026-12-14",
+            "maximum": 31.2,
+            "minimum": 16.6,
             "rain_probability": 0.0
           },
           {
-            "date": "2026-12-12",
-            "maximum": 33.3,
-            "minimum": 18.8,
+            "date": "2026-12-15",
+            "maximum": 31.5,
+            "minimum": 17.5,
             "rain_probability": 0.0
           }
         ]
@@ -400,17 +400,91 @@
           }
         ]
       }
+    },
+    "anekal, bengaluru urban, karnataka": {
+      "place": "Anekal, Bengaluru Urban, Karnataka",
+      "fetched_at": 1797141903,
+      "as_of_date": "2026-12-13",
+      "data": {
+        "place": "Anekal, Karnataka",
+        "current": {
+          "time": "2026-12-13T11:30:00",
+          "temperature_2m": 25.6,
+          "relative_humidity_2m": 51.0,
+          "precipitation": 0.0
+        },
+        "days": [
+          {
+            "date": "2026-12-13",
+            "maximum": 27.8,
+            "minimum": 15.2,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-14",
+            "maximum": 29.3,
+            "minimum": 17.6,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-15",
+            "maximum": 28.3,
+            "minimum": 19.1,
+            "rain_probability": 0.0
+          }
+        ]
+      }
+    },
+    "anekal, karnataka": {
+      "place": "Anekal, Karnataka",
+      "fetched_at": 1797144161,
+      "as_of_date": "2026-12-13",
+      "data": {
+        "place": "Anekal, Karnataka",
+        "current": {
+          "time": "2026-12-13T12:00:00",
+          "temperature_2m": 25.4,
+          "relative_humidity_2m": 56.0,
+          "precipitation": 0.0
+        },
+        "days": [
+          {
+            "date": "2026-12-13",
+            "maximum": 27.2,
+            "minimum": 15.2,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-14",
+            "maximum": 28.7,
+            "minimum": 17.6,
+            "rain_probability": 0.0
+          },
+          {
+            "date": "2026-12-15",
+            "maximum": 28.3,
+            "minimum": 19.0,
+            "rain_probability": 0.0
+          }
+        ]
+      }
     }
   },
   "mandi_prices": {
     "maharashtra:onion": {
       "state": "Maharashtra",
       "crop": "Onion",
-      "fetched_at": 1796982643,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143344,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
+        {
+          "title": "Onion Price Today in Maharashtra - Latest Market Rates & Trends",
+          "url": "https://www.commodityonline.com/mandiprices/onion/maharashtra",
+          "snippet": "The mandi rate of Onion in Maharashtra is ₹2805.07 per quintal.\n\n1 kg of Onion in Maharashtra costs ₹28.05 today.\n\nThe live wholesale Onion rate in Maharashtra mandi is ₹28.05/kg.\n\nThe retail market rate of Onion in Maharashtra is approximately ₹28.05/kg, which may vary slightly based on local supply.\n\nThe highest mandi rate of Onion in Maharashtra today is Rs 46 per kg.\n\nThe lowest mandi rate of ",
+          "date": null
+        },
         {
           "title": "Onion Price in Lasalgaon Mandi - ₹29/Kg | NaPanta®",
           "url": "https://www.napanta.com/commodity-agri-market/maharashtra/onion/lasalgaon",
@@ -428,20 +502,14 @@
           "url": "https://www.commodityonline.com/mandiprices/onion/maharashtra/lasalgaon-niphad",
           "snippet": "Next week (08 Dec'26 - 14 Dec'26)\n| Commodity | Arrival Date | Variety | State | District | Market | Min Price | Max Price | Avg price | Mobile App |\n|---|---|---|---|---|---|---|---|---|---|\n| Onion | 07/12/2026 | Unhali | Maharashtra | Nashik | Lasalgaon(Niphad) | Rs 1201 / Quintal | Rs 2651 / Quintal | Rs 2300 / Quintal | Get Free Alert |\n| Onion | 05/12/2026 | Unhali | Maharashtra | Nashik | L",
           "date": null
-        },
-        {
-          "title": "Onion market price Today (10 December 2026)",
-          "url": "https://www.commodityonline.com/mandiprices/onion",
-          "snippet": "1\\. What will happen to the price of Onion in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Onion price is ₹44.43",
-          "date": null
         }
       ],
       "mandi_insight": {
         "crop": "Onion",
         "state": "Maharashtra",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 1201,
+        "latest_modal_inr": 2805,
         "latest_market": "Maharashtra",
         "msp_inr": null,
         "msp_season": null,
@@ -453,10 +521,10 @@
             "market": "Maharashtra",
             "district": "Maharashtra",
             "commodity": "Onion",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 1201
+            "modal_inr": 2805
           }
         ]
       }
@@ -464,43 +532,37 @@
     "maharashtra:tomato": {
       "state": "Maharashtra",
       "crop": "Tomato",
-      "fetched_at": 1796982654,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143356,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Tomato (Tamatar) Price Today in Kolar APMC, Kolar – ₹1,000/Quintal (₹10/kg), 6 Dec",
-          "url": "https://www.livemandirates.com/mandi-rates/karnataka/kolar/kolar-apmc/tomato",
-          "snippet": "Visual price trends and downloadable PDF reports are free - just log in to continue.\n\n✔ Interactive price trend charts\n\n✔ Downloadable PDF market reports\n\n✔ Historical data across all markets\n\n✔ Commodity-wise min / modal / max trends\n\nTotal Records\n\n7\n\nCommodities\n\n1\n\nMarkets\n\nAvg Modal Price\n\n₹1083\n\nLowest Price\n\n₹300\n\nHighest Price\n\n₹3000 [...] \n\nTomato (Tamatar) price at Kolar APMC, Kolar on 6",
+          "title": "Tomato market price Today (12 December 2026)",
+          "url": "https://www.commodityonline.com/mandiprices/tomato",
+          "snippet": "1\\. What will happen to the price of Tomato in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Tomato price is ₹22.",
           "date": null
         },
         {
-          "title": "Mandi Rates Today (5 Dec) – Live Fruit & Vegetable Prices in India | Live Mandi Rates",
-          "url": "https://www.livemandirates.com",
-          "snippet": "Visual price trends and downloadable PDF reports are free - just log in to continue.\n\n✔ Interactive price trend charts\n\n✔ Downloadable PDF market reports\n\n✔ Historical data across all markets\n\n✔ Commodity-wise min / modal / max trends\n\nTotal Records\n\n50\n\nCommodities\n\n19\n\nMarkets\n\n33\n\nAvg Modal Price\n\n₹94364\n\nLowest Price\n\n₹15000\n\nHighest Price\n\n₹380000 [...] \n\nOn 5 Dec 2026, 1,518 mandis in India ",
+          "title": "Tomato Price in Karad Mandi - ₹12/Kg",
+          "url": "https://www.napanta.com/commodity-agri-market/maharashtra/tomato/karad",
+          "snippet": "Today's modal price at Karad is ₹1,200/quintal. Nearby markets: Patan ₹1,750, Phaltan ₹782, Satara ₹900. Where can I get Tomato price alerts for Karad?",
           "date": null
         },
         {
-          "title": "Tomato Price Today in Pudukkottai District - Latest Market Rates & Trends",
-          "url": "https://www.commodityonline.com/mandiprices/district/tamil-nadu/pudukkottai/tomato",
-          "snippet": "₹3000.00/Quintal\n|  |  |\n|---|---|\n| 1 kg Price: | ₹27.5 |\n| Quintal (100 kg) Price: | ₹2750 |\n| Ton (1000 kg) Price: | ₹27500 |\n| Avg Market Price: | ₹2750/Quintal |\n| Min Market Price: | ₹2500/Quintal |\n| Max Market Price: | ₹3000/Quintal |\n| Price updated: | 09 Dec '26 | [...] \nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohib",
-          "date": null
-        },
-        {
-          "title": "Agritech Platform & B2B Marketplace for Farmers in India - Krishi Dunia",
-          "url": "https://www.krishidunia.com/en",
-          "snippet": "# Today’s Mandi Prices, Weather & Egg Rates\n## Quick Services for Farmers\n🚜  \n\\\nTractors & Agricultural Equipment Find prices and detailed information on tractors, harvesters, implements and tractor tyres.\n\n## Today’s Mandi Prices for Crops\n\nToday’s minimum and maximum mandi prices for major crops.\n\nView All Mandi Rates →\n\n### Tomato Mandi Rates\n\nKeshopur, Delhi\n\nToday\n\nMinimum Price\n\n↓ ₹1,400\n\nMa",
+          "title": "Tomato (Tamatar) Rate/Price Today in Nashik: ₹450/Qtl…",
+          "url": "https://www.kisandeals.com/mandiprices/district/TOMATO/NASHIK/ALL",
+          "snippet": "Today's average modal price of Tomato in Nashik is ₹450 per quintal (100 KG), approximately ₹4.5 per KG. Prices vary by market and arrival volume.",
           "date": null
         }
       ],
       "mandi_insight": {
         "crop": "Tomato",
         "state": "Maharashtra",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 1000,
-        "latest_market": "Kolar APMC",
+        "latest_modal_inr": 1200,
+        "latest_market": "Karad",
         "msp_inr": null,
         "msp_season": null,
         "diff_inr": null,
@@ -508,22 +570,22 @@
         "msp_status": null,
         "records": [
           {
-            "market": "Kolar APMC",
+            "market": "Karad",
             "district": "Maharashtra",
             "commodity": "Tomato",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 1000
+            "modal_inr": 1200
           },
           {
-            "market": "Maharashtra",
+            "market": "Nashik",
             "district": "Maharashtra",
             "commodity": "Tomato",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 3000
+            "modal_inr": 450
           }
         ]
       }
@@ -531,57 +593,66 @@
     "maharashtra:soyabean": {
       "state": "Maharashtra",
       "crop": "Soyabean",
-      "fetched_at": 1796982664,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143367,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Nizamabad Mandi Prices - Latest Market Prices | NaPanta®",
-          "url": "https://www.napanta.com/market-price/telangana/nizamabad/nizamabad",
-          "snippet": "# Nizamabad Mandi Prices - Latest Market Prices\n## Latest Prices (5 Dec)\n### Spices & Oilseeds\n| Spices & Oilseeds prices at Nizamabad on 05 December 2026 |  |  |  |  |  |  |  |\n|---|---|---|---|---|---|---|---|\n| Commodity | Variety | Min (₹/qtl) | Modal (₹/qtl) | Max (₹/qtl) | Change | 7 reports | Actions |\n| Mustard | Mustard | ₹6,455 | ₹6,455 | ₹6,455 | ▲ 900 |  |  |\n| Sesamum(Sesame,Gingelly,",
-          "date": null
-        },
-        {
-          "title": "Karhi Mandi Prices Today | NaPanta®",
-          "url": "https://translate.google.com/translate?u=https%3A%2F%2Fwww.napanta.com%2Fmarket-price%2Fmadhya-pradesh%2Fkhargone%2Fkarhi%2F&hl=hi&sl=en&tl=hi&client=srp",
-          "snippet": "# Karhi Mandi Prices Today\n## Today's Prices\n### Spices & Oilseeds\n| Spices & Oilseeds prices at Karhi on 05 December 2026 |  |  |  |  |  |  |  |\n|---|---|---|---|---|---|---|---|\n| Commodity | Variety | Min (₹/qtl) | Modal (₹/qtl) | Max (₹/qtl) | Change | 7 reports | Actions |\n| Soyabean | Soyabeen | ₹7,300 | ₹7,300 | ₹7,300 | ▲ 100 |  |  |",
-          "date": null
-        },
-        {
-          "title": "36.7% Spike in Soyabean Prices – Mandi Sees Sudden Rally",
-          "url": "https://mandipulse.com/mandi-update/soyabean/price-spike/2026-12-06",
-          "snippet": "The average mandi rate accelerated to ₹9,917 per quintal, with the session high touching ₹10,500 and the low recorded at ₹9,000. A rapid lift in the average price typically reflects aggressive procurement by traders, exporters, or institutional buyers.\n\n## Sudden Price Spike Explained – What Triggered the Rally?\n\nA 36.7% one-day increase is significantly above routine mandi volatility. Such upward",
-          "date": null
-        },
-        {
           "title": "Market Watch: APMC Mumbai, Maharashtra Becomes Top Mandi for Ghee",
           "url": "https://mandipulse.com/mandi-update/ghee/top-mandi/apmc-mumbai/2026-12-08",
           "snippet": "In today’s mandi price update dated 08 Dec 2026, APMC Mumbai, Maharashtra secured the top mandi position for Ghee by recording the highest traded rate of ₹70,000 per quintal. Among all active agricultural markets, this mandi delivered the strongest price performance, making it the benchmark for today’s commodity trading session. [...] \n# Top Mandis Comparison – Regional Price Benchmark\n| Mandi | P",
+          "date": null
+        },
+        {
+          "title": "Farmers Prefer APMC Pune, Maharashtra as Bajra (Pearl Millet/Cumbu) Hits Highest Rate",
+          "url": "https://mandipulse.com/mandi-update/bajra-pearl-millet-cumbu/top-mandi/apmc-pune/2026-12-07",
+          "snippet": "On 07 Dec 2026, APMC Pune, Maharashtra emerged as the top-performing mandi for Bajra (Pearl Millet/Cumbu), recording the highest traded price of ₹4,700 per quintal. Among all reporting markets, this mandi outperformed peers, setting the benchmark for the day.\n\nWhen a single mandi leads the price chart across the network, it signals strong competitive bidding, quality arrivals, and robust buyer par",
+          "date": null
+        },
+        {
+          "title": "Daily Sugar Market Update By Vizzie - 09/12/2026 - ChiniMandi",
+          "url": "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-12-2026",
+          "snippet": "M/30\n\n\\[Rates per Quintal]\n\nMaharashtra\n\n₹5040 to 5100\n\n₹5150 to 5170\n\nSouth Karnataka\n\n₹5500\n\n₹5550\n\nUttar Pradesh\n\n–\n\n₹5450 to 5520\n\nGujarat\n\n₹5111 to 5201\n\n₹5121 to 5261\n\nTamil Nadu\n\n₹5350 to 6000\n\n₹5550 to 5600\n\nMadhya Pradesh\n\n₹5350 to 5351\n\n₹5400 to 5451\n\nPunjab\n\n–\n\n₹5700 to 6200\n\n(All the above rates are excluding GST)",
+          "date": null
+        },
+        {
+          "title": "Soyabean Price Today in Rajasthan - Latest Market Rates & Trends",
+          "url": "https://www.commodityonline.com/mandiprices/soyabean/rajasthan",
+          "snippet": "₹7711.00/Quintal\n|  |  |\n|---|---|\n| 1 kg Price: | ₹71.53 |\n| Quintal (100 kg) Price: | ₹7153.08 |\n| Ton (1000 kg) Price: | ₹71530.83 |\n| Avg Market Price: | ₹7153.08/Quintal |\n| Min Market Price: | ₹4500/Quintal |\n| Max Market Price: | ₹7711/Quintal |\n| Price updated: | 08 Dec '26 | [...] \nSoyabean is generally cheaper in the mandi (₹71.53/kg) than in the retail market where it may range slightly",
           "date": null
         }
       ],
       "mandi_insight": {
         "crop": "Soybean (Yellow)",
         "state": "Maharashtra",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 9917,
+        "latest_modal_inr": 4700,
         "latest_market": "Maharashtra",
         "msp_inr": 5708,
         "msp_season": "Kharif 2026-27",
-        "diff_inr": 4209,
-        "diff_pct": 73.7,
-        "msp_status": "above_msp",
+        "diff_inr": -1008,
+        "diff_pct": -17.7,
+        "msp_status": "below_msp",
         "records": [
           {
             "market": "Maharashtra",
             "district": "Maharashtra",
             "commodity": "Soyabean",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 9917
+            "modal_inr": 4700
+          },
+          {
+            "market": "the",
+            "district": "Maharashtra",
+            "commodity": "Soyabean",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 7711
           }
         ]
       }
@@ -589,39 +660,75 @@
     "maharashtra:cotton": {
       "state": "Maharashtra",
       "crop": "Cotton",
-      "fetched_at": 1796982675,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143377,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Cotton Price Today in Maharashtra - Latest Market Rates & Trends",
-          "url": "https://www.commodityonline.com/mandiprices/cotton/maharashtra",
-          "snippet": "The mandi rate of Cotton in Maharashtra is ₹9342.95 per quintal.\n\n1 kg of Cotton in Maharashtra costs ₹93.43 today.\n\nThe live wholesale Cotton rate in Maharashtra mandi is ₹93.43/kg.\n\nThe retail market rate of Cotton in Maharashtra is approximately ₹93.43/kg, which may vary slightly based on local supply.\n\nThe highest mandi rate of Cotton in Maharashtra today is Rs 98.25 per kg.\n\nThe lowest mandi ",
+          "title": "Cotton market price Today (07 December 2026)",
+          "url": "https://www.commodityonline.com/mandiprices/cotton",
+          "snippet": "Next week (07 Dec'26 - 13 Dec'26)\n| Commodity | Arrival Date | Variety | State | District | Market | Min Price | Max Price | Avg price | Mobile App |\n|---|---|---|---|---|---|---|---|---|---|\n| Cotton | 06/12/2026 | Desi | Maharashtra | Nagpur | Katol | Rs 9000 / Quintal | Rs 9200 / Quintal | Rs 9150 / Quintal | Get Free Alert |\n| Cotton | 06/12/2026 | H4 | Madhya Pradesh | Badwani | Sendhwa | Rs ",
+          "date": null
+        },
+        {
+          "title": "Cotton Price Today in Khammam District - Latest Market Rates & Trends",
+          "url": "https://commodityonline.com/mandiprices/district/telangana/khammam/cotton",
+          "snippet": "₹8700.00/Quintal\n|  |  |\n|---|---|\n| 1 kg Price: | ₹86 |\n| Quintal (100 kg) Price: | ₹8600 |\n| Ton (1000 kg) Price: | ₹86000 |\n| Avg Market Price: | ₹8600/Quintal |\n| Min Market Price: | ₹8500/Quintal |\n| Max Market Price: | ₹8700/Quintal |\n| Price updated: | 05 Dec '26 | [...] \nThe weekly average Cotton price in Khammam is ₹86/kg, based on consistent mandi rates.\n\n5KG of Cotton in Khammam costs ₹",
+          "date": null
+        },
+        {
+          "title": "Cotton Price Today in Badwaha - Latest Market Rates & Trends",
+          "url": "https://www.commodityonline.com/mandiprices/cotton/madhya-pradesh/badwaha",
+          "snippet": "₹9025.00/Quintal\n|  |  |\n|---|---|\n| 1 kg Price: | ₹88.5 |\n| Quintal (100 kg) Price: | ₹8850 |\n| Ton (1000 kg) Price: | ₹88500 |\n| Avg Market Price: | ₹8850/Quintal |\n| Min Market Price: | ₹6000/Quintal |\n| Max Market Price: | ₹9025/Quintal |\n| Price updated: | 09 Dec '26 | [...] \nCotton is generally cheaper in the mandi (₹88.5/kg) than in the retail market where it may range slightly higher depen",
+          "date": null
+        },
+        {
+          "title": "Cotton Seed market price Today (09 December 2026)",
+          "url": "https://www.commodityonline.com/mandiprices/cotton-seed",
+          "snippet": "1\\. What will happen to the price of Cotton Seed in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Cotton Seed pri",
           "date": null
         }
       ],
       "mandi_insight": {
         "crop": "Cotton (Medium Staple)",
         "state": "Maharashtra",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 9343,
+        "latest_modal_inr": 9000,
         "latest_market": "Maharashtra",
         "msp_inr": 8267,
         "msp_season": "Kharif 2026-27",
-        "diff_inr": 1076,
-        "diff_pct": 13.0,
+        "diff_inr": 733,
+        "diff_pct": 8.9,
         "msp_status": "above_msp",
         "records": [
           {
             "market": "Maharashtra",
             "district": "Maharashtra",
             "commodity": "Cotton",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 9343
+            "modal_inr": 9000
+          },
+          {
+            "market": "Khammam",
+            "district": "Maharashtra",
+            "commodity": "Cotton",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 8700
+          },
+          {
+            "market": "the",
+            "district": "Maharashtra",
+            "commodity": "Cotton",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 9025
           }
         ]
       }
@@ -629,47 +736,78 @@
     "punjab:wheat": {
       "state": "Punjab",
       "crop": "Wheat",
-      "fetched_at": 1796982686,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143388,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Agricultural Commodity Prices",
-          "url": "http://www.amis.pk/ViewPrices.aspx?searchType=0&commodityId=18",
-          "snippet": "Commodity: Millet [ All Prices are in Rs/100Kg specified otherwise ] ; 1 Lahore · Graph, - ; 2 Faisalabad · Graph, 9500 ; 3 Gujranwala · Graph, - ; 4 Okara · Graph",
+          "title": "Agriculture News Pakistan 7 December 2026: Wheat Crackdown, Cotton Rate & Mandi Prices",
+          "url": "https://zaratghar.com/agriculture-news-pakistan-7-december-2026",
+          "snippet": "# Zarai Khabrain Aaj: Gandum Rs 6,000 Se Upar, PM Ka Crackdown; Kapas Rs 900 Mehngi Aur Pyaz Sasta\n## Gandum Rs 6,000 Se Upar: PM Ka Hoarders Ke Khilaf Crackdown Ka Hukm\nHe directed federal and provincial authorities to work together to keep wheat and flour prices under control, although officials told the meeting that the country has enough wheat stocks. In some areas wheat is now selling for mor",
+          "date": null
+        },
+        {
+          "title": "Wheat Price in Pakistan Today: Rs. 3,250–6,025 per 40kg (December 2026)",
+          "url": "https://zaratghar.com/wheat-price-today",
+          "snippet": "# Wheat Price in Pakistan Today (Gandum Rate) / December 2026\nThe wheat price in Pakistan (today wheat rate / gandum rate) is between Rs. 3,250 and Rs. 6,025 per 40kg in the main grain markets, and the average of the Punjab mandis in our table is about Rs. 4,950 per 40kg (AMIS Punjab, 1 December 2026). That is roughly Rs. 81 to Rs. 151 per kg. The rate depends on the city, quality, moisture and tr",
+          "date": null
+        },
+        {
+          "title": "Wheat Price Today in Ludhiana District - Latest Market Rates & Trends",
+          "url": "https://www.commodityonline.com/mandiprices/district/punjab/ludhiana/wheat",
+          "snippet": "Next week (09 Dec'26 - 15 Dec'26)\n| Commodity | Arrival Date | Variety | State | District | Market | Min Price | Max Price | Avg price | Mobile App |\n|---|---|---|---|---|---|---|---|---|---|\n| Wheat | 13/05/2026 | Other | Punjab | Ludhiana | Ludhiana(Salem Tabri) | Rs 2585 / Quintal | Rs 2590 / Quintal | Rs 2585 / Quintal | Get Free Alert |\n| Wheat | 08/05/2026 | Other | Punjab | Ludhiana | Ludhi",
+          "date": null
+        },
+        {
+          "title": "Wheat market price Today (09 December 2026)",
+          "url": "https://www.commodityonline.com/mandiprices/wheat",
+          "snippet": "1\\. What will happen to the price of Wheat in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Wheat price is ₹26.5 ",
           "date": null
         }
       ],
       "mandi_insight": {
         "crop": "Wheat",
         "state": "Punjab",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": null,
-        "latest_market": null,
+        "latest_modal_inr": 2585,
+        "latest_market": "Punjab",
         "msp_inr": 2610,
         "msp_season": "Rabi 2027-28",
-        "diff_inr": null,
-        "diff_pct": null,
-        "msp_status": null,
-        "records": []
+        "diff_inr": -25,
+        "diff_pct": -1.0,
+        "msp_status": "below_msp",
+        "records": [
+          {
+            "market": "Punjab",
+            "district": "Punjab",
+            "commodity": "Wheat",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 2585
+          },
+          {
+            "market": "Samastipur",
+            "district": "Punjab",
+            "commodity": "Wheat",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 2500
+          }
+        ]
       }
     },
     "punjab:paddy(dhan)(common)": {
       "state": "Punjab",
       "crop": "Paddy(Dhan)(Common)",
-      "fetched_at": 1796982696,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143398,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
-        {
-          "title": "Paddy (Common) Mandi Bhav: ₹2,500/qtl (6 Dec 2026)",
-          "url": "https://khetisetu.com/mandi-bhav/paddy-common",
-          "snippet": "# Paddy (Common) Mandi Bhav — Latest rates (6 Dec 2026)\n## How today's Paddy (Common) rate reads\nToday's Paddy (Common) rates stretch from ₹1,300 to ₹5,321, and even the middle half of the reporting mandis are ₹1,279 apart — about 51% of the modal rate. When the bulk of the market is spread this far, grade and arrivals matter more than distance, so a phone call to two or three mandis before loadin",
-          "date": null
-        },
         {
           "title": "Paddy(Dhan)(Common) market price Today (07 December 2026)",
           "url": "https://www.commodityonline.com/mandiprices/paddy-dhan-common",
@@ -677,48 +815,63 @@
           "date": null
         },
         {
-          "title": "This Mandi Records 18.22% Fall in Paddy (Common) Prices",
-          "url": "https://mandipulse.com/mandi-update/paddy-common/price-drop/2026-12-06",
-          "snippet": "The average mandi price settled at ₹2,420, while the session recorded a high of ₹4,600 and a low of ₹1,700. Such a steep percentage correction in one day typically indicates aggressive selling pressure or an unexpected supply surge.\n\n## Why Did Paddy (Common) Prices Suddenly Fall?\n\nA 18.22% single-day decline is considered significant in mandi trading. Several key factors may have contributed: [..",
+          "title": "Kandi Mandi Prices Today | NaPanta®",
+          "url": "https://www.napanta.com/market-price/west-bengal/murshidabad/kandi",
+          "snippet": "# Kandi Mandi Prices Today\n## Today's Prices\n### Grains & Pulses\n| Grains & Pulses prices at Kandi on 09 December 2026 |  |  |  |  |  |  |  |\n|---|---|---|---|---|---|---|---|\n| Commodity | Variety | Min (₹/qtl) | Modal (₹/qtl) | Max (₹/qtl) | Change | 7 reports | Actions |\n| Paddy(Common) | Common | ₹2,100 | ₹2,200 | ₹2,370 | \\- |  |  |\n| Paddy(Common) | I.R. 36 | ₹2,450 | ₹2,500 | ₹2,600 | ▼ 50 ",
           "date": null
         },
         {
-          "title": "Paddy (Basmati) (Basmati Dhan) Price Today in India – ₹3,690/Quintal (₹36.9/kg), 6 Dec",
-          "url": "https://www.livemandirates.com/mandi-rates/commodity/paddy(basmati)",
-          "snippet": "Visual price trends and downloadable PDF reports are free - just log in to continue.\n\n✔ Interactive price trend charts\n\n✔ Downloadable PDF market reports\n\n✔ Historical data across all markets\n\n✔ Commodity-wise min / modal / max trends\n\nTotal Records\n\n50\n\nCommodities\n\n1\n\nMarkets\n\n45\n\nAvg Modal Price\n\n₹4180\n\nLowest Price\n\n₹2050\n\nHighest Price\n\n₹5745 [...] \n\nPaddy (Basmati) (Basmati Dhan) price at Ba",
+          "title": "Rice (Paddy) Price Today: ₹3,500/quintal - धान / चावल भाव",
+          "url": "https://farmer.in/mandi-bhav/rice",
+          "snippet": "# Rice (Paddy) Price Today in India - धान / चावल का भाव\nThe current wholesale (modal) price of Rice (Paddy) (धान / चावल) in India is ₹3,500 per quintal, down ₹300 since the previous report. Prices today range from a minimum of ₹2,500 to a maximum of ₹6,470 per quintal depending on the mandi, grade and quality of produce. The state-wise Rice (Paddy) rate table above is refreshed whenever Agmarknet ",
+          "date": null
+        },
+        {
+          "title": "Paddy(Common) Price Today in Indus(Bankura Sadar) - Latest Market Rates & Trends",
+          "url": "https://www.commodityonline.com/mandiprices/paddy-common/west-bengal/indus-bankura-sadar",
+          "snippet": "₹2485.00/Quintal\n|  |  |\n|---|---|\n| 1 kg Price: | ₹24.41 |\n| Quintal (100 kg) Price: | ₹2441 |\n| Ton (1000 kg) Price: | ₹24410 |\n| Avg Market Price: | ₹2441/Quintal |\n| Min Market Price: | ₹2400/Quintal |\n| Max Market Price: | ₹2485/Quintal |\n| Price updated: | 29 Oct '26 | [...] \n1 Quintal (100 KG) of Paddy(Common) in Indus(Bankura Sadar) is priced at ₹2441.\n\n1 Ton (1,000 KG) of Paddy(Common) in",
           "date": null
         }
       ],
       "mandi_insight": {
         "crop": "Paddy (Common)",
         "state": "Punjab",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 2500,
+        "latest_modal_inr": 2107,
         "latest_market": "Punjab",
         "msp_inr": 2441,
         "msp_season": "Kharif 2026-27",
-        "diff_inr": 59,
-        "diff_pct": 2.4,
-        "msp_status": "above_msp",
+        "diff_inr": -334,
+        "diff_pct": -13.7,
+        "msp_status": "below_msp",
         "records": [
           {
             "market": "Punjab",
             "district": "Punjab",
             "commodity": "Paddy(Dhan)(Common)",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 2500
+            "modal_inr": 2107
           },
           {
             "market": "India",
             "district": "Punjab",
             "commodity": "Paddy(Dhan)(Common)",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
             "modal_inr": 3500
+          },
+          {
+            "market": "Indus(Bankura Sadar)",
+            "district": "Punjab",
+            "commodity": "Paddy(Dhan)(Common)",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 2485
           }
         ]
       }
@@ -726,66 +879,60 @@
     "madhya pradesh:wheat": {
       "state": "Madhya Pradesh",
       "crop": "Wheat",
-      "fetched_at": 1796982707,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143410,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Wheat Price Today in Madhya Pradesh - Latest Market Rates & Trends",
-          "url": "https://www.commodityonline.com/mandiprices/wheat/madhya-pradesh",
-          "snippet": "The mandi rate of Wheat in Madhya Pradesh is ₹2731.5 per quintal.\n\n1 kg of Wheat in Madhya Pradesh costs ₹27.32 today.\n\nThe live wholesale Wheat rate in Madhya Pradesh mandi is ₹27.32/kg.\n\nThe retail market rate of Wheat in Madhya Pradesh is approximately ₹27.32/kg, which may vary slightly based on local supply.\n\nThe highest mandi rate of Wheat in Madhya Pradesh today is Rs 32.32 per kg.\n\nThe lowe",
+          "title": "Wheat Atta Price/Rate Today: ₹7600/Qtl (₹76/kg), 11 Dec",
+          "url": "https://www.kisandeals.com/mandiprices/WHEAT-ATTA/ALL/ALL",
+          "snippet": "Today's rate of ₹76/kg is derived from the official modal (most-traded) price of ₹7,600/quintal. The modal price is the most-frequently-traded rate at each",
           "date": null
         },
         {
-          "title": "Wheat market price Today (09 December 2026)",
-          "url": "https://www.commodityonline.com/mandiprices/wheat",
-          "snippet": "Next week (09 Dec'26 - 15 Dec'26)\n| Commodity | Arrival Date | Variety | State | District | Market | Min Price | Max Price | Avg price | Mobile App |\n|---|---|---|---|---|---|---|---|---|---|\n| Wheat | 08/12/2026 | Local | Karnataka | Bengaluru | Bengaluru | Rs 4800 / Quintal | Rs 5200 / Quintal | Rs 5000 / Quintal | Get Free Alert |\n| Wheat | 08/12/2026 | Mill Quality | Madhya Pradesh | Bhopal | ",
+          "title": "Wheat mandi price today in Ratlam",
+          "url": "https://commodityonline.com/mandiprices/wheat/madhya-pradesh/ratlam",
+          "snippet": "The mandi rate of Wheat in Ratlam is ₹3065 per quintal. How much does 1 kg of Wheat cost in Ratlam today? 1 kg of Wheat in Ratlam costs ₹30.65",
           "date": null
         },
         {
-          "title": "Wheat Price Today in Lahar - Latest Market Rates & Trends",
-          "url": "https://www.commodityonline.com/mandiprices/wheat/madhya-pradesh/lahar",
-          "snippet": "Next week (05 Dec'26 - 11 Dec'26)\n| Commodity | Arrival Date | Variety | State | District | Market | Min Price | Max Price | Avg price | Mobile App |\n|---|---|---|---|---|---|---|---|---|---|\n| Wheat | 01/12/2026 | Wheat | Madhya Pradesh | Bhind | Lahar | Rs 2614 / Quintal | Rs 2700 / Quintal | Rs 2650 / Quintal | Get Free Alert |\n| Wheat | 28/11/2026 | Wheat | Madhya Pradesh | Bhind | Lahar | Rs ",
-          "date": null
-        },
-        {
-          "title": "Wheat Price Today in Nagpur APMC - Latest Market Rates & Trends",
-          "url": "https://www.commodityonline.com/mandiprices/wheat/maharashtra/nagpur-apmc",
-          "snippet": "₹3500.00/Quintal\n|  |  |\n|---|---|\n| 1 kg Price: | ₹33.5 |\n| Quintal (100 kg) Price: | ₹3350 |\n| Ton (1000 kg) Price: | ₹33500 |\n| Avg Market Price: | ₹3350/Quintal |\n| Min Market Price: | ₹3200/Quintal |\n| Max Market Price: | ₹3500/Quintal |\n| Price updated: | 08 Dec '25 | [...] \nWheat is generally cheaper in the mandi (₹33.5/kg) than in the retail market where it may range slightly higher depend",
+          "title": "Multiple complaints of traders cheating farmers after MP ...",
+          "url": "https://www.nationalheraldindia.com/india/multiple-complaints-of-traders-cheating-farmers-after-mp-enacts-law-allowing-them-to-buy-produce-outside-mandi",
+          "snippet": "MP amended Krishi Upaj Mandi Adhiniyam Act of 1972 and passed the Model Mandi ... quintals of grain at the rate of Rs 2,400 per quintal. Some other small and",
           "date": null
         }
       ],
       "mandi_insight": {
         "crop": "Wheat",
         "state": "Madhya Pradesh",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 2732,
+        "latest_modal_inr": 7600,
         "latest_market": "Madhya Pradesh",
         "msp_inr": 2610,
         "msp_season": "Rabi 2027-28",
-        "diff_inr": 122,
-        "diff_pct": 4.7,
+        "diff_inr": 4990,
+        "diff_pct": 191.2,
         "msp_status": "above_msp",
         "records": [
           {
             "market": "Madhya Pradesh",
             "district": "Madhya Pradesh",
             "commodity": "Wheat",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 2732
+            "modal_inr": 7600
           },
           {
-            "market": "the",
+            "market": "Ratlam",
             "district": "Madhya Pradesh",
             "commodity": "Wheat",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 3500
+            "modal_inr": 3065
           }
         ]
       }
@@ -793,57 +940,51 @@
     "madhya pradesh:bengal gram(gram)(whole)": {
       "state": "Madhya Pradesh",
       "crop": "Bengal Gram(Gram)(Whole)",
-      "fetched_at": 1796982717,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143422,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Karhi Mandi Prices Today | NaPanta®",
-          "url": "https://translate.google.com/translate?u=https%3A%2F%2Fwww.napanta.com%2Fmarket-price%2Fmadhya-pradesh%2Fkhargone%2Fkarhi%2F&hl=hi&sl=en&tl=hi&client=srp",
-          "snippet": "# Karhi Mandi Prices Today\n## Today's Prices\n### Grains & Pulses\n| Grains & Pulses prices at Karhi on 05 December 2026 |  |  |  |  |  |  |  |\n|---|---|---|---|---|---|---|---|\n| Commodity | Variety | Min (₹/qtl) | Modal (₹/qtl) | Max (₹/qtl) | Change | 7 reports | Actions |\n| Bengal Gram(Gram)(Whole) | Chana mausami | ₹4,800 | ₹5,105 | ₹5,705 | \\- | \\- |  |\n| Bengal Gram(Gram)(Whole) | Desi (F.A.Q",
+          "title": "Bengal Gram(Gram)(Whole) Price Today in Madhya Pradesh - Latest Market Rates & Trends",
+          "url": "https://www.commodityonline.com/mandiprices/bengal-gram-gram-whole/madhya-pradesh",
+          "snippet": "The mandi rate of Bengal Gram(Gram)(Whole) in Madhya Pradesh is ₹6797 per quintal.\n\n1 kg of Bengal Gram(Gram)(Whole) in Madhya Pradesh costs ₹67.97 today.\n\nThe live wholesale Bengal Gram(Gram)(Whole) rate in Madhya Pradesh mandi is ₹67.97/kg.\n\nThe retail market rate of Bengal Gram(Gram)(Whole) in Madhya Pradesh is approximately ₹67.97/kg, which may vary slightly based on local supply.\n\nThe highest",
           "date": null
         },
         {
-          "title": "Farmers Alert as Bengal Gram(Gram)(Whole) Prices Slide 16.64% in Local Mandis",
-          "url": "https://mandipulse.com/mandi-update/bengal-gram-gram-gram/price-drop/2026-12-06",
-          "snippet": "On 06 Dec 2026, Bengal Gram(Gram)(Whole) prices at Local Market recorded a sharp 16.64% decline within a single trading session. Such a sudden drop signals immediate market pressure and reflects a swift shift in short-term supply-demand dynamics.\n\nThe average trading price settled at ₹5,767, with the session high at ₹6,050 and the low at ₹5,100. The sharp percentage correction suggests that sellin",
+          "title": "Latest Bengal Gram(Gram)(Whole) Price in Chilakaluripet ...",
+          "url": "https://mandipulse.com/mandi/andhra-pradesh-palnadu-chilakaluripet-apmc/bengal-gramgramwhole",
+          "snippet": "Bengal Gram(Gram)(Whole) price in Madhya Pradesh 88 mandis tracked, highest modal rate ₹9,101. Bengal Gram(Gram)(Whole) price in Gujarat 22 mandis tracked",
           "date": null
         },
         {
-          "title": "Kalaburagi APMC, Kalaburagi, Karnataka Mandi Bhav - Latest Crop Prices",
-          "url": "https://mandipulse.com/mandi/karnataka-kalaburagi-kalaburagi-apmc",
-          "snippet": "# Kalaburagi APMC, Kalaburagi, Karnataka Mandi Rates - Latest Crop Prices\n## Today Latest Mandi Rates\n### Alasande Gram\nSmall\n\n### Arhar (Tur whole)\n\n₹8,000\n\n₹10,650\n\nArhar (Whole)\n\nLocal\n\n### Bajra (Pearl Millet/Cumbu)\n\n₹1,950\n\n₹3,500\n\nLocal\n\nNon-FAQ\n\n### Bengal Gram Dal(Chana Dal)\n\n₹6,800\n\n₹8,100\n\nBengal Gram Dal\n\nLocal\n\n### Bengal Gram(Gram)(Whole)\n\n₹6,000\n\n₹7,800\n\nAverage (Whole)\n\nLocal\n\n### B",
-          "date": null
-        },
-        {
-          "title": "Parchur APMC, Bapatla, Andhra Pradesh Mandi Bhav - Latest Crop Prices",
-          "url": "https://mandipulse.com/mandi/andhra-pradesh-bapatla-parchur-apmc",
-          "snippet": "# Parchur APMC, Bapatla, Andhra Pradesh Mandi Rates - Latest Crop Prices\nPrice data updated: 06 Dec 2026, 05:01 AM\n\nCheck the latest available mandi prices for major crops at Parchur APMC, Bapatla, Andhra Pradesh. View minimum, maximum and modal prices, check individual crop update dates and download the APMC price list PDF for free.\n\nBapatla district dashboard → View all mandis in Andhra Pradesh ",
+          "title": "Latest Bengal Gram(Gram)(Whole) (Average (Whole)) Price in Agriculture Produce Market Committee Washim Mandi – 10 Dec 2026",
+          "url": "https://mandipulse.com/mandi/maharashtra-washim-agriculture-produce-market-committee-washim/bengal-gramgramwhole",
+          "snippet": "# Latest Bengal Gram(Gram)(Whole) (Average (Whole)) Price in Agriculture Produce Market Committee Washim Mandi\n₹6,800 per Quintalon 10 Dec 2026, with a reported minimum of ₹6,500 and maximum of ₹7,200 per Quintal.\n\n10 Dec 2026\n\n₹6,500/ Quintal\n\n₹7,200/ Quintal\n\nAverage (Whole)\n\nFAQ\n\n0% [...] \n# Bengal Gram(Gram)(Whole) (Average (Whole)) Historical Mandi Prices at Agriculture Produce Market Committ",
           "date": null
         }
       ],
       "mandi_insight": {
         "crop": "Gram (Chana)",
         "state": "Madhya Pradesh",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 9600,
+        "latest_modal_inr": 6797,
         "latest_market": "Madhya Pradesh",
         "msp_inr": 5958,
         "msp_season": "Rabi 2027-28",
-        "diff_inr": 3642,
-        "diff_pct": 61.1,
+        "diff_inr": 839,
+        "diff_pct": 14.1,
         "msp_status": "above_msp",
         "records": [
           {
             "market": "Madhya Pradesh",
             "district": "Madhya Pradesh",
             "commodity": "Bengal Gram(Gram)(Whole)",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 9600
+            "modal_inr": 6797
           }
         ]
       }
@@ -851,8 +992,8 @@
     "rajasthan:mustard": {
       "state": "Rajasthan",
       "crop": "Mustard",
-      "fetched_at": 1796982727,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143432,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
@@ -863,9 +1004,15 @@
           "date": null
         },
         {
-          "title": "Nizamabad Mandi Prices - Latest Market Prices | NaPanta®",
-          "url": "https://www.napanta.com/market-price/telangana/nizamabad/nizamabad",
-          "snippet": "# Nizamabad Mandi Prices - Latest Market Prices\n## Latest Prices (5 Dec)\n### Spices & Oilseeds\n| Spices & Oilseeds prices at Nizamabad on 05 December 2026 |  |  |  |  |  |  |  |\n|---|---|---|---|---|---|---|---|\n| Commodity | Variety | Min (₹/qtl) | Modal (₹/qtl) | Max (₹/qtl) | Change | 7 reports | Actions |\n| Mustard | Mustard | ₹6,455 | ₹6,455 | ₹6,455 | ▲ 900 |  |  |\n| Sesamum(Sesame,Gingelly,",
+          "title": "Elevated prices may push mustard area to a record 9.5 Mha - Economy News | The Financial Express",
+          "url": "https://www.financialexpress.com/policy/economy-elevated-prices-may-push-mustard-area-to-a-record-9-5-mha-4403663",
+          "snippet": "The elevated market prices of mustard, the country’s biggest oilseed variant, are likely to result in a record acreage in the ongoing (2026-27) rabi season, officials said.\n\n“Mustard area this season is likely to cross 9.5 million hectares (Mha) because of remunerative prices, conducive weather conditions, and several hybrid seeds available to farmers,” Vijay Veer Singh, Director, Indian Institute",
+          "date": null
+        },
+        {
+          "title": "Kandi Mandi Prices Today | NaPanta®",
+          "url": "https://www.napanta.com/market-price/west-bengal/murshidabad/kandi",
+          "snippet": "# Kandi Mandi Prices Today\n## Today's Prices\n### Spices & Oilseeds\n| Spices & Oilseeds prices at Kandi on 09 December 2026 |  |  |  |  |  |  |  |\n|---|---|---|---|---|---|---|---|\n| Commodity | Variety | Min (₹/qtl) | Modal (₹/qtl) | Max (₹/qtl) | Change | 7 reports | Actions |\n| Mustard | Mustard | ₹9,000 | ₹9,200 | ₹9,300 | ▲ 1,300 |  |  |\n| Mustard | Yellow (Black) | ₹9,000 | ₹9,200 | ₹9,300 | ",
           "date": null
         },
         {
@@ -873,18 +1020,12 @@
           "url": "https://commodity-board.com/mustard-prices-fall-in-india-as-stockist-selling-increases",
           "snippet": "# Mustard Prices Fall in India as Stockist Selling Increases\n## Prices\nWholesale mustard prices in parts of Rajasthan have slipped by roughly the equivalent of a few US dollars per quintal, with Kota reported around US$99.41 per quintal and Jaipur also recording declines. Mustard oil quotations in Jaipur are down by about US$4.23 per 10 kg, with other northern markets echoing the softer trend. [..",
           "date": null
-        },
-        {
-          "title": "Paddy (Common) Mandi Bhav: ₹2,500/qtl (6 Dec 2026)",
-          "url": "https://khetisetu.com/mandi-bhav/paddy-common",
-          "snippet": "# Paddy (Common) Mandi Bhav — Latest rates (6 Dec 2026)\n## Paddy (Common) price by state\n| State | markets | Min | Max | Modal price |\n|---|---|---|---|---|\n| Maharashtra | 16 | ₹2,125 | ₹3,756 | ₹3,275 |\n| Rajasthan | 4 | ₹2,000 | ₹4,913 | ₹4,155 |\n| Uttarakhand | 3 | ₹2,441 | ₹2,441 | ₹2,441 |\n| Punjab | 2 | ₹2,466 | ₹5,321 | ₹3,658 |\n| Haryana | 1 | ₹2,500 | ₹2,500 | ₹2,500 |\n| Bihar | 1 | ₹2,1",
-          "date": null
         }
       ],
       "mandi_insight": {
         "crop": "Rapeseed & Mustard",
         "state": "Rajasthan",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
         "latest_modal_inr": 8733,
         "latest_market": "Rajasthan",
@@ -898,7 +1039,7 @@
             "market": "Rajasthan",
             "district": "Rajasthan",
             "commodity": "Mustard",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
             "modal_inr": 8733
@@ -909,25 +1050,69 @@
     "uttar pradesh:potato": {
       "state": "Uttar Pradesh",
       "crop": "Potato",
-      "fetched_at": 1796982738,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143444,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Potato market price Today (07 December 2026)",
-          "url": "https://commodityonline.com/mandiprices/potato",
-          "snippet": "1\\. What will happen to the price of Potato in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Potato price is ₹38.",
+          "title": "Potato market price Today (13 December 2026)",
+          "url": "https://www.commodityonline.com/mandiprices/potato",
+          "snippet": "The mandi rate of Potato is ₹2727.14 per quintal. How much does 1 kg ... The highest mandi rate of Potato today is Rs 105 per kg. What is the lowest",
+          "date": null
+        },
+        {
+          "title": "Potato Price in Agra Mandi - ₹6/Kg",
+          "url": "https://www.napanta.com/commodity-agri-market/uttar-pradesh/potato/agra",
+          "snippet": "Potato prices at Agra ranged from ₹500 to ₹800 per quintal, with an average modal price of ₹527/quintal. modal price at Agra is ₹572/quintal.",
+          "date": null
+        },
+        {
+          "title": "Potato (Aloo) Rate/Price Today in Himachal Pradesh",
+          "url": "https://www.kisandeals.com/mandiprices/POTATO/HIMACHAL-PRADESH/ALL",
+          "snippet": "Today's rate of ₹12.06/kg is derived from the official modal (most-traded) price of ₹1,206/quintal. The modal price is the most-frequently-traded rate at each",
           "date": null
         }
       ],
-      "mandi_insight": null
+      "mandi_insight": {
+        "crop": "Potato",
+        "state": "Uttar Pradesh",
+        "as_of_date": "2026-12-13",
+        "is_stale": false,
+        "latest_modal_inr": 2727,
+        "latest_market": "Uttar Pradesh",
+        "msp_inr": null,
+        "msp_season": null,
+        "diff_inr": null,
+        "diff_pct": null,
+        "msp_status": null,
+        "records": [
+          {
+            "market": "Uttar Pradesh",
+            "district": "Uttar Pradesh",
+            "commodity": "Potato",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 2727
+          },
+          {
+            "market": "Agra",
+            "district": "Uttar Pradesh",
+            "commodity": "Potato",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 800
+          }
+        ]
+      }
     },
     "maharashtra:wheat": {
       "state": "Maharashtra",
       "crop": "Wheat",
-      "fetched_at": 1796982748,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143454,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
@@ -959,7 +1144,7 @@
       "mandi_insight": {
         "crop": "Wheat",
         "state": "Maharashtra",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
         "latest_modal_inr": 3200,
         "latest_market": "the",
@@ -973,7 +1158,7 @@
             "market": "the",
             "district": "Maharashtra",
             "commodity": "Wheat",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
             "modal_inr": 3200
@@ -982,7 +1167,7 @@
             "market": "Maharashtra",
             "district": "Maharashtra",
             "commodity": "Wheat",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
             "modal_inr": 4700
@@ -993,36 +1178,53 @@
     "punjab:onion": {
       "state": "Punjab",
       "crop": "Onion",
-      "fetched_at": 1796982760,
-      "as_of_date": "2026-12-11",
+      "fetched_at": 1797143466,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Onion (Pyaaz) Bhav Punjab (23 Nov): ₹4,022/qtl – Mandi Rate",
-          "url": "https://www.maikisaan.com/mandi-bhav/onion/punjab",
-          "snippet": "Onion in Punjab averages ₹4,022/qtl, 23.5% below the India average of ₹5,258. Modal prices ranged from ₹1,100 at Dhariwal APMC, Gurdaspur to ₹6,000 at Chamkaur Sahib APMC, Ropar (Rupnagar). The latest average is in line with the 7-day average of ₹4,020. [...] \n\n# Market-wise prices in Punjab\nShowing 6 of 22 markets\n| Market | Modal ₹/qtl | Per kg |\n|---|---|---|\n| Banur APMCMohali, Punjab · Other ",
+          "title": "Onion Green market price Today (12 December 2026)",
+          "url": "https://www.commodityonline.com/mandiprices/onion-green",
+          "snippet": "1\\. What will happen to the price of Onion Green in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Onion Green pri",
+          "date": null
+        }
+      ],
+      "mandi_insight": null
+    },
+    "punjab:tomato": {
+      "state": "Punjab",
+      "crop": "Tomato",
+      "fetched_at": 1797143478,
+      "as_of_date": "2026-12-13",
+      "source": "Live Mandi Web Report (Tavily)",
+      "stale_note": null,
+      "data": [
+        {
+          "title": "Tomato Price Today in Punjab - Latest Market Rates & Trends",
+          "url": "https://www.commodityonline.com/mandiprices/tomato/punjab",
+          "snippet": "1\\. What will happen to the price of Tomato in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Tomato price in Punj",
           "date": null
         },
         {
-          "title": "Onion Price in Punjab Today | Official Mandi Rates",
-          "url": "https://mandipulse.com/mandi-bhav/punjab/onion",
-          "snippet": "Onion prices in Punjab ranged from ₹0 – ₹5500 per quintal across 10 reporting mandis on 11 December 2026, based on official government records.",
+          "title": "Tomato (Tamatar) Bhav Punjab (11 Dec): ₹2,180/qtl",
+          "url": "https://www.maikisaan.com/mandi-bhav/tomato/punjab",
+          "snippet": "Tomato in Punjab averages ₹2,180/qtl, 4.2% below the India average of ₹2,276. Modal prices ranged from ₹640 at Rayya APMC, Amritsar to ₹3,500 at Quadian APMC, Gurdaspur. The latest average is 4.2% above the 7-day average of ₹2,092. [...] \n\n# Market-wise prices in Punjab\nShowing 6 of 19 markets\n| Market | Modal ₹/qtl | Per kg |\n|---|---|---|\n| Adampur APMCJalandhar, Punjab · Tomato | ₹2,500 | ₹25 |",
           "date": null
         },
         {
-          "title": "Onion Mandi Price Latest in India | MandiAgent",
-          "url": "https://mandiagent.com/mandi-prices?commodity=Onion&page=6",
-          "snippet": "official Onion mandi price: 4,767/qtl • Soyabean ₹7,249/qtl • Beans ₹4,864/qtl ・ ₹4,323/qtl ・ modal and maximum price per commodity, mandi and day. Rs/",
+          "title": "Latest Tomato (Deshi) Price in Dumarao APMC Mandi",
+          "url": "https://mandipulse.com/mandi/bihar-buxar-dumarao-apmc/tomato",
+          "snippet": "Tomato price in Punjab 28 mandis tracked, highest modal rate ₹3,900. Tomato price in Meghalaya 2 mandis tracked, highest modal rate ₹3,750. Tomato price in",
           "date": null
         }
       ],
       "mandi_insight": {
-        "crop": "Onion",
+        "crop": "Tomato",
         "state": "Punjab",
-        "as_of_date": "2026-12-11",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 4022,
+        "latest_modal_inr": 2180,
         "latest_market": "Punjab",
         "msp_inr": null,
         "msp_season": null,
@@ -1033,55 +1235,149 @@
           {
             "market": "Punjab",
             "district": "Punjab",
-            "commodity": "Onion",
-            "date": "2026-12-11",
+            "commodity": "Tomato",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 4022
+            "modal_inr": 2180
           }
         ]
       }
     },
-    "punjab:tomato": {
-      "state": "Punjab",
-      "crop": "Tomato",
-      "fetched_at": 1796982770,
-      "as_of_date": "2026-12-11",
+    "maharashtra:paddy(dhan)(common)": {
+      "state": "Maharashtra",
+      "crop": "Paddy(Dhan)(Common)",
+      "fetched_at": 1797142674,
+      "as_of_date": "2026-12-13",
+      "source": "Live Mandi Web Report (Tavily)",
+      "stale_note": null,
+      "summary": "According to the source, the price of rice mandi in Maharashtra Pune (Pimpri) ranges from Rs 3000 to Rs 4300 per quintal. The specific modal rate for today's date is not given in the sources.",
+      "data": [
+        {
+          "title": "Today's Mandi Prices, Market Rates in India",
+          "url": "https://www.commodityonline.com/mandiprices",
+          "snippet": "Maharashtra Pune Pune(Pimpri) Rs 3000 / Quintal. Rs 3500 / Quintal Rs 4300 / Quintal Rs 3900 / Quintal. Rs 1000 / Quintal Rs 800 / Quintal",
+          "date": null
+        }
+      ],
+      "mandi_insight": {
+        "crop": "Paddy (Common)",
+        "state": "Maharashtra",
+        "as_of_date": "2026-12-13",
+        "is_stale": false,
+        "latest_modal_inr": 3000,
+        "latest_market": "Maharashtra",
+        "msp_inr": 2441,
+        "msp_season": "Kharif 2026-27",
+        "diff_inr": 559,
+        "diff_pct": 22.9,
+        "msp_status": "above_msp",
+        "records": [
+          {
+            "market": "Maharashtra",
+            "district": "Maharashtra",
+            "commodity": "Rice",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 3000
+          }
+        ]
+      }
+    },
+    "karnataka:wheat": {
+      "state": "Karnataka",
+      "crop": "Wheat",
+      "fetched_at": 1797143489,
+      "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Mandi Rates Today (5 Dec) – Live Fruit & Vegetable Prices in India | Live Mandi Rates",
-          "url": "https://www.livemandirates.com",
-          "snippet": "Visual price trends and downloadable PDF reports are free - just log in to continue.\n\n✔ Interactive price trend charts\n\n✔ Downloadable PDF market reports\n\n✔ Historical data across all markets\n\n✔ Commodity-wise min / modal / max trends\n\nTotal Records\n\n50\n\nCommodities\n\n19\n\nMarkets\n\n33\n\nAvg Modal Price\n\n₹94364\n\nLowest Price\n\n₹15000\n\nHighest Price\n\n₹380000 [...] \n\nOn 5 Dec 2026, 1,518 mandis in India ",
+          "title": "Wheat Price Today in Karnataka - Latest Market Rates & Trends",
+          "url": "https://www.commodityonline.com/mandiprices/wheat/karnataka",
+          "snippet": "The mandi rate of Wheat in Karnataka is ₹4122.14 per quintal.\n\n1 kg of Wheat in Karnataka costs ₹41.22 today.\n\nThe live wholesale Wheat rate in Karnataka mandi is ₹41.22/kg.\n\nThe retail market rate of Wheat in Karnataka is approximately ₹41.22/kg, which may vary slightly based on local supply.\n\nThe highest mandi rate of Wheat in Karnataka today is Rs 67.65 per kg.\n\nThe lowest mandi rate of Wheat i",
           "date": null
         },
         {
-          "title": "Tomato (Tamatar) Price Today in Kolar APMC, Kolar – ₹1,000/Quintal (₹10/kg), 6 Dec",
-          "url": "https://www.livemandirates.com/mandi-rates/karnataka/kolar/kolar-apmc/tomato",
-          "snippet": "Visual price trends and downloadable PDF reports are free - just log in to continue.\n\n✔ Interactive price trend charts\n\n✔ Downloadable PDF market reports\n\n✔ Historical data across all markets\n\n✔ Commodity-wise min / modal / max trends\n\nTotal Records\n\n7\n\nCommodities\n\n1\n\nMarkets\n\nAvg Modal Price\n\n₹1083\n\nLowest Price\n\n₹300\n\nHighest Price\n\n₹3000 [...] \n\nTomato (Tamatar) price at Kolar APMC, Kolar on 6",
+          "title": "Wheat market price Today (09 December 2026)",
+          "url": "https://www.commodityonline.com/mandiprices/wheat",
+          "snippet": "Next week (09 Dec'26 - 15 Dec'26)\n| Commodity | Arrival Date | Variety | State | District | Market | Min Price | Max Price | Avg price | Mobile App |\n|---|---|---|---|---|---|---|---|---|---|\n| Wheat | 08/12/2026 | Local | Karnataka | Bengaluru | Bengaluru | Rs 4800 / Quintal | Rs 5200 / Quintal | Rs 5000 / Quintal | Get Free Alert |\n| Wheat | 08/12/2026 | Mill Quality | Madhya Pradesh | Bhopal | ",
           "date": null
         },
         {
-          "title": "Agritech Platform & B2B Marketplace for Farmers in India - Krishi Dunia",
-          "url": "https://www.krishidunia.com/en",
-          "snippet": "# Today’s Mandi Prices, Weather & Egg Rates\n## Quick Services for Farmers\n🚜  \n\\\nTractors & Agricultural Equipment Find prices and detailed information on tractors, harvesters, implements and tractor tyres.\n\n## Today’s Mandi Prices for Crops\n\nToday’s minimum and maximum mandi prices for major crops.\n\nView All Mandi Rates →\n\n### Tomato Mandi Rates\n\nKeshopur, Delhi\n\nToday\n\nMinimum Price\n\n↓ ₹1,400\n\nMa",
+          "title": "Bengaluru APMC, Karnataka Leads as Top Mandi for Methi Seeds Prices",
+          "url": "https://mandipulse.com/mandi-update/methi-seeds/top-mandi/bengaluru-apmc/2026-12-07",
+          "snippet": "On 07 Dec 2026, Bengaluru APMC, Karnataka emerged as the top-performing mandi for Methi Seeds, recording the highest traded price of ₹11,750 per quintal. Among all reporting markets, this mandi outperformed peers, setting the benchmark for the day.\n\nWhen a single mandi leads the price chart across the network, it signals strong competitive bidding, quality arrivals, and robust buyer participation ",
           "date": null
         },
         {
-          "title": "Karhi Mandi Prices Today | NaPanta®",
-          "url": "https://translate.google.com/translate?u=https%3A%2F%2Fwww.napanta.com%2Fmarket-price%2Fmadhya-pradesh%2Fkhargone%2Fkarhi%2F&hl=hi&sl=en&tl=hi&client=srp",
-          "snippet": "# Karhi Mandi Prices Today\n## Today's Prices\n### Vegetables\nAPMC records all prices in ₹/quintal (100 kg). Vegetables like tomato, bhindi, brinjal, cabbage etc. are physically traded by kg in most mandis — divide by 100 for ₹/kg equivalent.",
+          "title": "Wheat Price Today in Samastipur District - Latest Market Rates & Trends",
+          "url": "https://commodityonline.com/mandiprices/district/bihar/samastipur/wheat",
+          "snippet": "Contact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Wheat price in Samastipur is ₹24.5 per kg as of 05 Dec '26\n\nThe mandi rate of Wheat in",
+          "date": null
+        }
+      ],
+      "mandi_insight": {
+        "crop": "Wheat",
+        "state": "Karnataka",
+        "as_of_date": "2026-12-13",
+        "is_stale": false,
+        "latest_modal_inr": 4122,
+        "latest_market": "Karnataka",
+        "msp_inr": 2610,
+        "msp_season": "Rabi 2027-28",
+        "diff_inr": 1512,
+        "diff_pct": 57.9,
+        "msp_status": "above_msp",
+        "records": [
+          {
+            "market": "Karnataka",
+            "district": "Karnataka",
+            "commodity": "Wheat",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 4122
+          }
+        ]
+      }
+    },
+    "karnataka:tomato": {
+      "state": "Karnataka",
+      "crop": "Tomato",
+      "fetched_at": 1797146409,
+      "as_of_date": "2026-12-13",
+      "source": "Live Mandi Web Report (Tavily)",
+      "stale_note": null,
+      "summary": "The sources provide the Tomato mandi price in Karnataka as ₹22.28 per kg and ₹2228.2 per quintal as of 11 Dec '26. In Karad, Tomato prices ranged from ₹500 to ₹1,500 per quintal, with an average modal price of ₹1,185/quintal. In Nashik, the average modal price of Tomato is ₹450 per quintal (100 KG), approximately ₹4.5 per KG. These prices vary by market and arrival volume.",
+      "data": [
+        {
+          "title": "Tomato market price Today (12 December 2026)",
+          "url": "https://www.commodityonline.com/mandiprices/tomato",
+          "snippet": "1\\. What will happen to the price of Tomato in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Tomato price is ₹22.",
+          "date": null
+        },
+        {
+          "title": "Tomato Price in Karad Mandi - ₹12/Kg",
+          "url": "https://www.napanta.com/commodity-agri-market/maharashtra/tomato/karad",
+          "snippet": "Tomato prices at Karad ranged from ₹500 to ₹1,500 per quintal, with an average modal price of ₹1,185/quintal.",
+          "date": null
+        },
+        {
+          "title": "Tomato (Tamatar) Rate/Price Today in Nashik: ₹450/Qtl…",
+          "url": "https://www.kisandeals.com/mandiprices/district/TOMATO/NASHIK/ALL",
+          "snippet": "Today's average modal price of Tomato in Nashik is ₹450 per quintal (100 KG), approximately ₹4.5 per KG. Prices vary by market and arrival volume.",
           "date": null
         }
       ],
       "mandi_insight": {
         "crop": "Tomato",
-        "state": "Punjab",
-        "as_of_date": "2026-12-11",
+        "state": "Karnataka",
+        "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 1000,
-        "latest_market": "Kolar APMC",
+        "latest_modal_inr": 1500,
+        "latest_market": "Karad",
         "msp_inr": null,
         "msp_season": null,
         "diff_inr": null,
@@ -1089,22 +1385,22 @@
         "msp_status": null,
         "records": [
           {
-            "market": "Kolar APMC",
-            "district": "Punjab",
+            "market": "Karad",
+            "district": "Karnataka",
             "commodity": "Tomato",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 1000
+            "modal_inr": 1500
           },
           {
-            "market": "Pudukkottai",
-            "district": "Punjab",
+            "market": "Nashik",
+            "district": "Karnataka",
             "commodity": "Tomato",
-            "date": "2026-12-11",
+            "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 3000
+            "modal_inr": 450
           }
         ]
       }
@@ -1133,46 +1429,34 @@
         "पीला रतुआ",
         "रतुआ"
       ],
-      "summary": "ICAR-IIWBR Wheat Advisory: Scout wheat fields regularly in cool, humid winter weather for yellow/stripe rust (yellow powdery stripes parallel to leaf veins). Avoid excess urea/nitrogen and waterlogging. Irrigate at critical stages (CRI at 21 days, tillering, jointing, flowering, milking). For rust outbreaks, consult nearest KVK/agriculture office and follow label-approved fungicide instructions. For managing wheat yellow stripe rust in India, ICAR research recommends Tebuconazole 50% EC to reduce incidence by up to 74.92% within 14 days of spraying. The cheapest ICAR-recommended cure is Propiconazole 25% EC generic at Rs.80–Rs.120 per acre, which should be sprayed twice: first at the flag leaf stage and again 14 days later. For irrigation, ICAR-IIWBR emphasizes the importance of the first irrigation after 20–25 days of sowing. For fertilizer, Sri Karan Narendra Agriculture University recommends 125 kg nitrogen + 25 kg P2O5 + 37 kg K2O per hectare for higher productivity in wheat.",
+      "summary": "ICAR-IIWBR Wheat Advisory: Scout wheat fields regularly in cool, humid winter weather for yellow/stripe rust (yellow powdery stripes parallel to leaf veins). Avoid excess urea/nitrogen and waterlogging. Irrigate at critical stages (CRI at 21 days, tillering, jointing, flowering, milking). For rust outbreaks, consult nearest KVK/agriculture office and follow label-approved fungicide instructions. The sources indicate that wheat stripe rust (yellow rust) is a significant concern in North India's cooler wheat-growing zones, affecting approximately 10 million hectares under cool, wet conditions. The Indian Institute of Wheat and Barley Research (ICAR-IIWBR) provides specific irrigation and nutrient management advice for wheat cultivation, recommending critical irrigations at the CRI stage and heading/milk stage, and a nutrient balance involving basal phosphorus and potassium with split nitrogen top-dressings. However, the sources do not provide a definitive answer regarding specific irrig",
       "sources": [
         {
           "title": "ICAR-Indian Institute of Wheat and Barley Research (IIWBR)",
           "url": "https://iiwbr.icar.gov.in/"
         },
         {
-          "title": "Crop Diseases Indian Farmers 2026 – Top 5 And Cheapest Cures",
-          "url": "https://www.agrijob.in/crop-diseases-indian-farmers-2026-cheapest-cure",
+          "title": "Leaf Disease Detection in Crops",
+          "url": "https://www.leher.ag/feeds/blog/leaf-disease-detection",
           "date": null,
-          "snippet": "# Crop Diseases Threatening Indian Farmers 2026 – Top 5 and Cheapest Cures\n## Disease 2 — Wheat Yellow Rust (Stripe Rust): Silent Yield Thief of North India\nWheat Yellow Rust, caused by the fungus Puccinia striiformis, has emerged as one of the most serious threats to wheat in North India’s Rabi season. It has earned t"
+          "snippet": "# Key Takeaways\n- Diseased leaves show visual signs including discoloration, spots, powdery coatings, wilting, curling, and premature leaf drop — catch them early.\n- Key diseases affecting Indian crops: rice blast, bacterial leaf blight, wheat rust, tomato early and late blight, potato late blight, and cotton leaf curl"
         },
         {
-          "title": "गेहूं की उन्नत खेती — बुवाई 1–25 नवंबर, नई किस्में (2026)",
-          "url": "https://krashimitra.in/articles/gehun-unnat-kheti",
+          "title": "Wheat Crop Advisory – iiwbr",
+          "url": "https://iiwbr.org.in/crop-advisory",
           "date": null,
-          "snippet": "# गेहूं की उन्नत खेती Improved Wheat Cultivation — Sowing, Varieties & Irrigation\n## भूमिका\nजाता है। दूसरी बड़ी बात — पहली सिंचाई (CRI अवस्था) गेहूं की सबसे कीमती सिंचाई है, और यह बुवाई के लगभग 20–25 दिन बाद देनी होती है, चाहे खेत में नमी दिख रही हो। इस लेख में बुवाई का सही समय, ICAR-IIWBR करनाल की नई किस्में, बीज दर, "
+          "snippet": "Skip to content iiwbr होम/Home बारे में/About एआईसीआरपी/AICRP Regional Stations मेगा यूनिवर्सिटी/Mega University कर्मचारी/Staff घटनाएँ/Events सॉव्बार/SAWBAR समाचार/Media Release सीड पोर्टल/Seed Portal Training/Dissertation संपर्क/Contact Us iiwbr About Administrative Administrative Administrative Anti-ragging Squad Con"
         },
         {
-          "title": "Wheat (Gehun) Farming in India: Schedule, Fertilizer & SOP – Utkarsh Agrochem Pvt ltd.",
-          "url": "https://utkarshagro.com/blogs/crop-guides/wheat-gehun-farming-schedule-fertilizer-sop-india",
+          "title": "Bansi Gold Durum Wheat Seed: High-Yield Cultivation Guide | KisanPe",
+          "url": "https://kisanpe.com/guide/bansi-gold",
           "date": null,
-          "snippet": "# Quick answer\nSow on time with a suitable variety, treat seed with Trichoz-P and Azotoz/Phosphoz (or Microbes), split urea over the first two or three irrigations, never miss irrigation at crown root initiation (about day 21), add zinc on rice–wheat soils, watch for yellow rust and aphids, and spray NPK 13:00:45 with "
-        },
-        {
-          "title": "Sri Karan Narendra Agriculture University, Jobner",
-          "url": "https://www.sknau.ac.in/technologies",
-          "date": null,
-          "snippet": "# Technologies Developed\n## Production & Protection Technologies (2020-21 to 2024-25)\nKharif 2022\n\n32For higher productivity and maximum net returns in wheat crop sown in Jaipur and Dausa area, 125 kg nitrogen + 25 kg P2O5 + 37 kg K2O per hectare is recommended.Rabi 2022-23\n\n33Two foliar sprays with fungicide Tebuconaz"
+          "snippet": "# Nutrient Management, Irrigation, and Mandi Marketing\n- Critical irrigations: Apply irrigations at CRI stage (20 to 25 days after sowing) and heading/milk stage\n- Nutrient balance: Apply basal phosphorus and potassium with split nitrogen top-dressings\n- Mandi marketing: Check live wholesale durum wheat prices on the K"
         }
       ],
-      "excerpts": [
-        {
-          "title": "https://www.sknau.ac.in/technologies",
-          "url": "https://www.sknau.ac.in/technologies",
-          "excerpt": "श्री कर्ण नरेंद्र कृषि विश्वविद्यालय, जोबनेरश्री कर्ण नरेंद्र कृषि विश्वविद्यालय, जोबनेर\n(established by Govt. of Rajasthan under Agriculture University, Jobner Act 20 of 2013, Bill No 39)\nICAR AccreditedUGC 2(f) Recognized\nशुभ दोपहरGood Afternoon\nPM IST\nशुक्रवार, 11 दिसंबर 2026Fri, 11 Dec 2026"
-        }
-      ],
-      "as_of_date": "2026-12-11",
-      "fetched_at": 1796973638,
+      "excerpts": [],
+      "as_of_date": "2026-12-12",
+      "fetched_at": 1797077881,
       "synced": true
     },
     "rabi_msp_low_cost_crops": {
@@ -1208,7 +1492,7 @@
         "कौन सी फसल",
         "रबी"
       ],
-      "summary": "Official CCEA MSP Rates (PIB): Rabi 2027-28 (approved 30 Sept 2026) — Wheat Rs 2610/quintal, Gram (Chana) Rs 5958/quintal, Rapeseed & Mustard Rs 6613/quintal, Lentil (Masur) Rs 7390/quintal, Barley Rs 2286/quintal, Safflower Rs 7215/quintal. Kharif 2026-27 (approved 13 May 2026) — Paddy Common Rs 2441/quintal, Soybean Yellow Rs 5708/quintal, Cotton Medium Staple Rs 8267/quintal (Long Staple Rs 8667), Maize Rs 2410/quintal, Tur Rs 8450/quintal, Moong Rs 8780/quintal, Groundnut Rs 7517/quintal, Bajra Rs 2900/quintal, Jowar Hybrid Rs 4023/quintal. Low-cost winter crops include Chickpea/Gram (low irrigation, nitrogen-fixing), Mustard, Lentil, and leafy coriander/fenugreek. The sources indicate that the Indian government has approved increased Minimum Support Prices (MSPs) for all mandated Rabi crops for the Rabi Marketing Season 2027-28, with the highest absolute increase announced for safflower at ₹675 per quintal, followed by rapeseed & mustard at ₹413 per quintal, lentil (masur) at ₹390 per quintal, and barley at ₹136 per quintal. MSPs for wheat and gram have also been increased compa",
+      "summary": "Official CCEA MSP Rates (PIB): Rabi 2027-28 (approved 30 Sept 2026) — Wheat Rs 2610/quintal, Gram (Chana) Rs 5958/quintal, Rapeseed & Mustard Rs 6613/quintal, Lentil (Masur) Rs 7390/quintal, Barley Rs 2286/quintal, Safflower Rs 7215/quintal. Kharif 2026-27 (approved 13 May 2026) — Paddy Common Rs 2441/quintal, Soybean Yellow Rs 5708/quintal, Cotton Medium Staple Rs 8267/quintal (Long Staple Rs 8667), Maize Rs 2410/quintal, Tur Rs 8450/quintal, Moong Rs 8780/quintal, Groundnut Rs 7517/quintal, Bajra Rs 2900/quintal, Jowar Hybrid Rs 4023/quintal. Low-cost winter crops include Chickpea/Gram (low irrigation, nitrogen-fixing), Mustard, Lentil, and leafy coriander/fenugreek. For the 2027-28 Rabi Marketing Season, the Indian government has set the Minimum Support Prices (MSP) for various crops. The MSP for wheat is Rs. 2,610 per quintal, barley at Rs. 2,286, gram (chickpea) at Rs. 5,958, lentil (masur) at Rs. 7,390, rapeseed & mustard at Rs. 6,613, and safflower at Rs. 7,215. The increase in MSP for these crops ranges from Rs. 25 for wheat to Rs. 675 for safflower. The expected margin over ",
       "sources": [
         {
           "title": "Department of Agriculture & Farmers Welfare (MSP & Crops)",
@@ -1219,27 +1503,33 @@
           "url": "https://pib.gov.in/"
         },
         {
-          "title": "Download - Press Information Bureau",
-          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/nov/doc_10400_20261106_19520601.pdf",
+          "title": "[PDF] Cabinet approves Minimum Support Prices (MSP) for rabi crops for ...",
+          "url": "https://www.faidelhi.org/wp-content/uploads/2025/10/0310_Part_7.pdf",
           "date": null,
-          "snippet": "On 30 September 2026, the Government approved increased MSPs for all mandated Rabi crops for the Rabi Marketing Season (RMS) 2027-28, with an estimated ₹90,962 crore to be paid to farmers for 324 lakh metric tonnes (MT) of produce. The expanding scale of MSP support is reflected in procurement trends and payments over "
+          "snippet": "The absolute highest increase in MSP has been announced for Safflower at Rs.600 per quintal followed by Lentil (Masur) at Rs.300 per quintal. For Rapeseed & Mustard, gram, barley, and wheat, there is an increase of Rs.250 per quintal, Rs.225 per quintal, Rs.170 per quintal and Rs.160 per quintal respectively. Minimum S"
         },
         {
-          "title": "RESTRICTED - WT/TPR/S/488 26 May 2026",
-          "url": "https://www.wto.org/english/news_e/news_docs/S488_e.pdf",
+          "title": "MSP 2026: Minimum Support Price New List — Wheat Rs 2,610, Mustard Rs 6,613, Full Guide - GramSuvidha",
+          "url": "https://gramsuvidha.co.in/en/msp-2026-minimum-support-price-new-list-guide",
           "date": null,
-          "snippet": "Production cost constitutes one of the parameters in MSP determination, with MSPs for all mandated crops set at a minimum of 1.5 times of the \"all‑India\" weighted average production cost. Both the central and state governments purchase these crops at MSPs. For pulses, oilseeds and copra, procurement is capped at 25% of"
+          "snippet": "# MSP 2026: Minimum Support Price New List — Wheat Rs 2,610, Mustard Rs 6,613, Full Guide\n## Rabi MSP 2027-28\nSeason: Rabi Marketing Season 2027-28. Approved: 30 September 2026. Source: PIB.\n| Crop | MSP (Rs per quintal) |\n| --- | --- |\n| Wheat | 2610 |\n| Barley | 2286 |\n| Gram | 5958 |\n| Lentil (Masur) | 7390 |\n| Rape"
         },
         {
-          "title": "Farmitra Article | Mandi News and Agri Market Insights",
-          "url": "https://farmitra.com/mandi-analyzer/news/article?slug=december-2026-mandi-outlook-winter-demand-and-commodity-prices",
+          "title": "Guaranteed returns ranging from 50% to 106% over production cost: PM Modi's 'Farmer Welfare' pledge further strengthened, says Shivraj Singh Chouhan",
+          "url": "https://aninews.in/news/national/general-news/guaranteed-returns-ranging-from-50-to-106-over-production-cost-pm-modis-farmer-welfare-pledge-further-strengthened-says-shivraj-singh-chouhan20260930194109",
           "date": null,
-          "snippet": "AgriMarket Live Mandi Rate Agri News Mandi Analyzer (Mandi Intel) Arrival Heatmap MSP Tracker Login / Register ★ MANDI NEWS APP Verified App Farmitra Mandi Intel 4.8 • शीर्ष रेटिंग सरकारी एवं किसान योजना समाचार सरकारी एवं किसान योजना समाचार एवं मौसम सूचना AI इनसाइट्स एवं मंडी अपडेट GET IT ON Google Play डाउनलोड Loading"
+          "snippet": "\"Regarding the MSP for the six notified Rabi crops, wheat, barley, gram (chickpea), lentil, mustard/rapeseed, and safflower, the rates for the 2027-28 season have been announced. These MSPs have been set by providing a 106% margin over the A2+FL cost. For wheat, the MSP has been increased by approximately ₹25 per quint"
         }
       ],
-      "excerpts": [],
-      "as_of_date": "2026-12-11",
-      "fetched_at": 1796973647,
+      "excerpts": [
+        {
+          "title": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2316956&reg=48&lang=2",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2316956",
+          "excerpt": "The Cabinet Committee on Economic Affairs (CCEA), chaired by the Prime Minister Shri Narendra Modi, has approved the increase in the Minimum Support Prices (MSP) for all mandated Rabi Crops for Marketing Season 2027-28.\nGovernment has increased the Minimum Support Prices (MSP) of Rabi Crops for Marketing Season 2027-28, to ensure remunerative prices to the growers for their produce. The absolute highest increase in MSP has been announced for Safflower at Rs.675 per quintal followed by Rapeseed & Mustard at Rs.413 per quintal. For Lentil (Masur), barley, gram, and wheat, there is an increase of Rs.390 per quintal, Rs.136 per quintal, Rs.83 per quintal and Rs.25 per quintal respectively.\nMinimum Support Prices for all Rabi crops for Marketing Season 2027-28\n(Rs.per quintal)\n| S. No. | Crops | MSP RMS 2027-28 | Cost* of Production RMS 2027-28 | Margin over cost (in percent) | MSP RMS 2026-27 | Increase in MSP (Absolute) | \n| 1 | Wheat | 2610 | 1264 | 106 | 2585 | 25 | \n| 2 | Barley | 2286 | 1447 | 58 | 2150 | 136 | \n| 3 | Gram | 5958 | 3751 | 59 | 5875 | 83 | \n| 4 | Lentil (Masur) | 739"
+        }
+      ],
+      "as_of_date": "2026-12-12",
+      "fetched_at": 1797077884,
       "synced": true
     },
     "govt_schemes_subsidies": {
@@ -1275,7 +1565,7 @@
         "फसल बीमा",
         "कुसुम"
       ],
-      "summary": "Key central farmer schemes: (1) PM-KISAN provides Rs 6000 per year in three installments via DBT — verify e-KYC and beneficiary status on pmkisan.gov.in; (2) PMFBY covers crop yield losses from weather/pests — enroll before seasonal cut-off on pmfby.gov.in; (3) PM-KUSUM & Per Drop More Crop (PMKSY) offer subsidies on solar pumps and drip/sprinkler micro-irrigation via state agriculture portals. The sources provide details on the PM-KISAN, PMFBY, and PM-KUSUM schemes. PM-KISAN offers ₹6,000 a year in three installments of ₹2,000 to farmers' bank accounts. PMFBY provides crop insurance against drought, flood, pests, and disease, with farmers paying a small fixed share of the premium. PM-KUSUM offers a 60% subsidy on solar pumps, with farmers paying only 10% of the cost and having the option to take out a 30% bank loan. The scheme also includes provisions for leasing land for solar power generation, offering farmers rental income. The application deadline for PM-KUSUM is March 31, 2026.",
+      "summary": "Key central farmer schemes: (1) PM-KISAN provides Rs 6000 per year in three installments via DBT — verify e-KYC and beneficiary status on pmkisan.gov.in; (2) PMFBY covers crop yield losses from weather/pests — enroll before seasonal cut-off on pmfby.gov.in; (3) PM-KUSUM & Per Drop More Crop (PMKSY) offer subsidies on solar pumps and drip/sprinkler micro-irrigation via state agriculture portals. The sources provide details on the PM-KISAN, PMFBY, and PM-KUSUM schemes. PM-KISAN offers Rs 6,000 per year in three installments of Rs 2,000 to landholding farmer families, excluding certain groups, and can be applied through pmkisan.gov.in, the PM-KISAN app, or CSCs. PMFBY provides crop insurance with premiums as low as 2% for Kharif crops, 1.5% for Rabi crops, and 5% for commercial/horticulture, available to all farmers growing notified crops in notified areas, including tenants/sharecroppers, through pmfby.gov.in, banks, CSCs, or insurers. PM-KUSUM offers a 60% subsidy on solar pumps for f",
       "sources": [
         {
           "title": "PM-KISAN Official Portal",
@@ -1290,21 +1580,21 @@
           "url": "https://www.myscheme.gov.in/"
         },
         {
+          "title": "Agriculture Subsidy Schemes in India: Eligibility & How to Apply",
+          "url": "https://www.katyayaniorganics.com/blog/agriculture-subsidy-schemes-in-india",
+          "date": null,
+          "snippet": "# Agriculture Subsidy Schemes in India at a Glance (2026)\n|  |  |  |  |\n|---|---|---|---|\n| Scheme | Main Benefit | Who Is Eligible | Where to Apply |\n| PM-KISAN | Rs 6,000 per year in 3 installments of Rs 2,000 | Landholding farmer families (with exclusions) | pmkisan.gov.in, PM-KISAN app, CSC |\n| PMFBY (crop insuranc"
+        },
+        {
           "title": "Farmer Schemes in India 2026 — PM-KISAN, PMFBY & More",
           "url": "https://agrivisionai.org/blog/government-schemes-for-farmers-2026-india",
           "date": null,
           "snippet": "# Government Schemes for Farmers in India (2026): A Simple Guide\n## How to apply — and not miss out\n| Scheme | What it gives | Where to apply |\n|---|---|---|\n| PM-KISAN | ₹6,000 a year, in three instalments of ₹2,000, paid to your bank account | pmkisan.gov.in or a Common Service Centre |\n| PMFBY | Crop insurance again"
-        },
-        {
-          "title": "PM-KUSUM Solar Pump — India Central Scheme 2026",
-          "url": "https://schemesinindia.in/blog/pm-kusum-yojana-solar-pump-subsidy-2026-apply-online",
-          "date": null,
-          "snippet": "# Farmer benefits at a glance\n|  |  |\n|---|---|\n| Scheme Name | PM-KUSUM Solar Pump Scheme 2026 — 60% Subsidy on Solar Pumps for Farmers |\n| Launched By | Government of India |\n| Launch Year | 2019 |\n| Benefit | 60% subsidy (30% central + 30% state) on solar pumps — farmer pays only 10% cost + 30% bank loan option |\n| "
         }
       ],
       "excerpts": [],
-      "as_of_date": "2026-12-11",
-      "fetched_at": 1796973650,
+      "as_of_date": "2026-12-12",
+      "fetched_at": 1797077887,
       "synced": true
     },
     "onion_tomato_horticulture": {
@@ -1340,7 +1630,7 @@
         "भंडारण",
         "सड़न"
       ],
-      "summary": "ICAR Horticulture Advisory: For tomato yellow leaf spots/early blight, remove lower infected leaves, avoid overhead irrigation, ensure drainage, and check for whiteflies/mites under leaves before using KVK-recommended sprays. For onion thrips & purple blotch, use blue/yellow sticky traps, drip irrigation, and cure bulbs thoroughly in ventilated shade before storage. For managing tomato yellow leaf spot blight, the sources recommend applying Trichoderma asperellum in soil and using Pseudomonas fluorescens to improve plant immunity. For onion thrips, Spinosad or Imidacloprid should be sprayed at the first sign. For purple blotch, Mancozeb or Carbendazim is advised. For storage rot management, improved storage solutions like naturally ventilated structures and multi-module onion storage systems can reduce storage losses up to 25%. The Bhima Raj variety developed by ICAR-DOGR, Pune, shows strong resistance to purple blotch and consistent yield across climatic",
+      "summary": "ICAR Horticulture Advisory: For tomato yellow leaf spots/early blight, remove lower infected leaves, avoid overhead irrigation, ensure drainage, and check for whiteflies/mites under leaves before using KVK-recommended sprays. For onion thrips & purple blotch, use blue/yellow sticky traps, drip irrigation, and cure bulbs thoroughly in ventilated shade before storage. Purple blotch in onion, caused by Alternaria porri, is a destructive fungal disease that can cause yield losses of 2.5 to 85 percent in India, according to ICAR-DOGR co-authors. It spreads fastest in warm, humid, wet weather, particularly affecting kharif and late kharif crops. Symptoms include small, water-soaked spots that turn brown and purple with dark rings, affecting leaves, seed stalks, and sometimes bulbs. Management strategies include using healthy seeds, crop rotation, removing infected debris, maintaining plant spacing, avoiding excessive nitrogen, preventing prolonged leaf wetness,",
       "sources": [
         {
           "title": "ICAR-Directorate of Onion and Garlic Research (DOGR)",
@@ -1351,33 +1641,27 @@
           "url": "https://www.iihr.res.in/"
         },
         {
-          "title": "Onion Farming in India: Complete Guide to Cost, Profit & Step-by-Step Cultivation (2026) - Agro Potli",
-          "url": "https://agropotli.com/onion-farming-in-india-complete-guide-2026",
+          "title": "Purple Blotch in Onion: Causes, Symptoms, Management",
+          "url": "https://www.katyayaniorganics.com/blog/purple-blotch-in-onion-causes-symptoms-management",
           "date": null,
-          "snippet": "# Step-by-Step Onion Farming Process (Practical Guide)\n## Step 7: Pest and Disease Management\n- Thrips — Most damaging pest; spray Spinosad or Imidacloprid at first sign\n- Purple Blotch — Fungal disease; spray Mancozeb or Carbendazim\n- Downy Mildew — Spray Metalaxyl at early stages\n- Stemphylium Blight — Apply Iprodion"
+          "snippet": "# Purple Blotch in Onion: Causes, Symptoms, Weather, Resistant Varieties and How to Manage It\nICAR-DOGR co-authors cite Indian yield losses of 2.5 to 85 percent. It spreads fastest in warm, humid, wet weather, which is why kharif and late kharif crops suffer most. Thrips feeding wounds help the fungus in. No onion vari"
         },
         {
-          "title": "Onion Farming Per Acre Yield — Can You Really Earn ₹1 Lakh Per Acre? - KisanPreneur",
-          "url": "https://kisanpreneur.in/onion-farming-per-acre-yield-earning",
+          "title": "Onion Disease Management: Symptoms, Causes and Control Methods – Khethari",
+          "url": "https://www.khethari.com/blogs/news/onion-disease-management-symptoms-control",
           "date": null,
-          "snippet": "# Variety Selection: The Decision That Changes Everything\n## 2. Bhima Raj\n- Developed by: ICAR-DOGR, Pune\n- Best for: All seasons, particularly Kharif; highly adaptable across India Realistic yield range: 100 – 130 quintals/acre\n- Maturity: 95–110 days\n- Key strengths: Strong resistance to purple blotch (Alternaria por"
+          "snippet": "# Onion Disease Management: Symptoms, Causes and Control Methods\n## Major Diseases of Onion\nThe following diseases commonly affect onion crops in different growing regions and seasons.\n\n## 1. Purple Blotch of Onion\n\nCausal organism:Alternaria porri\n\nPurple blotch is an important fungal disease of onion. It mainly affec"
         },
         {
-          "title": "Tomato Crop Pest & Disease Management: Complete Guide for Farmers – Bactostore",
-          "url": "https://www.peaklab.co.in/blogs/updates/tomato-crop-pest-disease-management-complete-guide-for-farmers",
+          "title": "Onion Diseases: Basal Rot & Purple Blotch | BSc Ag",
+          "url": "https://agridots.com/courses/bsc-agriculture/plant-pathology/disease-of-horticultural-crops-and-their-management/16-diseases-of-onion",
           "date": null,
-          "snippet": "# 🌿 Major Diseases in Tomato & Their Detailed Control\n## 🍂 1. Wilt & Root Rot (Most Dangerous Soil Disease)\n### ✅ Management Strategy:\n- Apply Trichoderma asperellum in soil to suppress harmful fungi\n- Use Pseudomonas fluorescens to improve plant immunity\n- Ensure proper drainage, as waterlogging increases disease seve"
+          "snippet": "# 📈 Diseases of Onion\n## Mode of spread and survival\nInfection occurs through the root either directly or through wounds.\n\n## Management\n\nGrowers must follow crop rotation and harvested bulbs must be thoroughly cured to\n\nreduce potential storage losses. Onions are very sensitive to low soil copper levels. In order to\n\n"
         }
       ],
-      "excerpts": [
-        {
-          "title": "https://icar.org.in/en/multi-module-onion-storage-system-breakthrough-research-boon-onion-growers",
-          "url": "https://icar.org.in/en/multi-module-onion-storage-system-breakthrough-research-boon-onion-growers",
-          "excerpt": "Onion is one of the most important commercial vegetable crops in India and an essential component of the Indian diet. India is among the world's leading onion-producing countries, and the crop plays a significant role in farmers' livelihoods, agricultural trade, food supply and consumer price stability.\nAccording to the Agricultural Statistics at a Glance (2025), onion cultivation in India covered approximately 1.98 million hectares’ area during 2024–25, with a total production of about 30.80 million tonnes. Over the past five decades, onion cultivation in India has shown a strong increasing trend, with area expanding from about 0.12 million hectares in the 1960s to over 1.9 million hectares and production rising more than tenfold due to improved varieties, irrigation, and better agronomic practices, although recent fluctuations have been observed due to climatic variability and market factors.\nDespite this substantial production, ensuring a continuous supply of good-quality onions throughout the year remains a major national challenge because of seasonal harvesting, inadequate stora"
-        }
-      ],
-      "as_of_date": "2026-12-11",
-      "fetched_at": 1796973653,
+      "excerpts": [],
+      "as_of_date": "2026-12-12",
+      "fetched_at": 1797077890,
       "synced": true
     },
     "pulses_oilseeds_cotton_sugarcane": {
@@ -1420,7 +1704,7 @@
         "माहू",
         "मिश्रित खेती"
       ],
-      "summary": "IPM & Nutrient Advisory: Install pheromone traps and bird perches early for chickpea pod borer (Helicoverpa) and cotton pink bollworm; use neem-based (Azadirachtin) sprays at early egg/larval stage. Practice intercropping (e.g. chickpea + coriander/linseed, sugarcane + onion/gram) and soil-test-based balanced NPK + organic FYM application. The sources mention integrated pest management (IPM) techniques for various crops, including cotton, chickpea, and sugarcane, emphasizing the use of pheromone traps and selective insecticides for pest control. The ICAR Annual Report 2025-26 highlights the use of AI-enabled smart pheromone traps for real-time monitoring of pink bollworm in cotton in Punjab. The NITI Aayog document provides guidelines for pest management, including the use of pheromone traps and specific sprays for different pests. The Crop Health Remedies guide discusses IPM principles and specific bio-insecticides for pest con",
+      "summary": "IPM & Nutrient Advisory: Install pheromone traps and bird perches early for chickpea pod borer (Helicoverpa) and cotton pink bollworm; use neem-based (Azadirachtin) sprays at early egg/larval stage. Practice intercropping (e.g. chickpea + coriander/linseed, sugarcane + onion/gram) and soil-test-based balanced NPK + organic FYM application. The sources mention Integrated Pest Management (IPM) practices for controlling insect pests, including pheromone traps for moths and other insects, and the use of specific bio-insecticides like Beauveria bassiana for caterpillars and borers. They also provide details on spraying mixtures for pest control, such as mixing Brahmastra and Agniastra for pest management and using buttermilk for fungus/virus control in sugarcane. However, the sources do not provide specific information on managing the ICAR chickpea pod borer, soybean caterpillar, cotton pink bollworm, or sugarcane drip fertilizer man",
       "sources": [
         {
           "title": "Indian Council of Agricultural Research (ICAR)",
@@ -1429,12 +1713,6 @@
         {
           "title": "TNAU Agritech Crop Protection Portal",
           "url": "https://agritech.tnau.ac.in/agriculture/"
-        },
-        {
-          "title": "report annual - 2025-26 - ICAR",
-          "url": "https://icar.org.in/sites/default/files/2026-11/ICAR%20Annual%20Report%202025-26%20English.pdf",
-          "date": null,
-          "snippet": "Non- waterlogged condition ICAR ANNUAL REPORT 2025-26 40 Crop Management Crop Protection Real-time monitoring of the pink bollworm in cotton using AI Smart pheromone trap in Punjab: A success story: The ICAR-Central Institute for Cotton Research (CICR), Nagpur has deployed AI-enabled smart pheromone traps on a pilot sc"
         },
         {
           "title": "NITI Aayog",
@@ -1447,6 +1725,12 @@
           "url": "https://www.katyayaniorganics.com/blog/crop-health-remedies-to-increase-yield",
           "date": null,
           "snippet": "# How do you control insect pests without spraying blindly?\nFAO defines IPM as careful consideration of all available pest control techniques and then integration of appropriate measures. Scouting your field, protecting natural enemies and spraying only when needed fit that approach. The ICAR cotton trials below cut sp"
+        },
+        {
+          "title": "Laisha Lens: December 2026 for farmers and agri students",
+          "url": "https://laisha.ai/lens/2026-12",
+          "date": null,
+          "snippet": "A field of lettuce plants with pale green leaves growing in close, even rows, ready for harvesting.\n\n### Lettuce\n\nTo harvest\n\nA published source records real harvest maturity anywhere from about 65 to 130 days depending on the real type and market -- a fast baby-leaf cut at the short end, a full crisphead at the long e"
         }
       ],
       "excerpts": [
@@ -1456,8 +1740,8 @@
           "excerpt": "Choose Report Type\nPublication Date\nReport Upload\nDownload\n  (9.83 MB)\nvertical\nAgriculture Technology\nPDF Text\nEmpowering Farmers: \nNatural Farming Training Toolkit \n& Best Practices Guide\nTraining Manual for Farmers and Extension Officers EMPOWERING FARMERS: NATURAL FARMING TRAINING TOOLKIT AND BEST \nPRACTICES GUIDE\nPublished: February 2026\nISBN : 978-81-991080-0-4\nDISCLAIMER:\nThis training manual has been prepared based on information and inputs received from State \nDepartments of Agriculture, Krishi Vigyan Kendras (KVKs), Agricultural Universities, and relevant \nnon-governmental organizations. Neither NITI Aayog nor the authors shall be held responsible \nor liable for any loss, damage, or consequences arising from the use or interpretation of the \ninformation contained in this publication.\nAUTHORS:\nDr. Neelam Patel \nSenior Adviser, NITI Aayog\nShri Paremal Banafarr \nConsultant Grade-I, NITI Aayog\nShri Somnath Choudhary \nConsultant Grade-II, NITI Aayog Empowering Farmers: \nNatural Farming Training Toolkit \n& Best Practices Guide\nTraining Manual for Farmers and Extension Officers   "
         }
       ],
-      "as_of_date": "2026-12-11",
-      "fetched_at": 1796973666,
+      "as_of_date": "2026-12-12",
+      "fetched_at": 1797077896,
       "synced": true
     },
     "fodder_fallow_allied_income": {
@@ -1489,11 +1773,17 @@
         "मशरूम",
         "साइड इनकम"
       ],
-      "summary": "Fallow Land & Fodder Income (ICAR-IGFRI): Farmers can earn steady low-cost income from perennial fodder grasses like Super Napier, Marvel, or Stylo/Subabul sold to local dairy farmers, harvesting natural dry fodder/hay, leasing grazing/fodder plots, or running low-space allied units like oyster mushroom bags, vermicompost beds, or backyard poultry. The sources do not provide specific information about ICAR IGFRI fodder grass Napier Marvel grass fallow land dairy mushroom farm side income in India. The first source discusses integrated farming systems in the Andaman and Nicobar Islands, mentioning coconut-cum-fodder-cum-milch cattle and the profitability of raising fodder grass in coconut gardens. The second source provides information about ICAR, identifying it as a company based in France focused on materials testing and characterization, not related to agricultural farming systems in India. No direct connection or specific details abou",
+      "summary": "Fallow Land & Fodder Income (ICAR-IGFRI): Farmers can earn steady low-cost income from perennial fodder grasses like Super Napier, Marvel, or Stylo/Subabul sold to local dairy farmers, harvesting natural dry fodder/hay, leasing grazing/fodder plots, or running low-space allied units like oyster mushroom bags, vermicompost beds, or backyard poultry. The ICAR Indian Grassland and Fodder Research Institute (IGFRI) focuses on forage crops and grassland ecosystems, aiming to promote sustainable livestock production and increase farmers' income through enriched grassland resources and assured supply of quality fodder. The institute conducts field demonstrations showcasing high-yielding varieties and promotes the use of improved fodder seed varieties through milk cooperatives and farmers' unions. While the sources do not provide specific information on integrating dairy mushroom farms into fallow land as a side income in India, they do highligh",
       "sources": [
         {
           "title": "ICAR-Indian Grassland and Fodder Research Institute (IGFRI)",
           "url": "https://igfri.icar.gov.in/"
+        },
+        {
+          "title": "icar-indian grassland and fodder research institute (igfri): ...",
+          "url": "https://www.journalijdr.com/sites/default/files/issue-pdf/30842.pdf",
+          "date": null,
+          "snippet": "IGFRI main focuses on:  Research in forage crops and grassland ecosystems  Technology dissemination for year-round fodder production  Human resource development in fodder science Vision of IGFRI: To promote sustainable livestock production and increase farmers' income through enriched grassland resources and assured"
         },
         {
           "title": "Cropping and Farming Systems - DOKUMEN.PUB",
@@ -1503,8 +1793,8 @@
         }
       ],
       "excerpts": [],
-      "as_of_date": "2026-12-11",
-      "fetched_at": 1796973668,
+      "as_of_date": "2026-12-12",
+      "fetched_at": 1797077899,
       "synced": true
     }
   },
@@ -1534,6 +1824,57 @@
       ],
       "as_of_date": "2026-12-10",
       "fetched_at": 1796922080
+    },
+    "brown disease fungal india leaf panicle spots symptoms tomato wilt": {
+      "query": "tomato leaf yellowing brown spots fungal disease panicle wilt symptoms India",
+      "keywords": [
+        "brown",
+        "disease",
+        "fungal",
+        "india",
+        "leaf",
+        "panicle",
+        "spots",
+        "symptoms",
+        "tomato",
+        "wilt",
+        "yellowing"
+      ],
+      "summary": "The sources indicate that tomato leaf yellowing with brown spots in India is often due to fungal diseases such as Fusarium wilt caused by Fusarium oxysporum, which leads to yellowing and wilting of lower leaves. Verticillium wilt, characterized by V-shaped yellow lesions progressing to brown, and early blight, marked by brown spots with target-like rings on older foliage, are also mentioned. These diseases are favored by specific environmental conditions like cool temperatures and wet, humid conditions. The sources do not provide a definitive answer on panicle wilt symptoms in India.",
+      "sources": [
+        {
+          "title": "Reasons why tomato leaves might turn yellow | Cropaia",
+          "url": "https://cropaia.com/blog/yellow-leaves-on-tomato",
+          "snippet": "# Reasons why tomato leaves might turn yellow\n## FUNGAL DISEASES\nVerticillium wilt – symptoms include V-shaped yellow lesions between veins, that progress to brown lesions. Symptoms first appear on lower leaves, starting from the margin of the leaves. This disease is favored by cool temperatures.\n\nFusarium wilt causes yellowing of leaves usually on one side of the tomato plant. Older leaves will s",
+          "date": null
+        },
+        {
+          "title": "A review of plant leaf fungal diseases and its environment speciation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6779379",
+          "snippet": "# A review of plant leaf fungal diseases and its environment speciation\n## Introduction\nTable 1. · Common leaf diseases caused via pathogenic fungi with its symptoms.\n| Year | Region | Plant | Causal agent | Disease | Symptoms | References |\n|---|---|---|---|---|---|---|\n| 2017 | Mumbai, India | Tomato | Fusarium oxysporum | Fusarium wilt | Yellowing and wilting of lower leafs. |  |\n| 2017 | Islam",
+          "date": null
+        },
+        {
+          "title": "Why Are My Tomato Leaves Turning Yellow? | Vegalab",
+          "url": "https://www.vegalab.com/crop-science/knowledge/guides/why-are-my-tomato-leaves-turning-yellow",
+          "snippet": "The dim interior of a grower's field shed at dusk.\n\n# Why are my tomato leaves turning yellow?\n\nLast updated: November 2026\n\nYellow tomato leaves usually mean a leaf spot disease, a nutrient shortage or a wilt. Yellowing that starts on the lower leaves with brown spots points to early blight or Septoria leaf spot2,3. Even, pale yellowing of older leaves suggests nitrogen deficiency6. V-shaped yell",
+          "date": null
+        },
+        {
+          "title": "Why Are My Tomato Leaves Turning Yellow? • Garden Growth Guru",
+          "url": "https://gardengrowthguru.com/tomato-leaves-turning-yellow",
+          "snippet": "# Why Are My Tomato Leaves Turning Yellow?\n## Where to dig in?\nOverwatering creates root rot and fungal issues, while underwatering produces crispy brown edges, and nitrogen deficiency yellows older leaves first while new growth stays green. Cold temperatures below 50°F, insufficient sunlight, and poor soil pH between 6.0-6.8 can also trigger yellowing, along with other fungal diseases like fusari",
+          "date": null
+        },
+        {
+          "title": "Why Do Tomato Leaves Have Spots and Turn Brown? Causes & Fixes – trailingpetunia.com",
+          "url": "https://www.trailingpetunia.com/blogs/news/why-do-my-tomato-leaves-have-spots-and-are-turning-brown-causes-fixes",
+          "snippet": "# Why Do My Tomato Leaves Have Spots and Are Turning Brown? (Causes + Fixes)\n## Share\nIn this guide, we'll walk through every major reason tomato leaves develop spots and turn brown, how to identify each one, and what you can do right now to save your plants and protect your harvest.\n\n## The Most Common Reasons Tomato Leaves Turn Brown and Spotty\n\n### 1. Early Blight (Alternaria solani)\n\nEarly bli",
+          "date": null
+        }
+      ],
+      "as_of_date": "2026-12-13",
+      "fetched_at": 1797146820
     }
   }
 }

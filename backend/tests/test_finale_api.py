@@ -91,3 +91,65 @@ def test_reminders_conversations_and_rate_limit(client):
     with pytest.raises(HTTPException) as exc:
         check_rate_limit("pytest_rl", limit=2, window=60)
     assert exc.value.status_code == 429
+
+
+def test_schemes_endpoint_prefill_tool_and_offline_fallback(client):
+    assert client.post(
+        "/api/auth/register",
+        json={
+            "name": "Suresh Shinde",
+            "mobile": "9812345678",
+            "password": "secret",
+            "village": "Ozhar",
+            "district": "Nashik",
+            "state": "Maharashtra",
+            "ui_language": "mr",
+            "voice_language": "mr",
+        },
+    ).status_code == 201
+    client.put("/api/profile", json={"village": "Ozhar", "district": "Nashik", "state": "Maharashtra", "land_acres": 3.5, "irrigation_type": "Well / Borewell", "crops": "onion, wheat"})
+
+    r_mr = client.get("/api/schemes?lang=mr")
+    assert r_mr.status_code == 200
+    items = r_mr.json()
+    assert len(items) == 6
+    # Drip subsidy ranks ahead of KCC when farmer does not yet have Drip/Sprinkler
+    ids = [s["id"] for s in items]
+    assert ids.index("pmksy_drip") < ids.index("kcc")
+    pm_kisan = next(s for s in items if s["id"] == "pm_kisan")
+    fields_by_key = {f["key"]: f for f in pm_kisan["fields"]}
+    assert fields_by_key["name"]["value"] == "Suresh Shinde"
+    assert fields_by_key["mobile"]["value"] == "9812345678"
+    assert fields_by_key["district"]["value"] == "Nashik"
+    assert fields_by_key["land_acres"]["value"] == "3.5"
+    assert fields_by_key["aadhaar"]["sensitive"] is True and fields_by_key["aadhaar"]["value"] == ""
+
+    # Tool test (single scheme + general 'all' schemes)
+    tool_out = json.loads(asyncio.run(app.state.finale_tools.run("get_scheme_info", json.dumps({"scheme": "PM-KISAN"}))))
+    assert tool_out["error"] is None
+    assert tool_out["data"]["official_url"] == "https://pmkisan.gov.in/"
+
+    all_out = json.loads(asyncio.run(app.state.finale_tools.run("get_scheme_info", json.dumps({"scheme": "all"}), profile={"irrigation_type": "Well"})))
+    assert all_out["error"] is None and len(all_out["data"]["schemes"]) == 6
+
+    # Offline fallback test for Explain, voice "Open scheme", general schemes, and Display==Speech parity
+    app.state.advisor = None
+    ask_exp = client.post("/api/ask", data={"text": "पीएम-किसान सन्मान निधी योजनेची संपूर्ण माहिती सांगा", "voice_lang": "mr"})
+    assert ask_exp.status_code == 200
+    body_exp = ask_exp.json()
+    assert body_exp["sources"][0]["official"] is True and "pmkisan.gov.in" in body_exp["sources"][0]["url"]
+    assert body_exp["scheme_card"]["id"] == "pm_kisan" and body_exp["scheme_card"]["auto_open_form"] is False
+    assert body_exp["spoken_text"] == " ".join(s["text"] for s in body_exp["speech"])
+    assert "%" not in body_exp["spoken_text"] and "Rs" not in body_exp["spoken_text"]
+
+    ask_open = client.post("/api/ask", data={"text": "Open PM-KISAN scheme form and help me fill it", "voice_lang": "en"})
+    assert ask_open.status_code == 200
+    body_open = ask_open.json()
+    assert body_open["scheme_card"]["id"] == "pm_kisan" and body_open["scheme_card"]["auto_open_form"] is True
+    assert len(body_open["steps"]) >= 3
+
+    ask_gen = client.post("/api/ask", data={"text": "माझ्यासाठी कोणत्या सरकारी योजना आहेत?", "voice_lang": "mr"})
+    assert ask_gen.status_code == 200
+    assert len(ask_gen.json()["steps"]) >= 3
+
+
