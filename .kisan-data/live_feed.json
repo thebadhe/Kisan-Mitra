@@ -1,39 +1,39 @@
 {
   "version": 1,
-  "hourly_synced_at": "2026-12-13T12:01:29+05:30",
-  "hourly_epoch": 1797143489,
+  "hourly_synced_at": "2026-12-13T13:15:47+05:30",
+  "hourly_epoch": 1797147947,
   "daily_synced_at": "2026-12-12T17:48:20+05:30",
   "daily_epoch": 1797077900,
   "weather": {
     "ludhiana": {
       "place": "Ludhiana",
-      "fetched_at": 1797143318,
+      "fetched_at": 1797147781,
       "as_of_date": "2026-12-13",
       "data": {
         "place": "Ludhiana, Punjab",
         "current": {
-          "time": "2026-12-13T11:45:00",
-          "temperature_2m": 15.6,
-          "relative_humidity_2m": 78.0,
+          "time": "2026-12-13T13:00:00",
+          "temperature_2m": 17.1,
+          "relative_humidity_2m": 70.0,
           "precipitation": 0.0
         },
         "days": [
           {
             "date": "2026-12-13",
-            "maximum": 18.0,
-            "minimum": 9.8,
+            "maximum": 18.1,
+            "minimum": 10.1,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-14",
-            "maximum": 18.1,
+            "maximum": 18.0,
             "minimum": 8.3,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-15",
-            "maximum": 18.0,
-            "minimum": 7.4,
+            "maximum": 18.1,
+            "minimum": 7.3,
             "rain_probability": 0.0
           }
         ]
@@ -41,33 +41,33 @@
     },
     "pune, maharashtra": {
       "place": "Pune, Maharashtra",
-      "fetched_at": 1797143322,
+      "fetched_at": 1797147785,
       "as_of_date": "2026-12-13",
       "data": {
         "place": "Pune, Maharashtra",
         "current": {
-          "time": "2026-12-13T11:45:00",
-          "temperature_2m": 29.8,
-          "relative_humidity_2m": 30.0,
+          "time": "2026-12-13T13:00:00",
+          "temperature_2m": 31.4,
+          "relative_humidity_2m": 24.0,
           "precipitation": 0.0
         },
         "days": [
           {
             "date": "2026-12-13",
-            "maximum": 32.4,
-            "minimum": 18.1,
+            "maximum": 32.3,
+            "minimum": 17.9,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-14",
-            "maximum": 31.2,
+            "maximum": 31.4,
             "minimum": 16.6,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-15",
-            "maximum": 31.5,
-            "minimum": 17.5,
+            "maximum": 31.7,
+            "minimum": 17.6,
             "rain_probability": 0.0
           }
         ]
@@ -75,33 +75,33 @@
     },
     "nashik, maharashtra": {
       "place": "Nashik, Maharashtra",
-      "fetched_at": 1797143323,
+      "fetched_at": 1797147786,
       "as_of_date": "2026-12-13",
       "data": {
         "place": "Nashik, Maharashtra",
         "current": {
-          "time": "2026-12-13T11:45:00",
-          "temperature_2m": 27.1,
-          "relative_humidity_2m": 39.0,
+          "time": "2026-12-13T13:00:00",
+          "temperature_2m": 28.4,
+          "relative_humidity_2m": 37.0,
           "precipitation": 0.0
         },
         "days": [
           {
             "date": "2026-12-13",
-            "maximum": 29.0,
-            "minimum": 16.9,
+            "maximum": 29.2,
+            "minimum": 16.3,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-14",
-            "maximum": 28.0,
-            "minimum": 15.2,
+            "maximum": 27.9,
+            "minimum": 15.3,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-15",
             "maximum": 29.0,
-            "minimum": 15.5,
+            "minimum": 15.7,
             "rain_probability": 0.0
           }
         ]
@@ -109,27 +109,27 @@
     },
     "nagpur, maharashtra": {
       "place": "Nagpur, Maharashtra",
-      "fetched_at": 1797143326,
+      "fetched_at": 1797147788,
       "as_of_date": "2026-12-13",
       "data": {
         "place": "Nagpur, Maharashtra",
         "current": {
-          "time": "2026-12-13T11:45:00",
-          "temperature_2m": 28.0,
-          "relative_humidity_2m": 44.0,
+          "time": "2026-12-13T13:00:00",
+          "temperature_2m": 29.0,
+          "relative_humidity_2m": 42.0,
           "precipitation": 0.0
         },
         "days": [
           {
             "date": "2026-12-13",
-            "maximum": 30.1,
-            "minimum": 21.3,
+            "maximum": 30.2,
+            "minimum": 20.9,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-14",
-            "maximum": 27.7,
-            "minimum": 18.7,
+            "maximum": 27.6,
+            "minimum": 18.5,
             "rain_probability": 0.0
           },
           {
@@ -143,33 +143,33 @@
     },
     "ludhiana, punjab": {
       "place": "Ludhiana, Punjab",
-      "fetched_at": 1797143327,
+      "fetched_at": 1797147790,
       "as_of_date": "2026-12-13",
       "data": {
         "place": "Ludhiana, Punjab",
         "current": {
-          "time": "2026-12-13T11:45:00",
-          "temperature_2m": 15.6,
-          "relative_humidity_2m": 78.0,
+          "time": "2026-12-13T13:00:00",
+          "temperature_2m": 17.1,
+          "relative_humidity_2m": 70.0,
           "precipitation": 0.0
         },
         "days": [
           {
             "date": "2026-12-13",
-            "maximum": 18.0,
-            "minimum": 9.8,
+            "maximum": 18.1,
+            "minimum": 10.1,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-14",
-            "maximum": 18.1,
+            "maximum": 18.0,
             "minimum": 8.3,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-15",
-            "maximum": 18.0,
-            "minimum": 7.4,
+            "maximum": 18.1,
+            "minimum": 7.3,
             "rain_probability": 0.0
           }
         ]
@@ -177,33 +177,33 @@
     },
     "lucknow, uttar pradesh": {
       "place": "Lucknow, Uttar Pradesh",
-      "fetched_at": 1797143329,
+      "fetched_at": 1797147791,
       "as_of_date": "2026-12-13",
       "data": {
         "place": "Lucknow, Uttar Pradesh",
         "current": {
-          "time": "2026-12-13T11:45:00",
-          "temperature_2m": 20.4,
-          "relative_humidity_2m": 58.0,
+          "time": "2026-12-13T13:00:00",
+          "temperature_2m": 21.7,
+          "relative_humidity_2m": 47.0,
           "precipitation": 0.0
         },
         "days": [
           {
             "date": "2026-12-13",
-            "maximum": 22.3,
+            "maximum": 22.1,
             "minimum": 13.0,
             "rain_probability": 27.0
           },
           {
             "date": "2026-12-14",
             "maximum": 21.0,
-            "minimum": 10.7,
+            "minimum": 10.9,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-15",
-            "maximum": 21.0,
-            "minimum": 9.8,
+            "maximum": 20.9,
+            "minimum": 9.7,
             "rain_probability": 0.0
           }
         ]
@@ -211,33 +211,33 @@
     },
     "bhopal, madhya pradesh": {
       "place": "Bhopal, Madhya Pradesh",
-      "fetched_at": 1797143331,
+      "fetched_at": 1797147793,
       "as_of_date": "2026-12-13",
       "data": {
         "place": "Bhopal, Madhya Pradesh",
         "current": {
-          "time": "2026-12-13T11:45:00",
-          "temperature_2m": 23.1,
+          "time": "2026-12-13T13:00:00",
+          "temperature_2m": 23.7,
           "relative_humidity_2m": 37.0,
           "precipitation": 0.0
         },
         "days": [
           {
             "date": "2026-12-13",
-            "maximum": 24.1,
-            "minimum": 15.5,
+            "maximum": 23.9,
+            "minimum": 15.1,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-14",
-            "maximum": 23.3,
-            "minimum": 13.0,
+            "maximum": 23.1,
+            "minimum": 12.9,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-15",
-            "maximum": 23.6,
-            "minimum": 12.0,
+            "maximum": 23.7,
+            "minimum": 11.9,
             "rain_probability": 0.0
           }
         ]
@@ -245,33 +245,33 @@
     },
     "jaipur, rajasthan": {
       "place": "Jaipur, Rajasthan",
-      "fetched_at": 1797143332,
+      "fetched_at": 1797147794,
       "as_of_date": "2026-12-13",
       "data": {
         "place": "Jaipur, Rajasthan",
         "current": {
-          "time": "2026-12-13T11:45:00",
-          "temperature_2m": 20.3,
-          "relative_humidity_2m": 45.0,
+          "time": "2026-12-13T13:00:00",
+          "temperature_2m": 21.2,
+          "relative_humidity_2m": 40.0,
           "precipitation": 0.0
         },
         "days": [
           {
             "date": "2026-12-13",
             "maximum": 21.3,
-            "minimum": 12.1,
+            "minimum": 11.9,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-14",
-            "maximum": 21.0,
+            "maximum": 20.9,
             "minimum": 10.1,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-15",
             "maximum": 21.6,
-            "minimum": 10.4,
+            "minimum": 10.3,
             "rain_probability": 0.0
           }
         ]
@@ -279,26 +279,26 @@
     },
     "bengaluru, karnataka": {
       "place": "Bengaluru, Karnataka",
-      "fetched_at": 1797143334,
+      "fetched_at": 1797147796,
       "as_of_date": "2026-12-13",
       "data": {
         "place": "Bengaluru, Karnataka",
         "current": {
-          "time": "2026-12-13T11:45:00",
-          "temperature_2m": 28.3,
-          "relative_humidity_2m": 33.0,
+          "time": "2026-12-13T13:00:00",
+          "temperature_2m": 29.2,
+          "relative_humidity_2m": 35.0,
           "precipitation": 0.0
         },
         "days": [
           {
             "date": "2026-12-13",
-            "maximum": 30.6,
-            "minimum": 16.1,
+            "maximum": 30.1,
+            "minimum": 16.3,
             "rain_probability": 0.0
           },
           {
             "date": "2026-12-14",
-            "maximum": 31.9,
+            "maximum": 31.4,
             "minimum": 18.2,
             "rain_probability": 0.0
           },
@@ -474,7 +474,7 @@
     "maharashtra:onion": {
       "state": "Maharashtra",
       "crop": "Onion",
-      "fetched_at": 1797143344,
+      "fetched_at": 1797147806,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
@@ -532,7 +532,7 @@
     "maharashtra:tomato": {
       "state": "Maharashtra",
       "crop": "Tomato",
-      "fetched_at": 1797143356,
+      "fetched_at": 1797147817,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
@@ -542,84 +542,34 @@
           "url": "https://www.commodityonline.com/mandiprices/tomato",
           "snippet": "1\\. What will happen to the price of Tomato in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Tomato price is ₹22.",
           "date": null
-        },
-        {
-          "title": "Tomato Price in Karad Mandi - ₹12/Kg",
-          "url": "https://www.napanta.com/commodity-agri-market/maharashtra/tomato/karad",
-          "snippet": "Today's modal price at Karad is ₹1,200/quintal. Nearby markets: Patan ₹1,750, Phaltan ₹782, Satara ₹900. Where can I get Tomato price alerts for Karad?",
-          "date": null
-        },
-        {
-          "title": "Tomato (Tamatar) Rate/Price Today in Nashik: ₹450/Qtl…",
-          "url": "https://www.kisandeals.com/mandiprices/district/TOMATO/NASHIK/ALL",
-          "snippet": "Today's average modal price of Tomato in Nashik is ₹450 per quintal (100 KG), approximately ₹4.5 per KG. Prices vary by market and arrival volume.",
-          "date": null
         }
       ],
-      "mandi_insight": {
-        "crop": "Tomato",
-        "state": "Maharashtra",
-        "as_of_date": "2026-12-13",
-        "is_stale": false,
-        "latest_modal_inr": 1200,
-        "latest_market": "Karad",
-        "msp_inr": null,
-        "msp_season": null,
-        "diff_inr": null,
-        "diff_pct": null,
-        "msp_status": null,
-        "records": [
-          {
-            "market": "Karad",
-            "district": "Maharashtra",
-            "commodity": "Tomato",
-            "date": "2026-12-13",
-            "min_inr": null,
-            "max_inr": null,
-            "modal_inr": 1200
-          },
-          {
-            "market": "Nashik",
-            "district": "Maharashtra",
-            "commodity": "Tomato",
-            "date": "2026-12-13",
-            "min_inr": null,
-            "max_inr": null,
-            "modal_inr": 450
-          }
-        ]
-      }
+      "mandi_insight": null
     },
     "maharashtra:soyabean": {
       "state": "Maharashtra",
       "crop": "Soyabean",
-      "fetched_at": 1797143367,
+      "fetched_at": 1797147828,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Market Watch: APMC Mumbai, Maharashtra Becomes Top Mandi for Ghee",
-          "url": "https://mandipulse.com/mandi-update/ghee/top-mandi/apmc-mumbai/2026-12-08",
-          "snippet": "In today’s mandi price update dated 08 Dec 2026, APMC Mumbai, Maharashtra secured the top mandi position for Ghee by recording the highest traded rate of ₹70,000 per quintal. Among all active agricultural markets, this mandi delivered the strongest price performance, making it the benchmark for today’s commodity trading session. [...] \n# Top Mandis Comparison – Regional Price Benchmark\n| Mandi | P",
+          "title": "Soyabean Price in Shrirampur Mandi - ₹70/Kg",
+          "url": "https://www.napanta.com/commodity-agri-market/maharashtra/Soyabean/shrirampur",
+          "snippet": "modal price of ₹7,000 per quintal (min ₹6,500, max ₹7,400). Soyabean prices at Shrirampur ranged from ₹6,500 to ₹7,700 per quintal, with an average modal price",
           "date": null
         },
         {
-          "title": "Farmers Prefer APMC Pune, Maharashtra as Bajra (Pearl Millet/Cumbu) Hits Highest Rate",
-          "url": "https://mandipulse.com/mandi-update/bajra-pearl-millet-cumbu/top-mandi/apmc-pune/2026-12-07",
-          "snippet": "On 07 Dec 2026, APMC Pune, Maharashtra emerged as the top-performing mandi for Bajra (Pearl Millet/Cumbu), recording the highest traded price of ₹4,700 per quintal. Among all reporting markets, this mandi outperformed peers, setting the benchmark for the day.\n\nWhen a single mandi leads the price chart across the network, it signals strong competitive bidding, quality arrivals, and robust buyer par",
+          "title": "Soyabean mandi prices in Nanded district",
+          "url": "https://www.commodityonline.com/mandiprices/district/maharashtra/nanded/soyabean",
+          "snippet": "the average Soyabean price in Nanded is ₹7118/Quintal. The lowest market price is ₹6955/Quintal. The costliest market price is ₹7281/Quintal.",
           "date": null
         },
         {
-          "title": "Daily Sugar Market Update By Vizzie - 09/12/2026 - ChiniMandi",
-          "url": "https://www.chinimandi.com/daily-sugar-market-update-by-vizzie-09-12-2026",
-          "snippet": "M/30\n\n\\[Rates per Quintal]\n\nMaharashtra\n\n₹5040 to 5100\n\n₹5150 to 5170\n\nSouth Karnataka\n\n₹5500\n\n₹5550\n\nUttar Pradesh\n\n–\n\n₹5450 to 5520\n\nGujarat\n\n₹5111 to 5201\n\n₹5121 to 5261\n\nTamil Nadu\n\n₹5350 to 6000\n\n₹5550 to 5600\n\nMadhya Pradesh\n\n₹5350 to 5351\n\n₹5400 to 5451\n\nPunjab\n\n–\n\n₹5700 to 6200\n\n(All the above rates are excluding GST)",
-          "date": null
-        },
-        {
-          "title": "Soyabean Price Today in Rajasthan - Latest Market Rates & Trends",
-          "url": "https://www.commodityonline.com/mandiprices/soyabean/rajasthan",
-          "snippet": "₹7711.00/Quintal\n|  |  |\n|---|---|\n| 1 kg Price: | ₹71.53 |\n| Quintal (100 kg) Price: | ₹7153.08 |\n| Ton (1000 kg) Price: | ₹71530.83 |\n| Avg Market Price: | ₹7153.08/Quintal |\n| Min Market Price: | ₹4500/Quintal |\n| Max Market Price: | ₹7711/Quintal |\n| Price updated: | 08 Dec '26 | [...] \nSoyabean is generally cheaper in the mandi (₹71.53/kg) than in the retail market where it may range slightly",
+          "title": "Soyabean mandi price today in Indore",
+          "url": "https://commodityonline.com/mandiprices/soyabean/madhya-pradesh/indore",
+          "snippet": "As per the latest market rates, the average Soyabean price in Indore is ₹7311/Quintal. The lowest market price is ₹4010/Quintal. The costliest market price is",
           "date": null
         }
       ],
@@ -628,31 +578,40 @@
         "state": "Maharashtra",
         "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 4700,
-        "latest_market": "Maharashtra",
+        "latest_modal_inr": 7000,
+        "latest_market": "Shrirampur",
         "msp_inr": 5708,
         "msp_season": "Kharif 2026-27",
-        "diff_inr": -1008,
-        "diff_pct": -17.7,
-        "msp_status": "below_msp",
+        "diff_inr": 1292,
+        "diff_pct": 22.6,
+        "msp_status": "above_msp",
         "records": [
           {
-            "market": "Maharashtra",
+            "market": "Shrirampur",
             "district": "Maharashtra",
             "commodity": "Soyabean",
             "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 4700
+            "modal_inr": 7000
           },
           {
-            "market": "the",
+            "market": "Nanded",
             "district": "Maharashtra",
             "commodity": "Soyabean",
             "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 7711
+            "modal_inr": 7118
+          },
+          {
+            "market": "Indore",
+            "district": "Maharashtra",
+            "commodity": "Soyabean",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 7311
           }
         ]
       }
@@ -660,33 +619,27 @@
     "maharashtra:cotton": {
       "state": "Maharashtra",
       "crop": "Cotton",
-      "fetched_at": 1797143377,
+      "fetched_at": 1797147840,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Cotton market price Today (07 December 2026)",
-          "url": "https://www.commodityonline.com/mandiprices/cotton",
-          "snippet": "Next week (07 Dec'26 - 13 Dec'26)\n| Commodity | Arrival Date | Variety | State | District | Market | Min Price | Max Price | Avg price | Mobile App |\n|---|---|---|---|---|---|---|---|---|---|\n| Cotton | 06/12/2026 | Desi | Maharashtra | Nagpur | Katol | Rs 9000 / Quintal | Rs 9200 / Quintal | Rs 9150 / Quintal | Get Free Alert |\n| Cotton | 06/12/2026 | H4 | Madhya Pradesh | Badwani | Sendhwa | Rs ",
+          "title": "Cotton Price in Warangal Mandi - ₹89/Kg | NaPanta®",
+          "url": "https://www.napanta.com/commodity-agri-market/telangana/cotton/warangal",
+          "snippet": "# Cotton Price in Warangal Mandi Today\n## Today's Prices by Variety\n| Cotton prices at Warangal on 10 December 2026 |  |  |  |  |  |\n|---|---|---|---|---|---|\n| Variety | Min (₹/qtl) | Modal (₹/qtl) | Max (₹/qtl) | Change | Actions |\n| Cotton (Unginned) | ₹7,800 | ₹8,900 | ₹9,000 | ▲ 100 |  | [...] \n## 15-Day Price History\n| Cotton daily prices at Warangal |  |  |  |  |\n|---|---|---|---|---|\n| Dat",
           "date": null
         },
         {
-          "title": "Cotton Price Today in Khammam District - Latest Market Rates & Trends",
-          "url": "https://commodityonline.com/mandiprices/district/telangana/khammam/cotton",
-          "snippet": "₹8700.00/Quintal\n|  |  |\n|---|---|\n| 1 kg Price: | ₹86 |\n| Quintal (100 kg) Price: | ₹8600 |\n| Ton (1000 kg) Price: | ₹86000 |\n| Avg Market Price: | ₹8600/Quintal |\n| Min Market Price: | ₹8500/Quintal |\n| Max Market Price: | ₹8700/Quintal |\n| Price updated: | 05 Dec '26 | [...] \nThe weekly average Cotton price in Khammam is ₹86/kg, based on consistent mandi rates.\n\n5KG of Cotton in Khammam costs ₹",
+          "title": "Cotton Price Today in Madhya Pradesh - Latest Market Rates & Trends",
+          "url": "https://www.commodityonline.com/mandiprices/cotton/madhya-pradesh",
+          "snippet": "₹10550.00/Quintal\n|  |  |\n|---|---|\n| 1 kg Price: | ₹91 |\n| Quintal (100 kg) Price: | ₹9099.97 |\n| Ton (1000 kg) Price: | ₹90999.67 |\n| Avg Market Price: | ₹9099.97/Quintal |\n| Min Market Price: | ₹20/Quintal |\n| Max Market Price: | ₹10550/Quintal |\n| Price updated: | 12 Dec '26 | [...] \nCotton is generally cheaper in the mandi (₹91/kg) than in the retail market where it may range slightly higher ",
           "date": null
         },
         {
-          "title": "Cotton Price Today in Badwaha - Latest Market Rates & Trends",
-          "url": "https://www.commodityonline.com/mandiprices/cotton/madhya-pradesh/badwaha",
-          "snippet": "₹9025.00/Quintal\n|  |  |\n|---|---|\n| 1 kg Price: | ₹88.5 |\n| Quintal (100 kg) Price: | ₹8850 |\n| Ton (1000 kg) Price: | ₹88500 |\n| Avg Market Price: | ₹8850/Quintal |\n| Min Market Price: | ₹6000/Quintal |\n| Max Market Price: | ₹9025/Quintal |\n| Price updated: | 09 Dec '26 | [...] \nCotton is generally cheaper in the mandi (₹88.5/kg) than in the retail market where it may range slightly higher depen",
-          "date": null
-        },
-        {
-          "title": "Cotton Seed market price Today (09 December 2026)",
-          "url": "https://www.commodityonline.com/mandiprices/cotton-seed",
-          "snippet": "1\\. What will happen to the price of Cotton Seed in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Cotton Seed pri",
+          "title": "Hamare Authors – Krishi Gyan Blog",
+          "url": "https://www.katyayaniorganics.com/hi-en/blog/authors",
+          "snippet": "How to Check Mandi Prices Online: Agmarknet, e-NAM, State Portals and Apps, and How to Read the Rate Correctly. A mandi price is the rate at which a crop is",
           "date": null
         }
       ],
@@ -695,32 +648,14 @@
         "state": "Maharashtra",
         "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 9000,
-        "latest_market": "Maharashtra",
+        "latest_modal_inr": 10550,
+        "latest_market": "the",
         "msp_inr": 8267,
         "msp_season": "Kharif 2026-27",
-        "diff_inr": 733,
-        "diff_pct": 8.9,
+        "diff_inr": 2283,
+        "diff_pct": 27.6,
         "msp_status": "above_msp",
         "records": [
-          {
-            "market": "Maharashtra",
-            "district": "Maharashtra",
-            "commodity": "Cotton",
-            "date": "2026-12-13",
-            "min_inr": null,
-            "max_inr": null,
-            "modal_inr": 9000
-          },
-          {
-            "market": "Khammam",
-            "district": "Maharashtra",
-            "commodity": "Cotton",
-            "date": "2026-12-13",
-            "min_inr": null,
-            "max_inr": null,
-            "modal_inr": 8700
-          },
           {
             "market": "the",
             "district": "Maharashtra",
@@ -728,7 +663,7 @@
             "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 9025
+            "modal_inr": 10550
           }
         ]
       }
@@ -736,7 +671,7 @@
     "punjab:wheat": {
       "state": "Punjab",
       "crop": "Wheat",
-      "fetched_at": 1797143388,
+      "fetched_at": 1797147850,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
@@ -803,7 +738,7 @@
     "punjab:paddy(dhan)(common)": {
       "state": "Punjab",
       "crop": "Paddy(Dhan)(Common)",
-      "fetched_at": 1797143398,
+      "fetched_at": 1797147860,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
@@ -879,27 +814,15 @@
     "madhya pradesh:wheat": {
       "state": "Madhya Pradesh",
       "crop": "Wheat",
-      "fetched_at": 1797143410,
+      "fetched_at": 1797147871,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Wheat Atta Price/Rate Today: ₹7600/Qtl (₹76/kg), 11 Dec",
-          "url": "https://www.kisandeals.com/mandiprices/WHEAT-ATTA/ALL/ALL",
-          "snippet": "Today's rate of ₹76/kg is derived from the official modal (most-traded) price of ₹7,600/quintal. The modal price is the most-frequently-traded rate at each",
-          "date": null
-        },
-        {
-          "title": "Wheat mandi price today in Ratlam",
+          "title": "Wheat Price Today in Ratlam - Latest Market Rates & Trends",
           "url": "https://commodityonline.com/mandiprices/wheat/madhya-pradesh/ratlam",
-          "snippet": "The mandi rate of Wheat in Ratlam is ₹3065 per quintal. How much does 1 kg of Wheat cost in Ratlam today? 1 kg of Wheat in Ratlam costs ₹30.65",
-          "date": null
-        },
-        {
-          "title": "Multiple complaints of traders cheating farmers after MP ...",
-          "url": "https://www.nationalheraldindia.com/india/multiple-complaints-of-traders-cheating-farmers-after-mp-enacts-law-allowing-them-to-buy-produce-outside-mandi",
-          "snippet": "MP amended Krishi Upaj Mandi Adhiniyam Act of 1972 and passed the Model Mandi ... quintals of grain at the rate of Rs 2,400 per quintal. Some other small and",
+          "snippet": "Next week (12 Dec'26 - 18 Dec'26)\n| Commodity | Arrival Date | Variety | State | District | Market | Min Price | Max Price | Avg price | Mobile App |\n|---|---|---|---|---|---|---|---|---|---|\n| Wheat | 09/12/2026 | Wheat | Madhya Pradesh | Ratlam | Ratlam | Rs 2656 / Quintal | Rs 3318 / Quintal | Rs 3290 / Quintal | Get Free Alert |\n| Wheat | 08/12/2026 | Wheat | Madhya Pradesh | Ratlam | Ratlam |",
           "date": null
         }
       ],
@@ -908,12 +831,12 @@
         "state": "Madhya Pradesh",
         "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 7600,
+        "latest_modal_inr": 2656,
         "latest_market": "Madhya Pradesh",
         "msp_inr": 2610,
         "msp_season": "Rabi 2027-28",
-        "diff_inr": 4990,
-        "diff_pct": 191.2,
+        "diff_inr": 46,
+        "diff_pct": 1.8,
         "msp_status": "above_msp",
         "records": [
           {
@@ -923,16 +846,7 @@
             "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 7600
-          },
-          {
-            "market": "Ratlam",
-            "district": "Madhya Pradesh",
-            "commodity": "Wheat",
-            "date": "2026-12-13",
-            "min_inr": null,
-            "max_inr": null,
-            "modal_inr": 3065
+            "modal_inr": 2656
           }
         ]
       }
@@ -940,7 +854,7 @@
     "madhya pradesh:bengal gram(gram)(whole)": {
       "state": "Madhya Pradesh",
       "crop": "Bengal Gram(Gram)(Whole)",
-      "fetched_at": 1797143422,
+      "fetched_at": 1797147883,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
@@ -952,15 +866,15 @@
           "date": null
         },
         {
-          "title": "Latest Bengal Gram(Gram)(Whole) Price in Chilakaluripet ...",
-          "url": "https://mandipulse.com/mandi/andhra-pradesh-palnadu-chilakaluripet-apmc/bengal-gramgramwhole",
-          "snippet": "Bengal Gram(Gram)(Whole) price in Madhya Pradesh 88 mandis tracked, highest modal rate ₹9,101. Bengal Gram(Gram)(Whole) price in Gujarat 22 mandis tracked",
-          "date": null
-        },
-        {
           "title": "Latest Bengal Gram(Gram)(Whole) (Average (Whole)) Price in Agriculture Produce Market Committee Washim Mandi – 10 Dec 2026",
           "url": "https://mandipulse.com/mandi/maharashtra-washim-agriculture-produce-market-committee-washim/bengal-gramgramwhole",
           "snippet": "# Latest Bengal Gram(Gram)(Whole) (Average (Whole)) Price in Agriculture Produce Market Committee Washim Mandi\n₹6,800 per Quintalon 10 Dec 2026, with a reported minimum of ₹6,500 and maximum of ₹7,200 per Quintal.\n\n10 Dec 2026\n\n₹6,500/ Quintal\n\n₹7,200/ Quintal\n\nAverage (Whole)\n\nFAQ\n\n0% [...] \n# Bengal Gram(Gram)(Whole) (Average (Whole)) Historical Mandi Prices at Agriculture Produce Market Committ",
+          "date": null
+        },
+        {
+          "title": "Bengal Gram (Chana) Price in India",
+          "url": "https://todaymarketrates.com/mandi/bengal-gram",
+          "snippet": "Bengal Gram (Chana) Price in India ; Per kg₹69.30 ; Per 10 kg₹693 ; Per quintal (100 kg)₹6,930 ; Per tonne (1,000 kg)₹69,300.",
           "date": null
         }
       ],
@@ -992,33 +906,15 @@
     "rajasthan:mustard": {
       "state": "Rajasthan",
       "crop": "Mustard",
-      "fetched_at": 1797143432,
+      "fetched_at": 1797147893,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Mustard Price Today in Rajasthan - Latest Market Rates & Trends",
-          "url": "https://www.commodityonline.com/mandiprices/mustard/rajasthan",
-          "snippet": "The mandi rate of Mustard in Rajasthan is ₹8732.87 per quintal.\n\n1 kg of Mustard in Rajasthan costs ₹87.33 today.\n\nThe live wholesale Mustard rate in Rajasthan mandi is ₹87.33/kg.\n\nThe retail market rate of Mustard in Rajasthan is approximately ₹87.33/kg, which may vary slightly based on local supply.\n\nThe highest mandi rate of Mustard in Rajasthan today is Rs 100 per kg.\n\nThe lowest mandi rate of",
-          "date": null
-        },
-        {
-          "title": "Elevated prices may push mustard area to a record 9.5 Mha - Economy News | The Financial Express",
-          "url": "https://www.financialexpress.com/policy/economy-elevated-prices-may-push-mustard-area-to-a-record-9-5-mha-4403663",
-          "snippet": "The elevated market prices of mustard, the country’s biggest oilseed variant, are likely to result in a record acreage in the ongoing (2026-27) rabi season, officials said.\n\n“Mustard area this season is likely to cross 9.5 million hectares (Mha) because of remunerative prices, conducive weather conditions, and several hybrid seeds available to farmers,” Vijay Veer Singh, Director, Indian Institute",
-          "date": null
-        },
-        {
-          "title": "Kandi Mandi Prices Today | NaPanta®",
-          "url": "https://www.napanta.com/market-price/west-bengal/murshidabad/kandi",
-          "snippet": "# Kandi Mandi Prices Today\n## Today's Prices\n### Spices & Oilseeds\n| Spices & Oilseeds prices at Kandi on 09 December 2026 |  |  |  |  |  |  |  |\n|---|---|---|---|---|---|---|---|\n| Commodity | Variety | Min (₹/qtl) | Modal (₹/qtl) | Max (₹/qtl) | Change | 7 reports | Actions |\n| Mustard | Mustard | ₹9,000 | ₹9,200 | ₹9,300 | ▲ 1,300 |  |  |\n| Mustard | Yellow (Black) | ₹9,000 | ₹9,200 | ₹9,300 | ",
-          "date": null
-        },
-        {
-          "title": "Mustard Prices Fall in India, 9 Dec 2026: EUR 0.85/kg FCA",
-          "url": "https://commodity-board.com/mustard-prices-fall-in-india-as-stockist-selling-increases",
-          "snippet": "# Mustard Prices Fall in India as Stockist Selling Increases\n## Prices\nWholesale mustard prices in parts of Rajasthan have slipped by roughly the equivalent of a few US dollars per quintal, with Kota reported around US$99.41 per quintal and Jaipur also recording declines. Mustard oil quotations in Jaipur are down by about US$4.23 per 10 kg, with other northern markets echoing the softer trend. [..",
+          "title": "Mustard market price Today (13 December 2026)",
+          "url": "https://www.commodityonline.com/mandiprices/mustard",
+          "snippet": "As per the latest market rates, the average Mustard price is ₹8212.92/Quintal. The lowest market price is ₹6200/Quintal. The costliest market price is ₹11500",
           "date": null
         }
       ],
@@ -1027,12 +923,12 @@
         "state": "Rajasthan",
         "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 8733,
+        "latest_modal_inr": 8213,
         "latest_market": "Rajasthan",
         "msp_inr": 6613,
         "msp_season": "Rabi 2027-28",
-        "diff_inr": 2120,
-        "diff_pct": 32.1,
+        "diff_inr": 1600,
+        "diff_pct": 24.2,
         "msp_status": "above_msp",
         "records": [
           {
@@ -1042,7 +938,7 @@
             "date": "2026-12-13",
             "min_inr": null,
             "max_inr": null,
-            "modal_inr": 8733
+            "modal_inr": 8213
           }
         ]
       }
@@ -1050,17 +946,11 @@
     "uttar pradesh:potato": {
       "state": "Uttar Pradesh",
       "crop": "Potato",
-      "fetched_at": 1797143444,
+      "fetched_at": 1797147905,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
-        {
-          "title": "Potato market price Today (13 December 2026)",
-          "url": "https://www.commodityonline.com/mandiprices/potato",
-          "snippet": "The mandi rate of Potato is ₹2727.14 per quintal. How much does 1 kg ... The highest mandi rate of Potato today is Rs 105 per kg. What is the lowest",
-          "date": null
-        },
         {
           "title": "Potato Price in Agra Mandi - ₹6/Kg",
           "url": "https://www.napanta.com/commodity-agri-market/uttar-pradesh/potato/agra",
@@ -1068,9 +958,15 @@
           "date": null
         },
         {
-          "title": "Potato (Aloo) Rate/Price Today in Himachal Pradesh",
-          "url": "https://www.kisandeals.com/mandiprices/POTATO/HIMACHAL-PRADESH/ALL",
-          "snippet": "Today's rate of ₹12.06/kg is derived from the official modal (most-traded) price of ₹1,206/quintal. The modal price is the most-frequently-traded rate at each",
+          "title": "Hamare Authors – Krishi Gyan Blog",
+          "url": "https://www.katyayaniorganics.com/hi-en/blog/authors",
+          "snippet": "A mandi price is the rate at which a crop is sold in a market yard (APMC mandi), usually in rupees per quintal. cost is Rs 1,627 per quintal and MSP is Rs 2,",
+          "date": null
+        },
+        {
+          "title": "Shakarkand, Ratale in English: Sweet Potato | AroWest",
+          "url": "https://arowest.com/vegetables/sweet-potato",
+          "snippet": "ICAR-CTCRI groups its varieties as very early (75-85 days), early (90-105 days), medium (105-120 days) and long duration (120-150 days). The crop is planted from vine cuttings, not seed. Most of India's crop comes from Odisha, Kerala, Uttar Pradesh and West Bengal. The roots are boiled, roasted, or made into chips, flour and starch, and people on a phalahari (fasting) diet value them. In the mandi",
           "date": null
         }
       ],
@@ -1079,23 +975,14 @@
         "state": "Uttar Pradesh",
         "as_of_date": "2026-12-13",
         "is_stale": false,
-        "latest_modal_inr": 2727,
-        "latest_market": "Uttar Pradesh",
+        "latest_modal_inr": 800,
+        "latest_market": "Agra",
         "msp_inr": null,
         "msp_season": null,
         "diff_inr": null,
         "diff_pct": null,
         "msp_status": null,
         "records": [
-          {
-            "market": "Uttar Pradesh",
-            "district": "Uttar Pradesh",
-            "commodity": "Potato",
-            "date": "2026-12-13",
-            "min_inr": null,
-            "max_inr": null,
-            "modal_inr": 2727
-          },
           {
             "market": "Agra",
             "district": "Uttar Pradesh",
@@ -1104,6 +991,15 @@
             "min_inr": null,
             "max_inr": null,
             "modal_inr": 800
+          },
+          {
+            "market": "a market yard (APMC",
+            "district": "Uttar Pradesh",
+            "commodity": "Potato",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 1627
           }
         ]
       }
@@ -1111,7 +1007,7 @@
     "maharashtra:wheat": {
       "state": "Maharashtra",
       "crop": "Wheat",
-      "fetched_at": 1797143454,
+      "fetched_at": 1797147915,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
@@ -1178,24 +1074,65 @@
     "punjab:onion": {
       "state": "Punjab",
       "crop": "Onion",
-      "fetched_at": 1797143466,
+      "fetched_at": 1797147925,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
       "data": [
         {
-          "title": "Onion Green market price Today (12 December 2026)",
-          "url": "https://www.commodityonline.com/mandiprices/onion-green",
-          "snippet": "1\\. What will happen to the price of Onion Green in the next 10 days?\n\nContact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Onion Green pri",
+          "title": "Onion market price Today (10 December 2026)",
+          "url": "https://www.commodityonline.com/mandiprices/onion",
+          "snippet": "Next week (10 Dec'26 - 16 Dec'26)\n| Commodity | Arrival Date | Variety | State | District | Market | Min Price | Max Price | Avg price | Mobile App |\n|---|---|---|---|---|---|---|---|---|---|\n| Onion | 10/12/2026 | Other | Uttarakhand | Nanital | Haldwani | Rs 3000 / Quintal | Rs 3800 / Quintal | Rs 3400 / Quintal | Get Free Alert |\n| Onion | 10/12/2026 | Onion | Punjab | Gurdaspur | Dhariwal | Rs",
+          "date": null
+        },
+        {
+          "title": "Onion Price Today in Muzaffarpur District - Latest Market Rates & Trends",
+          "url": "https://www.commodityonline.com/mandiprices/district/bihar/muzaffarpur/onion",
+          "snippet": "Contact Now\n\n\\Take necessary precautions while giving money or product in advance.\n\nAdvance payment is strictly prohibited by commodityonline.\n\nWe are not responsible for any losses incurred through direct online payments (GooglePay, PhonePe, Paytm, etc.)\n\nReport suspicious users to commodityonline.\n\nThe current Onion price in Muzaffarpur is ₹33.5 per kg as of 06 Dec '26\n\nThe mandi rate of Onion i",
+          "date": null
+        },
+        {
+          "title": "Onion Rate Today in Pakistan: Pyaz Rs. 97–105 per kg (December 2026)",
+          "url": "https://zaratghar.com/onion-rate-today-in-pakistan",
+          "snippet": "# Onion Rate Today in Pakistan / December 2026\nThe onion (pyaz) rate in Pakistan in December 2026 is about Rs. 97 – Rs. 105 per kg in the official Lahore rate list (Grade A Rs. 105, Grade B Rs. 97; 7 December 2026). According to the Pakistan Bureau of Statistics, the national average fell another 10% in one week to about Rs. 120 per kg, and it is now about 12% higher than a year ago (week ended 3 ",
+          "date": null
+        },
+        {
+          "title": "Onion Price in Lasalgaon Mandi - ₹29/Kg | NaPanta®",
+          "url": "https://www.napanta.com/commodity-agri-market/maharashtra/onion/lasalgaon",
+          "snippet": "# Onion Price in Lasalgaon Mandi Today\n## Today's Prices by Variety\n| Onion prices at Lasalgaon on 07 December 2026 |  |  |  |  |  |\n|---|---|---|---|---|---|\n| Variety | Min (₹/qtl) | Modal (₹/qtl) | Max (₹/qtl) | Change | Actions |\n| Red | ₹1,000 | ₹2,900 | ₹3,220 | ▼ 300 |  | [...] \n## 15-Day Price History\n| Onion daily prices at Lasalgaon |  |  |  |  |\n|---|---|---|---|---|\n| Date | Min (₹/qtl",
           "date": null
         }
       ],
-      "mandi_insight": null
+      "mandi_insight": {
+        "crop": "Onion",
+        "state": "Punjab",
+        "as_of_date": "2026-12-13",
+        "is_stale": false,
+        "latest_modal_inr": 3000,
+        "latest_market": "Punjab",
+        "msp_inr": null,
+        "msp_season": null,
+        "diff_inr": null,
+        "diff_pct": null,
+        "msp_status": null,
+        "records": [
+          {
+            "market": "Punjab",
+            "district": "Punjab",
+            "commodity": "Onion",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 3000
+          }
+        ]
+      }
     },
     "punjab:tomato": {
       "state": "Punjab",
       "crop": "Tomato",
-      "fetched_at": 1797143478,
+      "fetched_at": 1797147937,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
@@ -1213,9 +1150,9 @@
           "date": null
         },
         {
-          "title": "Latest Tomato (Deshi) Price in Dumarao APMC Mandi",
-          "url": "https://mandipulse.com/mandi/bihar-buxar-dumarao-apmc/tomato",
-          "snippet": "Tomato price in Punjab 28 mandis tracked, highest modal rate ₹3,900. Tomato price in Meghalaya 2 mandis tracked, highest modal rate ₹3,750. Tomato price in",
+          "title": "Latest Tomato Price in APMC Karad Mandi – 8 Dec 2026",
+          "url": "https://mandipulse.com/mandi/maharashtra-satara-apmc-karad/tomato",
+          "snippet": "# Latest Tomato Price in APMC Karad Mandi\n₹1,200 per Quintalon 8 Dec 2026, with a reported minimum of ₹1,000 and maximum of ₹1,200 per Quintal.\n\n8 Dec 2026\n\n₹1,000/ Quintal\n\n₹1,200/ Quintal\n\nOther\n\nLocal\n\n0%\n\n## Tomato Historical Mandi Prices at APMC Karad\n\nHistorical minimum, maximum and modal prices of Tomato at APMC Karad Mandi, Satara, Maharashtra. All prices are in INR per quintal. [...] \n| H",
           "date": null
         }
       ],
@@ -1240,6 +1177,15 @@
             "min_inr": null,
             "max_inr": null,
             "modal_inr": 2180
+          },
+          {
+            "market": "APMC Karad",
+            "district": "Punjab",
+            "commodity": "Tomato",
+            "date": "2026-12-13",
+            "min_inr": null,
+            "max_inr": null,
+            "modal_inr": 1200
           }
         ]
       }
@@ -1288,7 +1234,7 @@
     "karnataka:wheat": {
       "state": "Karnataka",
       "crop": "Wheat",
-      "fetched_at": 1797143489,
+      "fetched_at": 1797147947,
       "as_of_date": "2026-12-13",
       "source": "Live Mandi Web Report (Tavily)",
       "stale_note": null,
